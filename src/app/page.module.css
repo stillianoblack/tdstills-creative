@@ -2396,6 +2396,17 @@
   color: var(--text);
 }
 
+.footerPortfolio {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.footerPortfolio:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .footerLogoMark {
   display: block;
   width: clamp(36px, 3.5vw, 44px);

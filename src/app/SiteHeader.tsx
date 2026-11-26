@@ -7,10 +7,10 @@ import styles from "./page.module.css";
 
 const navLinks: Array<{ href: string; label: string; cta?: boolean }> = [
   { href: "/", label: "Home" },
-  { href: "/product", label: "Portfolio" },
-  { href: "/content-strategy", label: "Storyteller" },
-  { href: "/books-and-products", label: "Books & Products" },
+  { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
+  { href: "/awards", label: "Awards" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -23,6 +23,10 @@ export function SiteHeader() {
     pathname === "/content-strategy" ||
     pathname === "/books-and-products" ||
     pathname === "/about" ||
+    pathname === "/projects" ||
+    pathname.startsWith("/projects/") ||
+    pathname === "/awards" ||
+    pathname === "/contact" ||
     pathname.startsWith("/work/");
   const [navElevated, setNavElevated] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -68,7 +72,7 @@ export function SiteHeader() {
       <div className={styles.siteHeaderShell}>
         <div className={styles.siteHeaderBar}>
           <div className={styles.headerRow}>
-            <Link href="/" className={styles.logo} aria-label="T.D. Stills home">
+            <Link href="/" className={styles.logo} aria-label="TD Stills home">
               <img
                 src="/images/SVGS/TDLogo.svg"
                 alt=""
@@ -80,7 +84,7 @@ export function SiteHeader() {
                 |
               </span>
               <span className={styles.logoWordmark}>
-                <span className={styles.logoPrimary}>T.D. STILLS</span>
+                <span className={styles.logoPrimary}>TD Stills</span>
               </span>
             </Link>
 

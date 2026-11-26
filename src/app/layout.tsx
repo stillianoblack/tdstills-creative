@@ -28,7 +28,7 @@ const sourceSerif = Source_Serif_4({
   weight: ["600", "700"],
 });
 
-const defaultTitle = pageTitle("Filmmaker, Author & Creator");
+const defaultTitle = pageTitle("Creative Director & Creative Technologist");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

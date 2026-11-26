@@ -12,27 +12,25 @@ export const PERSON_NAME = "Tarus D. Stills";
 export const PERSON_ALTERNATE_NAMES = ["T.D. Stills", "TD Stills"] as const;
 
 export const PERSON_JOB_TITLES = [
+  "Creative Director",
+  "Creative Technologist",
   "Filmmaker",
-  "Author",
-  "Speaker",
-  "Creator",
-  "Founder",
 ] as const;
 
 export const PERSON_DESCRIPTION =
-  "Filmmaker, author, speaker, creator, and founder of Caiden's Courage and Montage.";
+  "Creative Director and Creative Technologist working at the intersection of engineering, design, and storytelling.";
 
 export const HOME_META_DESCRIPTION =
-  "Founder of Montage + Creator of Caiden's Courage — Building better ways to create, distribute, and experience stories";
+  "TD Stills is a Creative Director and Creative Technologist at the intersection of engineering, design, and storytelling.";
 
 /** Shorter variant when space is constrained */
 export const HOME_META_DESCRIPTION_SHORT =
-  "Founder of Montage + Creator of Caiden's Courage — Building better ways to create, distribute, and experience stories";
+  "Creative Director and Creative Technologist at the intersection of engineering, design, and storytelling.";
 
-export const IDENTITY_BYLINE = "Filmmaker • Author • Speaker • Creator • Founder";
+export const IDENTITY_BYLINE = "Creative Director & Creative Technologist";
 
 export const IDENTITY_SUPPORTING_COPY =
-  "Founder of Montage + Creator of Caiden's Courage — Building better ways to create, distribute, and experience stories";
+  "At the intersection of Engineering, Design & Storytelling.";
 
 export const SOCIAL_SHARE_IMAGE = "/images/Heros/socialsharing_stilliano.jpg";
 
@@ -55,7 +53,7 @@ export const FOUNDED_ORGANIZATIONS = [
     id: "montage",
     name: "Montage",
     /** Case study on this site — no separate public Montage marketing URL in the repo */
-    path: "/work/montagecms",
+    path: "/projects/montage",
     description: "AI-native media operating system for creators and streaming.",
   },
 ] as const;
@@ -63,17 +61,17 @@ export const FOUNDED_ORGANIZATIONS = [
 /** Public indexable routes for sitemap generation */
 export const SITEMAP_PATHS = [
   "/",
+  "/projects",
+  "/projects/genius-sports",
+  "/projects/state-farm",
+  "/projects/amira-learning",
+  "/projects/caidens-courage",
+  "/projects/montage",
+  "/projects/film",
+  "/projects/hbcu-go",
   "/about",
-  "/product",
-  "/content-strategy",
-  "/books-and-products",
-  "/not-work",
-  "/work/caidens-courage",
-  "/work/montagecms",
-  "/work/hbcugo",
-  "/work/genius-sports",
-  "/work/amira-learning",
-  "/work/state-farm",
+  "/awards",
+  "/contact",
 ] as const;
 
 export function absoluteUrl(path = "/"): string {

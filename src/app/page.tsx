@@ -1,367 +1,136 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import styles from "./creative.module.css";
 import {
-  homeCaidenImages,
-  homeCareerPoints,
-  homeConnectAreas,
-  homeIdeaItems,
-  homeMontageImage,
-  homeMontageProof,
-  homeSocialLinks,
-  homeSpeakingTopics,
-  type HomeIdeaItem,
-} from "@/data/home-thought-leadership";
+  creativeCapabilities,
+  creativeProjects,
+} from "@/data/creative-portfolio";
+import { storiesRecognitionEntries } from "@/data/stories-slate-content";
 import {
   HOME_META_DESCRIPTION,
-  IDENTITY_BYLINE,
-  IDENTITY_SUPPORTING_COPY,
   buildPageMetadata,
   pageTitle,
 } from "@/data/site-seo";
-import styles from "./page.module.css";
-import homeStyles from "./home-editorial.module.css";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: pageTitle("Filmmaker, Author & Creator"),
+  title: pageTitle("Creative Director & Creative Technologist"),
   description: HOME_META_DESCRIPTION,
   path: "/",
   absoluteTitle: true,
 });
 
-export default function Home() {
-  const publishedIdeas = homeIdeaItems.filter(
-    (item): item is HomeIdeaItem & { href: string } => Boolean(item.href) && !item.placeholder,
-  );
-  const visibleSocialLinks = homeSocialLinks.filter((link) => link.href !== "#");
-
+export default function HomePage() {
   return (
-    <div className={`${styles.page} ${homeStyles.home}`}>
-      <main>
-        {/* 01 HERO — two columns: copy left, portrait right */}
-        <section className={homeStyles.hero} aria-labelledby="home-hero-heading">
-          <div className={`${styles.inner} ${homeStyles.heroContent}`}>
-            <div className={homeStyles.heroInner}>
-              <h1 className={homeStyles.heroStatement} id="home-hero-heading">
-                <span aria-hidden>👋🏾 </span>Hello, I&apos;m T. D. Stills.
-              </h1>
-              <p className={homeStyles.heroRoles}>{IDENTITY_BYLINE}</p>
-              <p className={homeStyles.heroIdentity}>{IDENTITY_SUPPORTING_COPY}</p>
-              <p className={homeStyles.heroLead}>
-                Explore what I&apos;m building across media, technology, and original IP
-              </p>
-              <div className={homeStyles.heroActions}>
-                <a href="#caiden" className={homeStyles.heroCta}>
-                  Explore My Work
-                </a>
-              </div>
-            </div>
-            <div className={homeStyles.heroPortrait}>
-              <img
-                src="/images/Heros/mephoto_headshot%201_portfolio.webp"
-                alt="T. D. Stills"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </section>
+    <div className={styles.page}>
+      <header className={`${styles.hero} ${styles.wrap}`}>
+        <h1 className={styles.identity}>TD Stills</h1>
+        <p className={styles.title}>Creative Director & Creative Technologist</p>
+        <p className={styles.statement}>
+          At the intersection of Engineering, Design & Storytelling.
+        </p>
+        <p className={styles.support}>Bringing bold ideas from concept to reality.</p>
+      </header>
 
-        {/* 02 INTRO — under header */}
-        <section
-          id="intro"
-          className={homeStyles.introSection}
-          aria-labelledby="intro-heading"
-        >
-          <div className={styles.inner}>
-            <div className={homeStyles.introInner}>
-              <p className={homeStyles.sectionEyebrow}>About</p>
-              <h2 id="intro-heading" className={homeStyles.introHeading}>
-                Bio
-              </h2>
-              <div className={homeStyles.introProse}>
-                <p>
-                  I&apos;ve always cared about great stories — and how those stories evolve
-                  across platforms, formats, and audiences. For more than 15 years, I&apos;ve
-                  worked at the intersection of storytelling, digital products, and audience
-                  experience across streaming, sports, entertainment, education, and emerging
-                  technology.
-                </p>
-                <p>
-                  Today, I&apos;m especially interested in how neurodivergent kids and young
-                  adults are navigating the changing landscape of media, technology, and
-                  education — how they discover and understand content, how creators are
-                  building for them, and how stories can move across platforms in ways that
-                  are more engaging, accessible, and meaningful.
-                </p>
-              </div>
-              <Link href="/about" className={homeStyles.textCta}>
-                A little more about me →
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* 03 AUTHOR + WORLD BUILDER — Caiden's Courage */}
-        <section
-          id="caiden"
-          className={`${homeStyles.tlSection} ${homeStyles.tlSectionAlt}`}
-          aria-labelledby="caiden-heading"
-        >
-          <div className={`${styles.inner} ${homeStyles.splitSection}`}>
-            <div className={homeStyles.splitCopy}>
-              <p className={homeStyles.sectionEyebrow}>
-                Author + Illustration + Original IP
-              </p>
-              <h2 id="caiden-heading" className={homeStyles.tlHeadingWide}>
-                I&apos;m an author, illustrator and world builder.
-              </h2>
-              <div className={homeStyles.tlProse}>
-                <p>
-                  I created Caiden&apos;s Courage, an original children&apos;s universe
-                  spanning graphic novels, interactive learning, games, technology, and
-                  education.
-                </p>
-                <p>It started with a story. I&apos;m building the world around it.</p>
-              </div>
-              <Link href="/work/caidens-courage" className={homeStyles.textCta}>
-                Explore Caiden&apos;s Courage →
-              </Link>
-            </div>
-            <div className={homeStyles.caidenVisuals}>
-              <div className={homeStyles.caidenHeroMedia}>
-                <img
-                  src={homeCaidenImages.hero.src}
-                  alt={homeCaidenImages.hero.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className={homeStyles.caidenSupportRow}>
-                {homeCaidenImages.support.map((image) => (
-                  <div key={image.src} className={homeStyles.caidenSupportMedia}>
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 04 FOUNDER — Montage */}
-        <section
-          id="montage"
-          className={homeStyles.tlSection}
-          aria-labelledby="montage-heading"
-        >
-          <div className={`${styles.inner} ${homeStyles.splitSection}`}>
-            <div className={homeStyles.splitCopy}>
-              <p className={homeStyles.sectionEyebrow}>Media Technology + AI</p>
-              <h2 id="montage-heading" className={homeStyles.tlHeadingWide}>
-                I&apos;m the founder of Montage.
-              </h2>
-              <div className={homeStyles.tlProse}>
-                <p>
-                  I started Montage because I believe creators need more than another
-                  place to upload content. They need infrastructure to manage, program,
-                  distribute, understand, and grow their media.
-                </p>
-                <p>
-                  Today, Montage is evolving into an AI-native media operating system
-                  connecting content, streaming, distribution, analytics, and creator
-                  workflows.
-                </p>
-              </div>
-              <ul className={homeStyles.proofGrid}>
-                {homeMontageProof.map((point) => (
-                  <li key={point.id} className={homeStyles.proofItem}>
-                    <p className={homeStyles.proofValue}>{point.value}</p>
-                    <p className={homeStyles.proofLabel}>{point.label}</p>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/work/montagecms" className={homeStyles.textCta}>
-                Explore Montage →
-              </Link>
-            </div>
-            <div className={homeStyles.splitMedia}>
-              <img
-                src={homeMontageImage.src}
-                alt={homeMontageImage.alt}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* 05 CAREER CREDIBILITY */}
-        <section
-          id="career"
-          className={`${homeStyles.tlSection} ${homeStyles.tlSectionAlt}`}
-          aria-labelledby="career-heading"
-        >
-          <div className={styles.inner}>
-            <h2 id="career-heading" className={homeStyles.tlHeadingWide}>
-              I&apos;ve spent my career building what&apos;s next.
+      <section className={styles.section} aria-labelledby="selected-work-heading">
+        <div className={styles.wrap}>
+          <div className={styles.sectionHead}>
+            <h2 id="selected-work-heading" className={styles.sectionTitle}>
+              Selected Projects
             </h2>
-            <p className={homeStyles.tlLead}>
-              Before building my own companies, I helped shape products and experiences
-              across streaming, sports, entertainment, education, and consumer technology.
-            </p>
-            <ul className={homeStyles.careerGrid}>
-              {homeCareerPoints.map((point) => (
-                <li key={point.id} className={homeStyles.careerItem}>
-                  <p className={homeStyles.careerOrg}>{point.org}</p>
-                  <p className={homeStyles.careerValue}>{point.value}</p>
-                  <p className={homeStyles.careerLabel}>{point.label}</p>
-                </li>
-              ))}
-            </ul>
+            <Link className={styles.sectionLink} href="/projects">
+              All projects
+            </Link>
           </div>
-        </section>
-
-        {publishedIdeas.length > 0 ? (
-          <section id="ideas" className={homeStyles.tlSection} aria-labelledby="ideas-heading">
-            <div className={styles.inner}>
-              <p className={homeStyles.sectionEyebrow}>Ideas</p>
-              <h2 id="ideas-heading" className={homeStyles.tlHeadingWide}>
-                I&apos;m sharing what I&apos;m learning.
-              </h2>
-              <p className={homeStyles.tlLead}>
-                I&apos;m building in public across media, AI, original IP, the creator
-                economy, and product leadership — sharing the ideas, experiments, and
-                lessons I&apos;m learning along the way.
-              </p>
-              <ul className={homeStyles.ideaCards}>
-                {publishedIdeas.map((item) => (
-                  <li key={item.id} className={homeStyles.ideaCard}>
-                    <a href={item.href} className={homeStyles.ideaCardLink}>
-                      <span className={homeStyles.ideaCategory}>{item.category}</span>
-                      <p className={homeStyles.ideaTitle}>{item.title}</p>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        ) : null}
-
-        {/* 07 SPEAKING */}
-        <section
-          id="speaking"
-          className={`${homeStyles.tlSection} ${homeStyles.tlSectionAlt}`}
-          aria-labelledby="speaking-heading"
-        >
-          <div className={`${styles.inner} ${homeStyles.speakingLayout}`}>
-            <div className={homeStyles.speakingCopy}>
-              <p className={homeStyles.sectionEyebrow}>Speaking</p>
-              <h2 id="speaking-heading" className={homeStyles.tlHeadingWide}>
-                I speak about what I&apos;m building.
-              </h2>
-              <p className={homeStyles.tlLead}>
-                I share what I&apos;m learning about entrepreneurship, media technology,
-                AI, storytelling, product innovation, original IP, and the creator
-                economy.
-              </p>
-              <ul className={homeStyles.topicList}>
-                {homeSpeakingTopics.map((topic) => (
-                  <li key={topic}>{topic}</li>
-                ))}
-              </ul>
-              <p className={homeStyles.speakingCredit}>
-                Speaker — Compton College Film Festival
-              </p>
-              <a
-                className={homeStyles.heroCta}
-                href="mailto:stills@montage.tv?subject=Speaking%20Inquiry"
+          <div className={styles.grid}>
+            {creativeProjects.map((project) => (
+              <Link
+                key={project.slug}
+                className={styles.card}
+                href={`/projects/${project.slug}`}
               >
-                Invite Tarus to Speak
-              </a>
-            </div>
-            <div className={homeStyles.speakingMedia}>
-              <img
-                src="/images/home/mespeaking.webp"
-                alt="Tarus D. Stills speaking with a microphone"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+                <div className={styles.cardMedia}>
+                  <img src={project.image} alt={project.imageAlt} />
+                </div>
+                <h3 className={styles.cardTitle}>{project.title}</h3>
+                <p className={styles.cardLabel}>{project.label}</p>
+              </Link>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 08 MISSION */}
-        <section
-          id="mission"
-          className={homeStyles.missionSection}
-          aria-labelledby="mission-heading"
-        >
-          <div className={`${styles.inner} ${homeStyles.missionLayout}`}>
-            <div className={homeStyles.missionMedia}>
-              <img
-                src="/images/home/meandkid_reading.webp"
-                alt="Tarus reading with a young storyteller"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className={homeStyles.missionCopy}>
-              <h2 id="mission-heading" className={homeStyles.missionHeading}>
-                Stories should create more storytellers.
-              </h2>
-              <p>
-                I believe the things we build should create opportunities for other
-                people to build, too. That means supporting young storytellers, creators,
-                educators, and communities with the confidence and tools to bring their
-                own ideas into the world.
-              </p>
-            </div>
+      <section className={styles.section} aria-labelledby="capabilities-heading">
+        <div className={styles.wrap}>
+          <h2 id="capabilities-heading" className={styles.sectionTitle}>
+            Creative Capabilities
+          </h2>
+          <div className={styles.disciplines} style={{ marginTop: "2rem" }}>
+            {creativeCapabilities.map((item) => (
+              <article key={item.title} className={styles.discipline}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 09 CONNECT */}
-        <section
-          id="contact"
-          className={homeStyles.connectSection}
-          aria-labelledby="contact-heading"
-        >
-          <div className={styles.inner}>
-            <h2 id="contact-heading" className={homeStyles.connectHeading}>
-              Let&apos;s connect.
-            </h2>
-            <p className={homeStyles.connectBody}>
-              I&apos;m always interested in conversations around media, technology,
-              original IP, emerging platforms, and what&apos;s being built next.
+      <section className={styles.section} aria-labelledby="about-preview-heading">
+        <div className={styles.wrap}>
+          <h2 id="about-preview-heading" className={styles.sectionTitle}>
+            About
+          </h2>
+          <div className={styles.prose} style={{ marginTop: "1.5rem" }}>
+            <p>
+              I&apos;m a multidisciplinary Creative Director and Creative Technologist
+              working at the intersection of engineering, design, and storytelling.
             </p>
-            <ul className={homeStyles.connectAreas}>
-              {homeConnectAreas.map((area) => (
-                <li key={area}>{area}</li>
-              ))}
-            </ul>
-            <a className={homeStyles.heroCta} href="mailto:stills@montage.tv">
-              Get in Touch
-            </a>
-            <ul className={homeStyles.socialLinks}>
-              {visibleSocialLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    {...(link.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p>
+              My work spans entertainment, sports, media, education, and emerging
+              technology, combining creative exploration with technical execution to
+              bring ambitious ideas to life.
+            </p>
+            <p>
+              From interactive experiences and motion systems to AI-powered platforms,
+              film, and original intellectual property, I create experiences that
+              connect with people.
+            </p>
+            <p>
+              <Link className={styles.textLink} href="/about">
+                Read the full story
+              </Link>
+            </p>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="recognition-heading">
+        <div className={styles.wrap}>
+          <div className={styles.sectionHead}>
+            <h2 id="recognition-heading" className={styles.sectionTitle}>
+              Recognition
+            </h2>
+            <Link className={styles.sectionLink} href="/awards">
+              Awards
+            </Link>
+          </div>
+          <div className={styles.recognition}>
+            {storiesRecognitionEntries.map((entry) => (
+              <article key={entry.id}>
+                <h3>{entry.title}</h3>
+                <p>{entry.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="contact-heading">
+        <div className={`${styles.wrap} ${styles.contact}`}>
+          <h2 id="contact-heading">Let&apos;s make something meaningful.</h2>
+          <a href="mailto:stills@montage.tv">stills@montage.tv</a>
+        </div>
+      </section>
     </div>
   );
 }

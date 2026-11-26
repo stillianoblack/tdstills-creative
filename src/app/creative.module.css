@@ -1,0 +1,369 @@
+.page {
+  background: #f6f4ef;
+  color: #161513;
+  padding: 7.5rem 0 0;
+}
+
+.wrap {
+  width: min(1180px, calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 2.5rem 0 4.5rem;
+}
+
+.kicker {
+  margin: 0 0 1.25rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5e5a52;
+}
+
+.identity {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(4.5rem, 12vw, 9.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.84;
+}
+
+.title {
+  margin: 1.25rem 0 0;
+  max-width: 16ch;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.statement {
+  margin: 2rem 0 0;
+  max-width: 18ch;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.support {
+  margin: 1rem 0 0;
+  color: #5e5a52;
+  font-size: 1.05rem;
+}
+
+.reel {
+  padding-bottom: 4.5rem;
+}
+
+.reel video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  object-fit: cover;
+}
+
+.section {
+  padding: 4.5rem 0;
+  border-top: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.sectionLink {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem 1.5rem;
+}
+
+.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardMedia {
+  overflow: hidden;
+  background: #e7e2d8;
+  aspect-ratio: 16 / 10;
+}
+
+.cardMedia img,
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 520ms ease;
+}
+
+.card:hover .cardMedia img,
+.card:focus-visible .cardMedia img {
+  transform: scale(1.035);
+}
+
+.card:focus-visible {
+  outline: 2px solid #161513;
+  outline-offset: 6px;
+}
+
+.cardTitle {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.cardLabel {
+  margin: 0.3rem 0 0;
+  color: #5e5a52;
+  font-size: 0.95rem;
+}
+
+.disciplines {
+  display: grid;
+  gap: 2rem;
+}
+
+.discipline h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.discipline p,
+.prose p,
+.projectBlock p {
+  margin: 0;
+  max-width: 42rem;
+  color: #2c2a26;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.prose {
+  display: grid;
+  gap: 1rem;
+}
+
+.recognition {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.recognition h2,
+.recognition h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.recognition p {
+  margin: 0.25rem 0 0;
+  color: #5e5a52;
+}
+
+.contact h1,
+.contact h2 {
+  margin: 0;
+  max-width: 12ch;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.contact a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: inherit;
+  font-size: 1.15rem;
+  text-underline-offset: 0.22em;
+}
+
+.contact a:focus-visible,
+.sectionLink:focus-visible,
+.textLink:focus-visible {
+  outline: 2px solid #161513;
+  outline-offset: 4px;
+}
+
+.projectHero {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.projectHero h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(3.2rem, 8vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+.frame {
+  overflow: hidden;
+  background: #e7e2d8;
+  aspect-ratio: 16 / 9;
+}
+
+.projectBody {
+  display: grid;
+  gap: 2.25rem;
+  padding: 2.5rem 0 4rem;
+}
+
+.projectBlock h2 {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5e5a52;
+}
+
+.gallery {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.textLink {
+  color: inherit;
+}
+
+.group {
+  margin-top: 3.5rem;
+}
+
+.group h2 {
+  margin: 0 0 1.25rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5e5a52;
+}
+
+.portrait {
+  width: min(100%, 420px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #e7e2d8;
+}
+
+.experience {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.experience li {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+.experience strong {
+  font-weight: 600;
+}
+
+.experience span {
+  color: #5e5a52;
+}
+
+@media (min-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grid .card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .grid .card:first-child .cardMedia {
+    aspect-ratio: 16 / 8;
+  }
+
+  .disciplines {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 3rem;
+  }
+
+  .aboutSplit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.7fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .gallery {
+    grid-template-columns: 1.3fr 0.7fr;
+  }
+
+  .gallery .frame:first-child {
+    grid-row: span 2;
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding-top: 6.25rem;
+  }
+
+  .wrap {
+    width: min(1180px, calc(100% - 1.5rem));
+  }
+
+  .sectionHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardMedia img,
+  .frame img {
+    transition: none;
+  }
+
+  .card:hover .cardMedia img,
+  .card:focus-visible .cardMedia img {
+    transform: none;
+  }
+}

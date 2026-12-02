@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 /** Canonical personal site */
 export const SITE_URL = "https://tdstills.com";
 
-/** Site branding / short-form creative name */
-export const SITE_NAME = "T.D. Stills";
+/** Creative brand name used in titles and schema */
+export const SITE_NAME = "TD Stills";
 
 /** Full legal / professional name for Person schema and long-form bio */
 export const PERSON_NAME = "Tarus D. Stills";
@@ -14,18 +14,17 @@ export const PERSON_ALTERNATE_NAMES = ["T.D. Stills", "TD Stills"] as const;
 export const PERSON_JOB_TITLES = [
   "Creative Director",
   "Creative Technologist",
-  "Filmmaker",
 ] as const;
 
 export const PERSON_DESCRIPTION =
-  "Creative Director and Creative Technologist working at the intersection of engineering, design, and storytelling.";
+  "Creative director, creative technologist, and the creator, author, and illustrator of Caiden's Courage.";
 
 export const HOME_META_DESCRIPTION =
-  "TD Stills is a Creative Director and Creative Technologist at the intersection of engineering, design, and storytelling.";
+  "TD Stills is a creative director and creative technologist working at the intersection of design, engineering, and storytelling.";
 
 /** Shorter variant when space is constrained */
 export const HOME_META_DESCRIPTION_SHORT =
-  "Creative Director and Creative Technologist at the intersection of engineering, design, and storytelling.";
+  "Creative director and creative technologist at the intersection of design, engineering, and storytelling.";
 
 export const IDENTITY_BYLINE = "Creative Director & Creative Technologist";
 
@@ -45,9 +44,10 @@ export const FOUNDED_ORGANIZATIONS = [
   {
     id: "caidens-courage",
     name: "Caiden's Courage",
-    /** Real project URL already used on the site */
-    url: "https://caidenvale.com",
-    description: "Original children's story world and emotional confidence platform.",
+    /** Current public brand site */
+    url: "https://caidenscourage.com/",
+    description:
+      "Original children's entertainment property by creator, author, and illustrator Tarus D. Stills, spanning publishing, character design, illustration, and world-building.",
   },
   {
     id: "montage",
@@ -63,6 +63,7 @@ export const SITEMAP_PATHS = [
   "/",
   "/projects",
   "/projects/genius-sports",
+  "/projects/cartoon-network",
   "/projects/state-farm",
   "/projects/amira-learning",
   "/projects/caidens-courage",
@@ -113,6 +114,15 @@ export function buildPageMetadata({
       url,
       siteName: SITE_NAME,
       type: "website",
+      images: [
+        {
+          url: SOCIAL_SHARE_IMAGE,
+          width: 1200,
+          height: 675,
+          type: "image/jpeg",
+          alt: fullTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",

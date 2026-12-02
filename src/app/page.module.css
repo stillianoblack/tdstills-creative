@@ -2427,3 +2427,91 @@
     text-align: left;
   }
 }
+
+.siteHeaderHome {
+  top: 0;
+  background: #f6f4ef;
+}
+
+.siteHeaderHome .siteHeaderShell {
+  width: min(1360px, calc(100% - 3rem));
+  max-width: none;
+  padding-inline: 0;
+}
+
+.siteHeaderHome .siteHeaderBar,
+.siteHeaderHome.siteHeaderElevated .siteHeaderBar {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.siteHeaderHome .headerRow {
+  height: 4.5rem;
+  padding: 0;
+}
+
+.siteHeaderHome .logoMark {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+.siteHeaderHome .logo,
+.siteHeaderHome.siteHeaderElevated .logo {
+  color: #000;
+}
+
+.siteHeaderHome .logoPrimary {
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  text-transform: none;
+}
+
+.siteHeaderHome .nav {
+  gap: clamp(1.15rem, 2vw, 2.25rem);
+}
+
+.siteHeaderHome .nav a,
+.siteHeaderHome.siteHeaderElevated .nav a {
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #000;
+}
+
+.siteHeaderHome .nav a:hover,
+.siteHeaderHome.siteHeaderElevated .nav a:not(.navCta):hover {
+  color: #000;
+  opacity: 0.55;
+}
+
+.siteHeaderHome .menuButton,
+.siteHeaderHome.siteHeaderElevated .menuButton {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #000;
+}
+
+@media (max-width: 720px) {
+  .siteHeaderHome .siteHeaderShell {
+    width: min(1360px, calc(100% - 1.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siteHeaderHome .siteHeaderBar,
+  .siteHeaderHome .logo,
+  .siteHeaderHome .nav a,
+  .siteHeaderHome .menuButton {
+    transition: none;
+  }
+}

@@ -19,6 +19,55 @@ export type CreativeProject = {
   execution: string;
   recognition?: string;
   gallery: Array<{ src: string; alt: string }>;
+  /** Hidden from the homepage and projects index. The project page stays available. */
+  listed?: boolean;
+  /** Verified public site. The project header hides the link when this is absent. */
+  liveUrl?: string;
+  /** Place the overview above the hero media, then omit it from the body. */
+  leadWithOverview?: boolean;
+  galleryPresentation?: "stacked";
+  disciplines?: readonly string[];
+  featuredVideo?: string;
+  /** Second full-width film, directly under the featured video. */
+  secondaryVideo?: string;
+  /** Third full-width film, directly under the secondary video. */
+  tertiaryVideo?: string;
+  /** Personal credit. Shown without claiming direction of the whole production. */
+  credit?: string;
+  /** Short editorial line under the project header. */
+  lead?: string;
+  intro?: readonly string[];
+  chapters?: readonly {
+    video: string;
+    videoLabel: string;
+    title: string;
+    kicker: string;
+    paragraphs: readonly string[];
+  }[];
+  /** Homepage hover preview. Omitted projects keep the static card. */
+  previewVideo?: string;
+  positioning?: string;
+  spread?: {
+    title: string;
+    kicker: string;
+    paragraphs: readonly string[];
+    loopsTitle: string;
+    loopsBrief: string;
+    loops: readonly { src: string; number: string; title: string }[];
+  };
+  /** Homepage and cards still use `image`. Set false to keep that still out of the project header. */
+  showHeaderStill?: boolean;
+  motion?: readonly { src: string; title: string }[];
+  campaigns?: {
+    heading: string;
+    description: string;
+    items: readonly {
+      src: string;
+      meta: string;
+      title: string;
+      subtitle: string;
+    }[];
+  };
 };
 
 export const creativeCapabilities = [
@@ -44,16 +93,25 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "genius-sports",
     title: "Genius Sports",
-    label: "Interactive Experiences",
+    label: "Fan Engagement + Genius IQ",
+    previewVideo: "/videos/2025_augmentation_showcase_reel_v1%20(1080p).mp4",
     discipline: "Motion & Interaction",
     image: "/images/Selected%20Works/GeniusSports/genius-sports-hero.webp",
     imageAlt: "Genius Sports fan engagement experience",
+    disciplines: [
+      "Creative Direction",
+      "Interactive Experiences",
+      "Product Design",
+      "Sports Technology",
+      "Data Visualization",
+    ],
+    featuredVideo:
+      "/videos/2025_augmentation_showcase_reel_v1%20(1080p).mp4",
     overview:
-      "Interactive fan experiences for Genius Sports, connecting content, participation, and partner branding across a broader Fan Engagement system.",
+      "Reimagining the live sports experience through interactive technology, intelligent data visualization, and immersive digital storytelling. Bringing fans closer to the game by transforming real-time sports data into meaningful, engaging experiences.",
     challenge:
       "Separate engagement products needed a shared system for content, widgets, partner branding, and fan participation.",
-    role:
-      "Principal Product Design & Growth Strategist. I led audience engagement work across Genius Reels, interactive widgets, partner branding, and the Lean Design Framework.",
+    role: "Principal Product Designer",
     approach:
       "The work moved from customer and partner discovery into co-created concepts, validation, and a partner beta, then into reusable platform capabilities.",
     execution:
@@ -72,12 +130,130 @@ export const creativeProjects: CreativeProject[] = [
         alt: "Genius Sports platform",
       },
     ],
+    motion: [
+      {
+        src: "/videos/GIQ-Augmentation.webm",
+        title: "Genius IQ — Augmentation",
+      },
+      {
+        src: "/videos/GIQ-Machine-Learning.webm",
+        title: "Genius IQ — Machine Learning",
+      },
+    ],
+  },
+  {
+    slug: "cartoon-network",
+    title: "Cartoon Network",
+    label: "NBA All-Star Slam Dunk Contest",
+    discipline: "Creative Direction",
+    image:
+      "/images/Selected%20Works/2x2selected_works/cartoon_network_allstardunk.webp",
+    imageAlt:
+      "Cartoon Network NBA All-Star Slam Dunk broadcast with Teen Titans characters",
+    disciplines: [
+      "Animation",
+      "Motion Design",
+      "Branded Entertainment",
+      "Visual Effects",
+      "Sports Entertainment",
+    ],
+    positioning: "Animation, Motion Design & Branded Entertainment",
+    credit: "Interactive + Creative Experience Producer",
+    lead: "Where basketball meets animation.",
+    intro: [
+      "What happens when the energy of the NBA Slam Dunk Contest collides with the imagination of Cartoon Network? A new kind of sports entertainment emerges, blending live-action footage, animated characters, playful visual effects, and branded storytelling.",
+      "Created for Cartoon Network's special edition of the NBA All-Star Slam Dunk Contest presented by Nike, the project transformed real basketball moments into an animated experience for a new generation of fans.",
+    ],
+    showHeaderStill: false,
+    galleryPresentation: "stacked",
+    previewVideo: "/videos/501_Meatballs_Dunk_2022-09-22-201736_oyol.mp4",
+    overview:
+      "Where basketball meets animation. A Cartoon Network special edition of the NBA All-Star Slam Dunk Contest presented by Nike.",
+    challenge: "",
+    role: "Interactive + Creative Experience Producer on Cartoon Network x Allstar Dunk.",
+    approach: "",
+    execution: "",
+    chapters: [
+      {
+        video: "/videos/CN_portfolio.mp4",
+        videoLabel: "Cartoon Network NBA All-Star Slam Dunk portfolio film",
+        title: "Reimagining the Game",
+        kicker: "The Creative Challenge",
+        paragraphs: [
+          "How do you turn one of basketball's biggest moments into an experience that feels unmistakably Cartoon Network?",
+          "The challenge was to bring the excitement of the NBA Slam Dunk Contest into a world of animated characters, unexpected humor, and playful visual effects. The experience needed to feel natural alongside real basketball footage while introducing a new layer of entertainment for younger fans.",
+        ],
+      },
+      {
+        video: "/videos/cartoon_network_teen_titans_go_takeover_promo.mp4",
+        videoLabel: "Teen Titans GO takeover promo",
+        title: "A Cartoon Network Takeover",
+        kicker: "The Creative Brief",
+        paragraphs: [
+          "Bring the personality of Teen Titans GO! into the world of professional basketball.",
+          "The brand promo needed to connect Cartoon Network's familiar characters with the energy of NBA All-Star Weekend. Animation, humor, and visual storytelling helped create a playful crossover between sports and entertainment, giving fans a new way to experience the game.",
+        ],
+      },
+      {
+        video: "/videos/NBA-SLAM_Loop1%20(1).mp4",
+        videoLabel: "NBA Slam Dunk animation loop",
+        title: "Beyond the Broadcast",
+        kicker: "The Creative Challenge",
+        paragraphs: [
+          "Live sports are unpredictable. Every dunk, missed shot, and unexpected moment creates a new creative opportunity.",
+          "The challenge was to build a flexible animation toolkit that could respond to different basketball moments.",
+        ],
+      },
+    ],
+    spread: {
+      title: "Designed for the Unexpected",
+      kicker: "The Creative Brief",
+      paragraphs: [
+        "Live basketball does not wait for a storyboard. The work was an adaptable animation toolkit: character motion, visual effects, and branded humor that could meet a dunk, a miss, or a moment nobody planned.",
+        "The broadcast stayed a broadcast. Nothing here asks a viewer to control the animation. The portfolio is where those motion studies can be played.",
+      ],
+      loopsTitle: "Animation Loops",
+      loopsBrief: "Four short studies from the Slam Dunk toolkit.",
+      loops: [
+        {
+          number: "01",
+          title: "Meatballs Dunk",
+          src: "/videos/501_Meatballs_Dunk_2022-09-22-201736_oyol.mp4",
+        },
+        {
+          number: "02",
+          title: "Waffles",
+          src: "/videos/506_Waffles04_2022-09-22-201807_ocne.mp4",
+        },
+        {
+          number: "03",
+          title: "TWU Song",
+          src: "/videos/NBA_SLAM_TWUSong.mp4",
+        },
+        {
+          number: "04",
+          title: "Meatballs",
+          src: "/videos/NBA_SLAM_Meatballs.mp4",
+        },
+      ],
+    },
+    gallery: [
+      {
+        src: "/images/Selected%20Works/2x2selected_works/cartoon_network_allstardunk.webp",
+        alt: "Cartoon Network NBA All-Star Slam Dunk broadcast with Teen Titans characters",
+      },
+      {
+        src: "/images/Behind%20The%20Scenes/slamdunk_cartoon_commercial_thumbnail.webp",
+        alt: "Cartoon Network NBA All-Star Slam Dunk title animation",
+      },
+    ],
   },
   {
     slug: "state-farm",
     title: "State Farm",
     label: "Design Systems",
     discipline: "Creative Direction",
+    listed: false,
     image: "/images/Selected%20Works/StateFarm/state-farm-hero.webp",
     imageAlt: "State Farm digital experience",
     overview:
@@ -112,6 +288,13 @@ export const creativeProjects: CreativeProject[] = [
     discipline: "Creative Technology",
     image: "/images/Heros/Amira_Hero_2.webp",
     imageAlt: "Amira Learning interactive experience",
+    liveUrl: "https://www.amiralearning.com/",
+    leadWithOverview: true,
+    galleryPresentation: "stacked",
+    featuredVideo: "/videos/AmiraLearning.mp4",
+    secondaryVideo: "/videos/DrBackfire_Character.mp4",
+    tertiaryVideo: "/videos/catch-that-bot-title-card.mp4",
+    showHeaderStill: false,
     overview:
       "Interactive learning experiences for Amira, combining reading practice with character, progression, and emotional reinforcement.",
     challenge:
@@ -124,26 +307,38 @@ export const creativeProjects: CreativeProject[] = [
       "Progression systems, reward moments, character animation, and marketing films that show the experience in motion.",
     gallery: [
       {
-        src: "/images/Selected%20Works/Amira/wewon_.webp",
-        alt: "Amira learning progression",
-      },
-      {
-        src: "/images/Selected%20Works/Amira/CharacterTakeaways.webp",
-        alt: "Amira character feedback",
-      },
-      {
-        src: "/images/Selected%20Works/Amira/feedback.webp",
-        alt: "Amira feedback moments",
+        src: "/images/Heros/Amira_Hero_2.webp",
+        alt: "Amira Learning interactive experience",
       },
     ],
+    campaigns: {
+      heading: "In-Game Marketing & Interactive Experiences",
+      description:
+        "Bringing learning to life through character-driven motion, interactive storytelling, and playful moments that celebrate student progress and encourage engagement.",
+      items: [
+        {
+          src: "/videos/Amira_Marketing_9x16_1.mp4",
+          meta: "Campaign 01 — 9:16",
+          title: "Look what I did in Amira today",
+          subtitle: "Student celebration loop",
+        },
+        {
+          src: "/videos/Amira_Marketing_9x16_2.mp4",
+          meta: "Campaign 02 — 9:16",
+          title: "Listen!",
+          subtitle: "Voice-assisted reading interaction",
+        },
+      ],
+    },
   },
   {
     slug: "caidens-courage",
     title: "Caiden's Courage",
     label: "Original IP & World-building",
     discipline: "Original IP",
-    image: "/images/Heros/Caidencourage_Hero.webp",
-    imageAlt: "Caiden's Courage story world",
+    image: "/images/caidens-courage/hero/Courage_Brand_Hero%20copy.webp",
+    imageAlt:
+      "Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences.",
     overview:
       "An original children's story world about confidence, imagination, and courage, spanning books, illustration, and interactive storytelling.",
     challenge:

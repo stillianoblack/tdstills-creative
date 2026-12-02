@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./page.module.css";
+import { TdMark } from "./TdMark";
 
 const navLinks: Array<{ href: string; label: string; cta?: boolean }> = [
   { href: "/", label: "Home" },
@@ -64,27 +65,19 @@ export function SiteHeader() {
   }, []);
 
   const showElevated = isLightHeaderPage || navElevated || menuOpen;
+  const isHome = pathname === "/";
 
   return (
     <header
-      className={`${styles.siteHeader} ${showElevated ? styles.siteHeaderElevated : ""}`}
+      className={`${styles.siteHeader} ${showElevated ? styles.siteHeaderElevated : ""} ${isHome ? styles.siteHeaderHome : ""}`}
     >
       <div className={styles.siteHeaderShell}>
         <div className={styles.siteHeaderBar}>
           <div className={styles.headerRow}>
             <Link href="/" className={styles.logo} aria-label="TD Stills home">
-              <img
-                src="/images/SVGS/TDLogo.svg"
-                alt=""
-                className={styles.logoMark}
-                width={36}
-                height={36}
-              />
-              <span className={styles.logoDivider} aria-hidden>
-                |
-              </span>
+              <TdMark className={styles.logoMark} />
               <span className={styles.logoWordmark}>
-                <span className={styles.logoPrimary}>TD Stills</span>
+                <span className={styles.logoPrimary}>TD STILLS</span>
               </span>
             </Link>
 

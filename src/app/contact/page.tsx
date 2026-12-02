@@ -14,7 +14,7 @@ export default function ContactPage() {
       <div className={`${styles.wrap} ${styles.contact}`}>
         <p className={styles.kicker}>Contact</p>
         <h1>Let&apos;s make something meaningful.</h1>
-        <a href="mailto:stills@montage.tv">stills@montage.tv</a>
+        <a href="mailto:tarusstills06@gmail.com">tarusstills06@gmail.com</a>
       </div>
     </div>
   );

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GeniusSportsCard } from "./GeniusSportsCard";
+import { TrustedByVideo } from "./TrustedByVideo";
 import styles from "./creative.module.css";
 import {
   creativeCapabilities,
@@ -21,15 +23,24 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function HomePage() {
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.home}`}>
       <header className={`${styles.hero} ${styles.wrap}`}>
-        <h1 className={styles.identity}>TD Stills</h1>
+        <h1 className={styles.identity}>STILLS.</h1>
         <p className={styles.title}>Creative Director & Creative Technologist</p>
         <p className={styles.statement}>
           At the intersection of Engineering, Design & Storytelling.
         </p>
         <p className={styles.support}>Bringing bold ideas from concept to reality.</p>
       </header>
+
+      <section className={`${styles.reel} ${styles.wrap}`} aria-label="Demo reel">
+        <div className={styles.reelFrame}>
+          <TrustedByVideo
+            src="/videos/demo_2026.mp4"
+            ariaLabel="Demo reel"
+          />
+        </div>
+      </section>
 
       <section className={styles.section} aria-labelledby="selected-work-heading">
         <div className={styles.wrap}>
@@ -42,19 +53,37 @@ export default function HomePage() {
             </Link>
           </div>
           <div className={styles.grid}>
-            {creativeProjects.map((project) => (
-              <Link
-                key={project.slug}
-                className={styles.card}
-                href={`/projects/${project.slug}`}
-              >
-                <div className={styles.cardMedia}>
-                  <img src={project.image} alt={project.imageAlt} />
-                </div>
-                <h3 className={styles.cardTitle}>{project.title}</h3>
-                <p className={styles.cardLabel}>{project.label}</p>
-              </Link>
-            ))}
+            {creativeProjects.filter((project) => project.listed !== false).map((project) =>
+              project.previewVideo ? (
+                <GeniusSportsCard
+                  key={project.slug}
+                  href={`/projects/${project.slug}`}
+                  image={project.image}
+                  imageAlt={project.imageAlt}
+                  title={project.title}
+                  label={project.label}
+                  previewSrc={project.previewVideo}
+                />
+              ) : (
+                <Link
+                  key={project.slug}
+                  className={styles.card}
+                  href={`/projects/${project.slug}`}
+                >
+                  <div
+                    className={
+                      project.slug === "caidens-courage"
+                        ? `${styles.cardMedia} ${styles.cardMediaFull}`
+                        : styles.cardMedia
+                    }
+                  >
+                    <img src={project.image} alt={project.imageAlt} />
+                  </div>
+                  <h3 className={styles.cardTitle}>{project.title}</h3>
+                  <p className={styles.cardLabel}>{project.label}</p>
+                </Link>
+              ),
+            )}
           </div>
         </div>
       </section>
@@ -82,18 +111,17 @@ export default function HomePage() {
           </h2>
           <div className={styles.prose} style={{ marginTop: "1.5rem" }}>
             <p>
-              I&apos;m a multidisciplinary Creative Director and Creative Technologist
-              working at the intersection of engineering, design, and storytelling.
+              I&apos;m a multidisciplinary creative director and creative technologist
+              working at the intersection of design, engineering, and storytelling.
             </p>
             <p>
-              My work spans entertainment, sports, media, education, and emerging
-              technology, combining creative exploration with technical execution to
-              bring ambitious ideas to life.
+              My work spans entertainment, sports, brand identity, motion, interactive
+              experiences, and original intellectual property.
             </p>
             <p>
-              From interactive experiences and motion systems to AI-powered platforms,
-              film, and original intellectual property, I create experiences that
-              connect with people.
+              I&apos;m also the creator, author, and illustrator of Caiden&apos;s Courage,
+              an original children&apos;s entertainment property that brings together
+              publishing, character design, interactive learning, and world-building.
             </p>
             <p>
               <Link className={styles.textLink} href="/about">
@@ -128,7 +156,7 @@ export default function HomePage() {
       <section className={styles.section} aria-labelledby="contact-heading">
         <div className={`${styles.wrap} ${styles.contact}`}>
           <h2 id="contact-heading">Let&apos;s make something meaningful.</h2>
-          <a href="mailto:stills@montage.tv">stills@montage.tv</a>
+          <a href="mailto:tarusstills06@gmail.com">tarusstills06@gmail.com</a>
         </div>
       </section>
     </div>

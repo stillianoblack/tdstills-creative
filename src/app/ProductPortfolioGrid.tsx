@@ -24,7 +24,7 @@ const productCategories: Record<string, string> = {
   hbcugo: "Head of Product",
   "local-now": "Product Manager",
   montagecms: "Head of Product, Design, and Content",
-  "genius-sports": "Principal Product",
+  "genius-sports": "Principal Product Designer",
   "amira-learning": "Interactive Product Manager",
 };
 

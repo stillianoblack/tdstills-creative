@@ -210,7 +210,7 @@ export function HomePageArchiveV1() {
                 entertainment experiences, platforms, and creative systems that need to
                 move from idea to launch.
               </p>
-              <a className={styles.footerCtaButton} href="mailto:stills@montage.tv">
+              <a className={styles.footerCtaButton} href="mailto:tarusstills06@gmail.com">
                 Start a Conversation
               </a>
             </div>

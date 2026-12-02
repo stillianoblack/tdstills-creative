@@ -6,6 +6,10 @@ import styles from "./page.module.css";
 type TrustedByVideoProps = {
   src: string;
   ariaLabel?: string;
+  /** CSS aspect-ratio, used to reserve space before the file has metadata. */
+  frameRatio?: string;
+  /** Skip autoplay when the visitor prefers reduced motion. Manual play still works. */
+  honorReducedMotion?: boolean;
 };
 
 function IconPlay() {
@@ -53,6 +57,20 @@ function IconMuted() {
   );
 }
 
+function IconFullscreen() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function IconUnmuted() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -72,9 +90,17 @@ function IconUnmuted() {
   );
 }
 
+function prefersReducedMotion(enabled: boolean) {
+  return (
+    enabled && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 export function TrustedByVideo({
   src,
   ariaLabel = "Product and experience demo reel",
+  frameRatio,
+  honorReducedMotion = false,
 }: TrustedByVideoProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -83,6 +109,7 @@ export function TrustedByVideo({
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [userPaused, setUserPaused] = useState(false);
+  const primedStill = useRef(false);
 
   useEffect(() => {
     const node = rootRef.current;
@@ -110,13 +137,25 @@ export function TrustedByVideo({
       return;
     }
 
+    if (prefersReducedMotion(honorReducedMotion)) {
+      if (!primedStill.current) {
+        primedStill.current = true;
+        video.preload = "auto";
+        video.load();
+      }
+      if (!isVisible) {
+        video.pause();
+      }
+      return;
+    }
+
     if (isVisible && !userPaused) {
       void video.play().catch(() => setPlaying(false));
       return;
     }
 
     video.pause();
-  }, [isVisible, shouldLoad, userPaused]);
+  }, [honorReducedMotion, isVisible, shouldLoad, userPaused]);
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -135,6 +174,16 @@ export function TrustedByVideo({
     setPlaying(false);
   };
 
+  const toggleFullscreen = () => {
+    const node = rootRef.current;
+    if (!node) return;
+    if (document.fullscreenElement === node) {
+      void document.exitFullscreen();
+      return;
+    }
+    void node.requestFullscreen();
+  };
+
   const toggleMute = () => {
     const next = !muted;
     setMuted(next);
@@ -149,6 +198,7 @@ export function TrustedByVideo({
         <video
           ref={videoRef}
           className={styles.trustedVideoMedia}
+          style={frameRatio ? { aspectRatio: frameRatio } : undefined}
           loop
           muted={muted}
           playsInline
@@ -157,10 +207,17 @@ export function TrustedByVideo({
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >
-          <source src={src} type="video/mp4" />
+          <source
+            src={src}
+            type={src.split("?")[0].toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4"}
+          />
         </video>
       ) : (
-        <div className={styles.trustedVideoPlaceholder} aria-hidden />
+        <div
+          className={styles.trustedVideoPlaceholder}
+          style={frameRatio ? { aspectRatio: frameRatio } : undefined}
+          aria-hidden
+        />
       )}
       {shouldLoad ? (
         <div className={styles.trustedVideoControls}>
@@ -181,6 +238,14 @@ export function TrustedByVideo({
             aria-pressed={!muted}
           >
             {muted ? <IconMuted /> : <IconUnmuted />}
+          </button>
+          <button
+            type="button"
+            className={styles.trustedVideoControl}
+            onClick={toggleFullscreen}
+            aria-label="View fullscreen"
+          >
+            <IconFullscreen />
           </button>
         </div>
       ) : null}

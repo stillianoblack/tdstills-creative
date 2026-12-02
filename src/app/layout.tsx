@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
+import { Geist, Geist_Mono, Inter_Tight, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -26,6 +26,13 @@ const sourceSerif = Source_Serif_4({
   variable: "--font-instrument-serif",
   subsets: ["latin"],
   weight: ["600", "700"],
+  style: ["normal", "italic"],
+});
+
+const interTight = Inter_Tight({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const defaultTitle = pageTitle("Creative Director & Creative Technologist");
@@ -73,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} ${interTight.variable}`}
     >
       <body className={geistSans.className}>
         <SiteJsonLd />

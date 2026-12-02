@@ -595,7 +595,7 @@ export default function CaidensCourageCaseStudyPage() {
             </ul>
             <div className="case-caiden-hero-actions">
               <a
-                href="https://caidenvale.com"
+                href="https://caidenscourage.com/portal"
                 className="case-caiden-cta-primary"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1619,7 +1619,7 @@ export default function CaidensCourageCaseStudyPage() {
             </p>
             <div className="case-caiden-cta-actions">
               <a
-                href="https://caidenvale.com"
+                href="https://caidenscourage.com/"
                 className="case-caiden-cta-primary"
                 target="_blank"
                 rel="noopener noreferrer"

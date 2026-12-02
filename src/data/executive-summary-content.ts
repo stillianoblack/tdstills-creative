@@ -76,7 +76,7 @@ export const executiveSummaryBySlug = {
       "Built and shipped a connected children's product ecosystem spanning interactive learning, games, publishing, educator tools, AI-assisted experiences, and real-world pilot programs.",
   },
   hbcugo: {
-    role: "Principal Product Manager & Experience Lead",
+    role: "Head of Product & Design",
     team: "Cross-functional team across Product, Marketing, Engineering, Analytics, Broadcast Operations, Content, Customer Support, and Executive Leadership.",
     duration: "2022–2024",
     industry: "Streaming & Sports Entertainment",
@@ -137,7 +137,7 @@ export const executiveSummaryBySlug = {
       "Defined product strategy and interactive learning systems for an AI-powered literacy platform improving student engagement and educational outcomes.",
   },
   "genius-sports": {
-    role: "Principal Product Design & Growth Strategist",
+    role: "Principal Product Designer",
     team: "Cross-functional product organization across Product, Engineering, Marketing, Sales, Customer Success, and Executive Leadership.",
     ownership: [
       "Product Strategy",

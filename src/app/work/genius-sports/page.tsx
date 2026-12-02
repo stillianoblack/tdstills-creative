@@ -123,7 +123,7 @@ export default function GeniusSportsCaseStudyPage() {
             </h2>
             <div className="case-body case-section-prose">
               <p className="case-section-lead case-section-lead--muted">
-                As Principal Product Design &amp; Growth Strategist, I led audience engagement
+                As Principal Product Designer, I led audience engagement
                 and growth strategy across Genius Sports&apos; fan-engagement platform —
                 including Genius Reels, configurable B2B engagement widgets, and
                 partner-facing product experiences — translating fan behavior insights into

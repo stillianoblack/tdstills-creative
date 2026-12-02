@@ -24,7 +24,8 @@ export default function ProjectsPage() {
         </header>
         {creativeDisciplineOrder.map((discipline) => {
           const projects = creativeProjects.filter(
-            (project) => project.discipline === discipline,
+            (project) =>
+              project.listed !== false && project.discipline === discipline,
           );
           if (projects.length === 0) return null;
           return (
@@ -37,7 +38,13 @@ export default function ProjectsPage() {
                     className={styles.card}
                     href={`/projects/${project.slug}`}
                   >
-                    <div className={styles.cardMedia}>
+                    <div
+                      className={
+                        project.slug === "caidens-courage"
+                          ? `${styles.cardMedia} ${styles.cardMediaFull}`
+                          : styles.cardMedia
+                      }
+                    >
                       <img src={project.image} alt={project.imageAlt} />
                     </div>
                     <h3 className={styles.cardTitle}>{project.title}</h3>

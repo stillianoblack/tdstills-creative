@@ -261,7 +261,7 @@ export const featuredWorkProjects: FeaturedWorkProject[] = [
     campaignTitle: "Genius Sports",
     headline: "Building a connected platform for modern fan engagement.",
     description:
-      "As Principal Product Design & Growth Strategist, I led audience engagement and growth strategy across Genius Sports' fan-engagement platform — including Genius Reels, configurable B2B engagement widgets, and partner-facing product experiences — translating fan behavior insights into scalable growth outcomes. Partnering across Product, Engineering, and Marketing, this work increased fan engagement 50% and improved partner adoption 20%. I also created a Lean Design Framework that brought customers directly into discovery, validation, and beta development.",
+      "As Principal Product Designer, I led audience engagement and growth strategy across Genius Sports' fan-engagement platform — including Genius Reels, configurable B2B engagement widgets, and partner-facing product experiences — translating fan behavior insights into scalable growth outcomes. Partnering across Product, Engineering, and Marketing, this work increased fan engagement 50% and improved partner adoption 20%. I also created a Lean Design Framework that brought customers directly into discovery, validation, and beta development.",
     metrics: [
       "PRINCIPAL PRODUCT DESIGN",
       "CREATIVE TECHNOLOGIST",

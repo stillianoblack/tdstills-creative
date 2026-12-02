@@ -174,5 +174,5 @@ export const homeConnectAreas = [
 export const homeSocialLinks: HomeSocialLink[] = [
   { label: "LinkedIn", href: "#" },
   { label: "Instagram", href: "#" },
-  { label: "Email", href: "mailto:stills@montage.tv" },
+  { label: "Email", href: "mailto:tarusstills06@gmail.com" },
 ];

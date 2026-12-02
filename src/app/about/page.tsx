@@ -6,13 +6,13 @@ import { buildPageMetadata } from "@/data/site-seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "TD Stills is a multidisciplinary Creative Director and Creative Technologist working across entertainment, sports, media, education, and emerging technology.",
+    "TD Stills is a creative director and creative technologist. Tarus D. Stills is the creator, author, and illustrator of Caiden's Courage.",
   path: "/about",
 });
 
 const experience = [
   ["HBCU GO", "Head of Product & Design, streaming and CTV"],
-  ["Genius Sports", "Principal Product Design & Growth Strategist, fan engagement"],
+  ["Genius Sports", "Principal Product Designer"],
   ["Amira Learning", "Product and experience design, education technology"],
   ["Montage", "Founder, creator platform"],
   ["Caiden's Courage", "Creator, original story world"],
@@ -29,19 +29,18 @@ export default function AboutPage() {
         <div className={styles.aboutSplit}>
           <div className={styles.prose}>
             <p>
-              I&apos;m a multidisciplinary Creative Director and Creative Technologist
-              working at the intersection of engineering, design, and storytelling.
+              I&apos;m a multidisciplinary creative director and creative technologist
+              working at the intersection of design, engineering, and storytelling.
             </p>
             <p>
-              The work moves between creative leadership and making: directing the
-              idea, designing the motion and interaction, and staying close enough
-              to the technology to prototype it.
+              My work spans entertainment, sports, brand identity, motion, interactive
+              experiences, and original intellectual property.
             </p>
             <p>
-              That practice has lived in entertainment, sports, media, and education.
-              It includes AI-supported learning, interactive fan experiences, film
-              and music videos, and original worlds built to last beyond a single
-              screen.
+              I&apos;m also the creator, author, and illustrator of Caiden&apos;s Courage,
+              an original children&apos;s entertainment property that brings together
+              publishing, character design, interactive learning, and world-building.
+              The official author and illustrator credit is Tarus D. Stills.
             </p>
             <p>
               <Link className={styles.textLink} href="/projects">
@@ -73,7 +72,7 @@ export default function AboutPage() {
         <section className={styles.section} aria-labelledby="about-contact-heading">
           <div className={styles.contact}>
             <h2 id="about-contact-heading">Let&apos;s make something meaningful.</h2>
-            <a href="mailto:stills@montage.tv">stills@montage.tv</a>
+            <a href="mailto:tarusstills06@gmail.com">tarusstills06@gmail.com</a>
           </div>
         </section>
       </div>

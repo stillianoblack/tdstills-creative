@@ -17,7 +17,7 @@ export function SiteFooter() {
         © {new Date().getFullYear()} TD Stills
       </span>
       <span className={styles.footerTagline}>Creative Director & Creative Technologist</span>
-      <a className={styles.footerPortfolio} href="https://tarusstills.com/product">
+      <a className={styles.footerPortfolio} href="https://tarusstills.com">
         Product & Technology Portfolio
       </a>
     </footer>

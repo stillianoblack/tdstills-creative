@@ -71,14 +71,4 @@
   status = 301
   force = true
 
-[[redirects]]
-  from = "https://tarusstills.com/*"
-  to = "https://tdstills.com/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://www.tarusstills.com/*"
-  to = "https://tdstills.com/:splat"
-  status = 301
-  force = true
+# tarusstills.com is a separate Netlify site. Do not claim that host here.

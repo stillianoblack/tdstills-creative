@@ -70,6 +70,7 @@ export const SITEMAP_PATHS = [
   "/projects/montage",
   "/projects/film",
   "/projects/hbcu-go",
+  "/projects/hbcu-go-football",
   "/about",
   "/awards",
   "/contact",

@@ -46,6 +46,8 @@ export type CreativeProject = {
   }[];
   /** Homepage hover preview. Omitted projects keep the static card. */
   previewVideo?: string;
+  /** Short looping preview for the project card. Poster remains `image`. */
+  cardLoop?: string;
   positioning?: string;
   spread?: {
     title: string;
@@ -95,6 +97,7 @@ export const creativeProjects: CreativeProject[] = [
     title: "Genius Sports",
     label: "Fan Engagement + Genius IQ",
     previewVideo: "/videos/2025_augmentation_showcase_reel_v1%20(1080p).mp4",
+    cardLoop: "/videos/GIQ-Machine-Learning.webm",
     discipline: "Motion & Interaction",
     image: "/images/Selected%20Works/GeniusSports/genius-sports-hero.webp",
     imageAlt: "Genius Sports fan engagement experience",
@@ -167,8 +170,9 @@ export const creativeProjects: CreativeProject[] = [
     showHeaderStill: false,
     galleryPresentation: "stacked",
     previewVideo: "/videos/501_Meatballs_Dunk_2022-09-22-201736_oyol.mp4",
+    cardLoop: "/videos/NBA_SLAM_TWUSong.mp4",
     overview:
-      "Where basketball meets animation. A Cartoon Network special edition of the NBA All-Star Slam Dunk Contest presented by Nike.",
+      "An animated sports entertainment experience bringing the worlds of Cartoon Network and professional basketball together through character-driven storytelling, motion design, and broadcast innovation.",
     challenge: "",
     role: "Interactive + Creative Experience Producer on Cartoon Network x Allstar Dunk.",
     approach: "",
@@ -288,6 +292,7 @@ export const creativeProjects: CreativeProject[] = [
     discipline: "Creative Technology",
     image: "/images/Heros/Amira_Hero_2.webp",
     imageAlt: "Amira Learning interactive experience",
+    cardLoop: "/videos/DrBackfire_Character.mp4",
     liveUrl: "https://www.amiralearning.com/",
     leadWithOverview: true,
     galleryPresentation: "stacked",
@@ -336,6 +341,7 @@ export const creativeProjects: CreativeProject[] = [
     title: "Caiden's Courage",
     label: "Original IP & World-building",
     discipline: "Original IP",
+    cardLoop: "/videos/B-4InteractiveScreen.mp4",
     image: "/images/caidens-courage/hero/Courage_Brand_Hero%20copy.webp",
     imageAlt:
       "Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences.",
@@ -369,10 +375,11 @@ export const creativeProjects: CreativeProject[] = [
     title: "Montage",
     label: "Creative Technology",
     discipline: "Creative Technology",
+    cardLoop: "/videos/montage-creator-epg.mp4",
     image: "/images/Selected%20Works/MontageCMS/4MontageCMS_header.webp",
     imageAlt: "Montage creator platform",
     overview:
-      "A creator platform for making, scheduling, and presenting stories, with a visual language for both the people publishing and the people watching.",
+      "As the founding designer of Montage, I led the creative vision, product design, and development of a media technology platform connecting content management, streaming, and creative workflows.",
     challenge:
       "Creators needed one place to manage stories, channels, and releases without the watching experience feeling like a tool.",
     role:
@@ -432,13 +439,14 @@ export const creativeProjects: CreativeProject[] = [
   },
   {
     slug: "hbcu-go",
-    title: "Ford x HBCU GO",
-    label: "Branded Film",
-    discipline: "Film & Production",
-    image: "/images/Behind%20The%20Scenes/Ford_Thumbnail.webp",
-    imageAlt: "Ford and HBCU GO branded film",
+    title: "HBCUgo Basketball",
+    label: "Creative Direction & Streaming Innovation",
+    discipline: "Creative Direction",
+    image: "/images/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.gif",
+    imageAlt: "HBCUgo basketball broadcast",
+    cardLoop: "/videos/hbcu-go/hbcugo-basketball-clip-02.mp4",
     overview:
-      "Branded commercial and narrative series work for Ford x HBCU GO, alongside the streaming experience built for HBCU sports and culture.",
+      "As Head of Product & Design, I led creative direction, digital experience design, and agency partnerships to bring the HBCU basketball experience to life across broadcast and streaming platforms.",
     challenge:
       "The work had to carry the energy of HBCU culture in a commercial and in a living-room streaming experience.",
     role:
@@ -464,6 +472,22 @@ export const creativeProjects: CreativeProject[] = [
       },
     ],
   },
+  {
+    slug: "hbcu-go-football",
+    title: "HBCUgo Football",
+    label: "Creative Direction & Streaming Innovation",
+    discipline: "Creative Direction",
+    image: "/images/hbcu-go/HBCUGO_Sizzle_logo-still.jpg",
+    imageAlt: "HBCUgo football logo animation",
+    cardLoop: "/videos/hbcu-go/HBCUGO_Sizzle_logo.mp4",
+    overview:
+      "As Head of Product & Design, I led the creative direction and design of HBCUgo's streaming experience across web, mobile, and connected TV, helping establish a digital destination for HBCU sports and culture.",
+    challenge: "",
+    role: "Head of Product & Design",
+    approach: "",
+    execution: "",
+    gallery: [],
+  },
 ];
 
 export const creativeDisciplineOrder: CreativeDiscipline[] = [
@@ -473,6 +497,27 @@ export const creativeDisciplineOrder: CreativeDiscipline[] = [
   "Film & Production",
   "Original IP",
 ];
+
+const creativeListingOrder = [
+  "hbcu-go",
+  "hbcu-go-football",
+  "caidens-courage",
+  "cartoon-network",
+  "genius-sports",
+  "montage",
+  "amira-learning",
+  "film",
+] as const;
+
+export function listedProjects() {
+  const rank = new Map<string, number>(
+    creativeListingOrder.map((slug, index) => [slug, index]),
+  );
+  return creativeProjects
+    .filter((project) => project.listed !== false)
+    .slice()
+    .sort((a, b) => (rank.get(a.slug) ?? 99) - (rank.get(b.slug) ?? 99));
+}
 
 export function projectBySlug(slug: string) {
   return creativeProjects.find((project) => project.slug === slug);

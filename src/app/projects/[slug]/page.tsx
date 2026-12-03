@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AmiraPlay } from "../../AmiraPlay";
 import { B4Showcase } from "../../B4Showcase";
+import { CartoonNetworkStudy } from "../../CartoonNetworkStudy";
+import { GeniusSportsStudy } from "../../GeniusSportsStudy";
+import { HbcugoFootball, HbcugoRelaunch } from "../../HbcugoRelaunch";
+import { MontageStudy } from "../../MontageStudy";
 import { LoopFilm } from "../../LoopFilm";
 import { TrustedByVideo } from "../../TrustedByVideo";
 import styles from "../../creative.module.css";
@@ -35,6 +40,12 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = projectBySlug(slug);
   if (!project) notFound();
   const isCaiden = project.slug === "caidens-courage";
+  const isHbcu = project.slug === "hbcu-go" || project.slug === "hbcu-go-football";
+  const isCartoon = project.slug === "cartoon-network";
+  const isMontage = project.slug === "montage";
+  const isAmira = project.slug === "amira-learning";
+  const isGenius = project.slug === "genius-sports";
+  const isEditorial = isCaiden || isHbcu || isCartoon || isMontage || isAmira || isGenius;
   const showOriginSketches = false;
 
   const sections = [
@@ -48,8 +59,18 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <div className={styles.page}>
-      <article className={isCaiden ? styles.caseColumn : styles.wrap}>
-      {isCaiden ? (
+      <article className={isEditorial ? styles.caseColumn : styles.wrap}>
+      {project.slug === "hbcu-go" ? (
+        <HbcugoRelaunch />
+      ) : project.slug === "hbcu-go-football" ? (
+        <HbcugoFootball />
+      ) : isCartoon ? (
+        <CartoonNetworkStudy />
+      ) : isMontage ? (
+        <MontageStudy />
+      ) : isGenius ? (
+        <GeniusSportsStudy />
+      ) : isCaiden ? (
         <header className={styles.brandOpening}>
           <p className={styles.kicker}>{project.label}</p>
           <h1>{project.title}</h1>
@@ -90,6 +111,47 @@ export default async function ProjectPage({ params }: PageProps) {
               fetchPriority="high"
             />
           </div>
+          <section className={styles.hbcuSection} aria-labelledby="caiden-sketches">
+            <p className={styles.kicker}>Visual Development</p>
+            <h2 id="caiden-sketches" className={styles.chapterTitle}>
+              Every world begins with a sketch.
+            </h2>
+            <div className={styles.eraCopy}>
+              <p>
+                From character exploration to storyboarding and visual development,
+                Caiden&apos;s Courage brings together narrative, illustration, and
+                world-building to establish a distinctive creative identity.
+              </p>
+            </div>
+            <div className={styles.sketchPair}>
+              <figure>
+                <div className={`${styles.sketchFrame} ${styles.sketchTurnaround}`}>
+                  <img
+                    src="/images/caidens-courage/sketches/caiden_sketches.webp"
+                    alt="Caiden character turnaround: front, three-quarter, profile, and head studies."
+                    width={1728}
+                    height={1117}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption>Character turnaround</figcaption>
+              </figure>
+              <figure>
+                <div className={styles.sketchFrame}>
+                  <img
+                    src="/images/caidens-courage/sketches/caiden_sketches_1.webp"
+                    alt="Storyboard page of Caiden with B-4, including close-ups of his face and the back of his head."
+                    width={2732}
+                    height={2048}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption>Storyboard</figcaption>
+              </figure>
+            </div>
+          </section>
         </header>
       ) : (
         <header className={styles.projectHero}>
@@ -172,7 +234,8 @@ export default async function ProjectPage({ params }: PageProps) {
           )}
         </header>
       )}
-        <div className={styles.projectBody}>
+        {isHbcu || isCartoon || isMontage || isGenius ? null : <div className={styles.projectBody}>
+          {isAmira ? <AmiraPlay /> : null}
           {isCaiden && showOriginSketches ? (
             <section className={styles.originSection} aria-labelledby="origin-heading">
               <p className={styles.b4Kicker}>Visual Development / Storytelling</p>
@@ -293,7 +356,7 @@ export default async function ProjectPage({ params }: PageProps) {
               All projects
             </Link>
           </p>
-        </div>
+        </div>}
       </article>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Nunito } from "next/font/google";
+import { TrustedByVideo } from "./TrustedByVideo";
 import styles from "./creative.module.css";
 
 const nunito = Nunito({
@@ -363,6 +364,13 @@ export function B4Showcase() {
             loading="lazy"
             decoding="async"
           />
+          <div className={styles.reelPlain}>
+            <TrustedByVideo
+              src="/videos/B-4InteractiveScreen.mp4"
+              ariaLabel="B-4 interactive screen, from character design to the guide experience"
+              honorReducedMotion
+            />
+          </div>
         </div>
       </section>
       <section className={styles.b4Section} aria-label="Interactive brand experience">

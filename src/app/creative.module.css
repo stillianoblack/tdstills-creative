@@ -123,8 +123,119 @@
 }
 
 .card:hover .cardMedia img,
-.card:focus-visible .cardMedia img {
+.card:focus-visible .cardMedia img,
+.card:hover .cardMedia video,
+.card:focus-visible .cardMedia video {
   transform: scale(1.035);
+}
+
+.cardMotion .cardMedia {
+  position: relative;
+}
+
+.cardMotion .cardMedia video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1);
+  transition: transform 520ms ease, opacity 280ms ease;
+}
+
+.cardMotion .cardMedia video.motionOn {
+  opacity: 1;
+}
+
+.cardMediaFull video {
+  object-fit: contain;
+}
+
+.cardMediaContain {
+  background: #111;
+}
+
+.cardMotion .cardMediaContain video {
+  object-fit: contain;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+  background: #111;
+}
+
+.card:hover .cardMediaContain video,
+.card:focus-visible .cardMediaContain video {
+  transform: none;
+}
+
+.sketchPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-top: 2.75rem;
+}
+
+.sketchPair figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.sketchFrame {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.sketchTurnaround {
+  position: relative;
+  background: #fff;
+}
+
+.sketchPair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.sketchTurnaround img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.sketchPair figcaption {
+  margin-top: 0.7rem;
+  color: #5e5a52;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 860px) {
+  .sketchPair {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .sketchFrame,
+  .sketchTurnaround {
+    flex: none;
+    position: static;
+    background: transparent;
+  }
+
+  .sketchTurnaround img {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
 }
 
 .cardMediaFull,
@@ -867,7 +978,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .previewVideo {
+  .previewVideo,
+  .cardMotion .cardMedia video {
     transition: none;
   }
 }
@@ -1021,6 +1133,219 @@
 
   .loopGrid .loopItem:nth-child(even) {
     margin-top: 0;
+  }
+}
+
+.era {
+  display: grid;
+  gap: 4.5rem;
+  margin-top: 2.25rem;
+  padding-top: 4.5rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+.eraBlock {
+  display: grid;
+  gap: 1rem;
+}
+
+.eraCopy {
+  display: grid;
+  gap: 1rem;
+  max-width: 42rem;
+}
+
+.eraCopy p,
+.eraRole {
+  margin: 0;
+  color: #2c2a26;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.eraRole {
+  color: #3c3934;
+}
+
+.eraHeading {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.eraMedia {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: 1.25rem;
+}
+
+.eraFigure {
+  margin: 0;
+}
+
+.eraCaption,
+.eraCredit {
+  max-width: 42rem;
+  margin: 0.85rem 0 0;
+  color: #5e5a52;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.eraCredit {
+  margin-top: 0;
+}
+
+.hbcuHeader {
+  margin: 4rem 0 0;
+}
+
+.hbcuHeader h1 {
+  margin: 0 0 2.5rem;
+  max-width: 100%;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.7rem, 5.4vw, 5.1rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+.hbcuIntro {
+  display: grid;
+  gap: 1.35rem;
+  margin-top: 4.5rem;
+}
+
+.hbcuIntro .brandIntro {
+  margin-top: 0.75rem;
+}
+
+.hbcuStack {
+  display: grid;
+  gap: 4.5rem;
+  margin-top: 4.5rem;
+}
+
+.studyFigure {
+  margin: 0;
+}
+
+.studyFigure figcaption {
+  margin-top: 0.75rem;
+  color: #5e5a52;
+  font-size: 0.95rem;
+}
+
+.hbcuStack img,
+.hbcuStack video,
+.hbcuBroadcast img,
+.hbcuBroadcast video,
+.reelPlain img,
+.reelPlain video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hbcuSection {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 5.5rem;
+}
+
+.hbcuSection .hbcuStack,
+.hbcuVideo,
+.youtube {
+  margin-top: 1.75rem;
+}
+
+.hbcuBroadcast {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: 1.75rem;
+}
+
+.hbcuBroadcast .hbcuStack {
+  gap: 2.75rem;
+  margin-top: 0;
+}
+
+
+.hbcuSubhead {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.fordTitle {
+  white-space: nowrap;
+}
+
+.youtube {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+
+.youtube iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.hbcuCredits {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 42rem;
+  margin-top: 5.5rem;
+}
+
+.hbcuCredits ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #3c3934;
+  font-size: 0.95rem;
+}
+
+.hbcuCredits p:last-child {
+  margin: 0.4rem 0 0;
+  color: #5e5a52;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.hbcuBack {
+  display: grid;
+  gap: 0.85rem;
+  margin: 3rem 0 4rem;
+}
+
+@media (max-width: 860px) {
+  .hbcuHeader {
+    margin-top: 2.75rem;
+  }
+
+  .hbcuHeader h1,
+  .fordTitle {
+    white-space: normal;
+  }
+
+  .hbcuStack {
+    gap: 2.5rem;
   }
 }
 

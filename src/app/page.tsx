@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GeniusSportsCard } from "./GeniusSportsCard";
+import { ProjectCard } from "./ProjectCard";
 import { TrustedByVideo } from "./TrustedByVideo";
 import styles from "./creative.module.css";
 import {
   creativeCapabilities,
-  creativeProjects,
+  listedProjects,
 } from "@/data/creative-portfolio";
 import { storiesRecognitionEntries } from "@/data/stories-slate-content";
 import {
@@ -53,37 +53,20 @@ export default function HomePage() {
             </Link>
           </div>
           <div className={styles.grid}>
-            {creativeProjects.filter((project) => project.listed !== false).map((project) =>
-              project.previewVideo ? (
-                <GeniusSportsCard
-                  key={project.slug}
-                  href={`/projects/${project.slug}`}
-                  image={project.image}
-                  imageAlt={project.imageAlt}
-                  title={project.title}
-                  label={project.label}
-                  previewSrc={project.previewVideo}
-                />
-              ) : (
-                <Link
-                  key={project.slug}
-                  className={styles.card}
-                  href={`/projects/${project.slug}`}
-                >
-                  <div
-                    className={
-                      project.slug === "caidens-courage"
-                        ? `${styles.cardMedia} ${styles.cardMediaFull}`
-                        : styles.cardMedia
-                    }
-                  >
-                    <img src={project.image} alt={project.imageAlt} />
-                  </div>
-                  <h3 className={styles.cardTitle}>{project.title}</h3>
-                  <p className={styles.cardLabel}>{project.label}</p>
-                </Link>
-              ),
-            )}
+            {listedProjects().map((project) => (
+              <ProjectCard
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                image={project.image}
+                imageAlt={project.imageAlt}
+                title={project.title}
+                label={project.label}
+                loopSrc={project.cardLoop}
+                hoverSrc={project.previewVideo}
+                full={project.slug === "caidens-courage"}
+                contain={project.slug === "montage"}
+              />
+            ))}
           </div>
         </div>
       </section>

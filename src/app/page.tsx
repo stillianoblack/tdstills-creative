@@ -36,7 +36,7 @@ export default function HomePage() {
       <section className={`${styles.reel} ${styles.wrap}`} aria-label="Demo reel">
         <div className={styles.reelFrame}>
           <TrustedByVideo
-            src="/videos/demo_2026.mp4"
+            src="/videos/demo_2026_1.mp4"
             ariaLabel="Demo reel"
           />
         </div>

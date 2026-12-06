@@ -17,6 +17,10 @@ type ProjectCardProps = {
   full?: boolean;
   /** Fit the whole preview inside the card. Used for Montage. */
   contain?: boolean;
+  /** Keep a 16:9 logo film uncropped. */
+  film?: boolean;
+  /** Restricted case study. Shows a lock and does not open a password prompt. */
+  restricted?: boolean;
 };
 
 type Entry = { ratio: number; top: number };
@@ -47,6 +51,8 @@ export function ProjectCard({
   hoverSrc,
   full = false,
   contain = false,
+  film = false,
+  restricted = false,
 }: ProjectCardProps) {
   const id = useId();
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -157,6 +163,7 @@ export function ProjectCard({
           styles.cardMedia,
           full ? styles.cardMediaFull : "",
           contain ? styles.cardMediaContain : "",
+          film ? styles.cardMediaFilm : "",
         ]
           .filter(Boolean)
           .join(" ")}
@@ -176,8 +183,19 @@ export function ProjectCard({
           />
         ) : null}
       </div>
-      <h3 className={styles.cardTitle}>{title}</h3>
-      <p className={styles.cardLabel}>{label}</p>
+      <h3 className={styles.cardTitle}>
+        {restricted ? <span className={styles.srOnly}>Restricted. </span> : null}
+        {title}
+      </h3>
+      <p className={styles.cardLabel}>
+        {restricted ? (
+          <svg className={styles.cardLock} viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.25" y="7" width="9.5" height="7" rx="1.2" fill="none" stroke="currentColor" strokeWidth="1.25" />
+            <path d="M5.25 7V5.1a2.75 2.75 0 0 1 5.5 0V7" fill="none" stroke="currentColor" strokeWidth="1.25" />
+          </svg>
+        ) : null}
+        {label}
+      </p>
     </Link>
   );
 }

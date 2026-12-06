@@ -5,10 +5,22 @@ export type CreativeDiscipline =
   | "Film & Production"
   | "Original IP";
 
+export const projectFilters = [
+  "All Work",
+  "Creative Direction",
+  "Campaigns & Storytelling",
+  "Interactive & Product Design",
+] as const;
+
+export type ProjectFilter = (typeof projectFilters)[number];
+export type ProjectCategory = Exclude<ProjectFilter, "All Work">;
+
 export type CreativeProject = {
   slug: string;
   title: string;
   label: string;
+  /** A project can appear in more than one filter. */
+  categories?: readonly ProjectCategory[];
   discipline: CreativeDiscipline;
   image: string;
   imageAlt: string;
@@ -95,12 +107,13 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "genius-sports",
     title: "Genius Sports",
+    categories: ["Creative Direction", "Interactive & Product Design"],
     label: "Fan Engagement + Genius IQ",
     previewVideo: "/videos/2025_augmentation_showcase_reel_v1%20(1080p).mp4",
     cardLoop: "/videos/GIQ-Machine-Learning.webm",
     discipline: "Motion & Interaction",
-    image: "/images/Selected%20Works/GeniusSports/genius-sports-hero.webp",
-    imageAlt: "Genius Sports fan engagement experience",
+    image: "/images/genius-sports/GIQ-Machine-Learning-poster.jpg",
+    imageAlt: "Genius Sports machine learning visualization over a live basketball broadcast",
     disciplines: [
       "Creative Direction",
       "Interactive Experiences",
@@ -147,6 +160,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "cartoon-network",
     title: "Cartoon Network",
+    categories: ["Creative Direction", "Campaigns & Storytelling"],
     label: "NBA All-Star Slam Dunk Contest",
     discipline: "Creative Direction",
     image:
@@ -288,6 +302,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "amira-learning",
     title: "Amira Learning",
+    categories: ["Creative Direction", "Interactive & Product Design"],
     label: "AI & Interactive Storytelling",
     discipline: "Creative Technology",
     image: "/images/Heros/Amira_Hero_2.webp",
@@ -339,9 +354,9 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage",
     title: "Caiden's Courage",
-    label: "Original IP & World-building",
+    categories: ["Creative Direction"],
+    label: "Original IP · Creative Direction · World-Building",
     discipline: "Original IP",
-    cardLoop: "/videos/B-4InteractiveScreen.mp4",
     image: "/images/caidens-courage/hero/Courage_Brand_Hero%20copy.webp",
     imageAlt:
       "Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences.",
@@ -371,8 +386,61 @@ export const creativeProjects: CreativeProject[] = [
     ],
   },
   {
+    slug: "caidens-courage-campaigns",
+    title: "Caiden's Courage: Campaigns",
+    categories: ["Creative Direction", "Campaigns & Storytelling"],
+    label: "Creative Direction · Integrated Campaigns · Brand Storytelling",
+    discipline: "Creative Direction",
+    cardLoop: "/videos/Caiden_Camp_Reel.mp4",
+    image: "/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign%20copy.webp",
+    imageAlt: "Different Minds. Extraordinary Power. campaign composition.",
+    overview:
+      "Integrated campaigns for Caiden's Courage, from Different Minds to Focus Is Your Flame and the Season of Courage.",
+    challenge: "",
+    role: "Creator and creative director.",
+    approach: "",
+    execution: "",
+    gallery: [],
+  },
+  {
+    slug: "caidens-courage-interactive",
+    title: "Focus Flame Academy",
+    categories: ["Creative Direction", "Interactive & Product Design"],
+    label: "Creative Technology · Interactive Design · EdTech",
+    discipline: "Creative Technology",
+    cardLoop: "/videos/B-4InteractiveScreen.mp4",
+    image: "/images/caidens-courage/b4/action/B_4_interact_in_action.webp",
+    imageAlt: "B-4 interactive guide inside the learning experience.",
+    overview:
+      "An interactive learning experience that brings the world of Caiden's Courage to life through character-driven technology, educational games, and meaningful digital experiences.",
+    challenge: "",
+    role: "Creator and creative technologist.",
+    approach: "",
+    execution: "",
+    gallery: [],
+  },
+  {
+    slug: "streaming-experience",
+    title: "FOX One / FOX Sports",
+    categories: ["Interactive & Product Design"],
+    label: "Creative Technology · Interactive Experiences",
+    discipline: "Creative Technology",
+    image: "/images/fox-one/logo_intro03_FoxOne-poster.jpg",
+    imageAlt: "FOX ONE logo",
+    cardLoop: "/videos/logo_intro03_FoxOne.mp4",
+    overview:
+      "Consulting engagement as Principal Product Designer for FOX One / FOX Sports. The full case study is available upon request.",
+    challenge: "",
+    role: "Principal Product Designer — Consultant",
+    approach: "",
+    execution: "",
+    gallery: [],
+    showHeaderStill: false,
+  },
+  {
     slug: "montage",
     title: "Montage",
+    categories: ["Creative Direction", "Interactive & Product Design"],
     label: "Creative Technology",
     discipline: "Creative Technology",
     cardLoop: "/videos/montage-creator-epg.mp4",
@@ -406,6 +474,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "film",
     title: "Film & Music Videos",
+    categories: ["Campaigns & Storytelling"],
     label: "Film Production & Visual Storytelling",
     discipline: "Film & Production",
     image: "/images/Selected%20Works/2x2selected_works/musicvideo_1.webp",
@@ -440,6 +509,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "hbcu-go",
     title: "HBCUgo Basketball",
+    categories: ["Creative Direction", "Interactive & Product Design"],
     label: "Creative Direction & Streaming Innovation",
     discipline: "Creative Direction",
     image: "/images/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.gif",
@@ -475,6 +545,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "hbcu-go-football",
     title: "HBCUgo Football",
+    categories: ["Creative Direction", "Interactive & Product Design"],
     label: "Creative Direction & Streaming Innovation",
     discipline: "Creative Direction",
     image: "/images/hbcu-go/HBCUGO_Sizzle_logo-still.jpg",
@@ -501,9 +572,12 @@ export const creativeDisciplineOrder: CreativeDiscipline[] = [
 const creativeListingOrder = [
   "hbcu-go",
   "hbcu-go-football",
-  "caidens-courage",
-  "cartoon-network",
+  "streaming-experience",
   "genius-sports",
+  "cartoon-network",
+  "caidens-courage",
+  "caidens-courage-campaigns",
+  "caidens-courage-interactive",
   "montage",
   "amira-learning",
   "film",

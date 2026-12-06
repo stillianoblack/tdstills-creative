@@ -64,9 +64,10 @@ export const SITEMAP_PATHS = [
   "/projects",
   "/projects/genius-sports",
   "/projects/cartoon-network",
-  "/projects/state-farm",
   "/projects/amira-learning",
   "/projects/caidens-courage",
+  "/projects/caidens-courage-campaigns",
+  "/projects/caidens-courage-interactive",
   "/projects/montage",
   "/projects/film",
   "/projects/hbcu-go",
@@ -91,6 +92,7 @@ type BuildPageMetadataInput = {
   path: string;
   /** When true, title is used as-is (already includes site name). */
   absoluteTitle?: boolean;
+  robots?: { index: boolean; follow: boolean };
 };
 
 /** Consistent page metadata + OG/Twitter following T.D. Stills | Page Title */
@@ -99,6 +101,7 @@ export function buildPageMetadata({
   description,
   path,
   absoluteTitle = false,
+  robots,
 }: BuildPageMetadataInput): Metadata {
   const fullTitle = absoluteTitle ? title : pageTitle(title);
   const url = absoluteUrl(path);
@@ -131,6 +134,7 @@ export function buildPageMetadata({
       description,
       images: [SOCIAL_SHARE_IMAGE],
     },
+    ...(robots ? { robots } : {}),
   };
 }
 

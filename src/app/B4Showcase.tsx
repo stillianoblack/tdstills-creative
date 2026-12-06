@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Nunito } from "next/font/google";
+import { CaidenRelated } from "./CaidenRelated";
 import { TrustedByVideo } from "./TrustedByVideo";
 import styles from "./creative.module.css";
 
@@ -188,63 +189,55 @@ export function B4Showcase() {
 
   return (
     <>
-      <section className={styles.mindSection} aria-labelledby="minds-heading">
-        <p className={styles.b4Kicker}>Caiden&apos;s Courage — Brand Campaigns &amp; Art Direction</p>
-        <h2 id="minds-heading" className={styles.chapterTitle}>
-          Different Minds. Extraordinary Power.
-        </h2>
-        <div className={styles.b4Copy}>
+      <header className={styles.brandOpening}>
+        <p className={styles.kicker}>Creative Technology · Interactive Design · EdTech</p>
+        <h1 className={styles.academyTitle}>Focus Flame Academy</h1>
+        <div className={styles.eraCopy}>
           <p>
-            One brand philosophy, expressed through campaigns, character-driven
-            storytelling, and everyday experiences.
+            An interactive learning experience that brings the world of Caiden&apos;s Courage to life through character-driven technology, educational games, and meaningful digital experiences.
           </p>
         </div>
-        <img
-          className={styles.mindImage}
-          src="/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign%20copy.webp"
-          alt="Different Minds. Extraordinary Power. campaign composition with character illustrations, photography, and brand typography."
-          width={1728}
-          height={1117}
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          className={styles.mindImage}
-          src="/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign_2.webp"
-          alt="Different Minds. Extraordinary Power. campaign prints, including a quote card, character postcard, and poster."
-          width={1728}
-          height={1117}
-          loading="lazy"
-          decoding="async"
-        />
-        <figure className={styles.campReel}>
-          <video
-            controls
-            playsInline
-            preload="none"
-            poster="/images/caidens-courage/b4/Caiden_Camp_Reel_poster.jpg"
-            width={1920}
-            height={1080}
-            aria-label="Animated campaign film of Caiden and B-4 at camp."
-          >
-            <source src="/videos/Caiden_Camp_Reel.mp4" type="video/mp4" />
-          </video>
-          <figcaption className={styles.filmCaption}>
-            <span>Different Doesn&apos;t Mean Alone.</span>
-            An animated awareness campaign celebrating different minds.
-          </figcaption>
-        </figure>
-        <figure className={styles.socialBanner}>
+        <p className={styles.academySubhead}>
+          B-4 carries the world from the page into a guide children, educators, and families can use.
+        </p>
+        <div className={styles.reelPlain}>
+          <TrustedByVideo
+            src="/videos/B-4InteractiveScreen.mp4"
+            ariaLabel="B-4 interactive screen, from character design to the guide experience"
+            honorReducedMotion
+          />
+        </div>
+      </header>
+      <section className={styles.hbcuSection} aria-labelledby="mobile-courage">
+        <p className={styles.kicker}>Mobile Experience</p>
+        <h2 id="mobile-courage" className={styles.chapterTitle}>
+          Courage, Wherever You Go.
+        </h2>
+        <div className={styles.eraCopy}>
+          <p>
+            Designed to extend the Caiden&apos;s Courage experience beyond the pages,
+            Focus Flame Academy brings interactive adventures, character-guided
+            learning, and meaningful progression to mobile devices.
+          </p>
+        </div>
+        <div className={styles.hbcuStack}>
           <img
-            src="/images/caidens-courage/b4/campaigns/socialmedia_campaign%20copy.webp"
-            alt="Social campaign concepts for Caiden's Courage, arranged as six Facebook advertisement layouts on a black background."
-            width={1728}
-            height={1117}
+            src="/images/caidens-courage/mobile/mobile_courage_mockup.webp"
+            alt="Caiden's Courage mobile experience on a phone."
+            width={2250}
+            height={1500}
             loading="lazy"
             decoding="async"
           />
-          <figcaption>Integrated social campaign concepts.</figcaption>
-        </figure>
+          <img
+            src="/images/caidens-courage/mobile/mobile_courage_mockup_hand.webp"
+            alt="A hand holding the Caiden's Courage mobile experience."
+            width={2250}
+            height={1500}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </section>
       <section className={styles.meetSection} aria-labelledby="meet-b4">
         <div className={styles.meetHead}>
@@ -347,7 +340,7 @@ export function B4Showcase() {
         <h2 id="b4-action" className={styles.chapterTitle}>
           B-4 in Action.
         </h2>
-        <div className={styles.actionStack}>
+          <div className={styles.actionStack}>
           <img
             src="/images/caidens-courage/b4/action/B_4_interact_in_action.webp"
             alt="Facilitator view of the B-4 guide, with camp progress, mission launch, and explorer status."
@@ -364,13 +357,6 @@ export function B4Showcase() {
             loading="lazy"
             decoding="async"
           />
-          <div className={styles.reelPlain}>
-            <TrustedByVideo
-              src="/videos/B-4InteractiveScreen.mp4"
-              ariaLabel="B-4 interactive screen, from character design to the guide experience"
-              honorReducedMotion
-            />
-          </div>
         </div>
       </section>
       <section className={styles.b4Section} aria-label="Interactive brand experience">
@@ -408,99 +394,21 @@ export function B4Showcase() {
           </a>
         </p>
       </section>
-      <figure className={styles.merchTransition}>
-        <img
-          src="/images/caidens-courage/b4/B_4_plushies_transitions%20copy.webp"
-          alt="B-4 merchandise studies: collectible figures, apparel, accessories, and plush characters."
-          width={1728}
-          height={1117}
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>Merchandise design concepts</figcaption>
-      </figure>
-      <section className={styles.packSection} aria-labelledby="packaging-heading">
-        <p className={styles.b4Kicker}>Caiden&apos;s Courage — Packaging &amp; Brand Experience</p>
-        <h2 id="packaging-heading" className={styles.chapterTitle}>
-          Courage, Delivered.
+      <section className={styles.hbcuSection} aria-labelledby="play-learning">
+        <p className={styles.kicker}>Game Design</p>
+        <h2 id="play-learning" className={styles.chapterTitle}>
+          Play as a way of learning.
         </h2>
-        <div className={styles.b4Copy}>
-          <p>The adventure begins before the box is even opened.</p>
-          <p className={styles.b4Note}>
-            Design visualizations of the packaging, not manufactured products.
-          </p>
-        </div>
-        <img
-          className={styles.packHero}
-          src="/images/caidens-courage/b4/packaging/packaging_hero.webp"
-          alt="Caiden's Courage packaging with boxes, tape, and a mailer"
-          width={3174}
-          height={1932}
-        />
-        <img
-          className={styles.packBoxes}
-          src="/images/caidens-courage/b4/packaging/courageboxes.webp"
-          alt="Caiden's Courage boxes packed, delivered, and opened."
-          width={1728}
-          height={555}
-          loading="lazy"
-          decoding="async"
-        />
-        <div className={styles.packStrip}>
+        <div className={styles.hbcuStack}>
           <img
-            src="/images/caidens-courage/b4/packaging/packaging_image_1.webp"
-            alt="Stacked Caiden's Courage boxes"
-            width={3252}
-            height={1942}
-          />
-          <img
-            src="/images/caidens-courage/b4/packaging/packaging_image_2.webp"
-            alt="Roll of Caiden's Courage packing tape"
-            width={2688}
-            height={1520}
-          />
-          <img
-            src="/images/caidens-courage/b4/packaging/packaging_image_3.webp"
-            alt="Caiden's Courage mailer with a branded tape seal"
-            width={6414}
-            height={4222}
-          />
-          <img
-            className={styles.packTape}
-            src="/images/caidens-courage/b4/packaging/packaging_image_4.webp"
-            alt="Repeating Focus Your Flame tape pattern"
-            width={14261}
-            height={8837}
+            src="/images/caidens-courage/b4/action/Chooseyournextadventure.webp"
+            alt="Choose your next adventure, an interactive story moment."
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </section>
-      <section className={styles.conSection} aria-labelledby="comiccon-heading">
-        <p className={styles.b4Kicker}>Caiden&apos;s Courage — Brand Activation</p>
-        <h2 id="comiccon-heading" className={styles.chapterTitle}>
-          Beyond the Pages.
-        </h2>
-        <p className={styles.conSubtitle}>Caiden&apos;s Courage at LA Comic Con</p>
-        <div className={styles.b4Copy}>
-          <p>
-            From my sketchbook to their hands. Meeting readers, connecting with
-            families, and bringing the world of Caiden&apos;s Courage to life at LA
-            Comic Con.
-          </p>
-        </div>
-        <img
-          className={styles.conImage}
-          src="/images/caidens-courage/b4/realworld/ComicCon_grid.webp"
-          alt="Readers and families holding Caiden's Courage graphic novels and workbooks at Los Angeles Comic Con."
-          width={1728}
-          height={1117}
-          loading="lazy"
-          decoding="async"
-        />
-        <p className={styles.conMeta}>
-          <span>Los Angeles Comic Con</span>
-          <span>2026</span>
-        </p>
-      </section>
+      <CaidenRelated current="/projects/caidens-courage-interactive" />
     </>
   );
 }

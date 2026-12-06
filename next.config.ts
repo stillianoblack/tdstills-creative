@@ -53,6 +53,20 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/projects/streaming-experience",
+        headers: [
+          ...securityHeaders,
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
+        source: "/projects/state-farm",
+        headers: [
+          ...securityHeaders,
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
+      },
+      {
         source: "/:path*",
         headers: securityHeaders,
       },
@@ -60,6 +74,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/projects/fox-one",
+        destination: "/projects/streaming-experience",
+        permanent: true,
+      },
       {
         source: "/product",
         destination: "https://tarusstills.com/product",

@@ -5,7 +5,7 @@
 }
 
 .wrap {
-  width: min(1180px, calc(100% - 2.5rem));
+  width: min(1360px, calc(100% - 3rem));
   margin: 0 auto;
 }
 
@@ -169,6 +169,31 @@
 .card:hover .cardMediaContain video,
 .card:focus-visible .cardMediaContain video {
   transform: none;
+}
+
+.cardMediaFilm {
+  background: #111;
+}
+
+.cardMedia.cardMediaFilm img,
+.cardMotion .cardMediaFilm video {
+  object-fit: contain;
+  object-position: center;
+}
+
+.card:hover .cardMediaFilm img,
+.card:focus-visible .cardMediaFilm img,
+.card:hover .cardMediaFilm video,
+.card:focus-visible .cardMediaFilm video {
+  transform: none;
+}
+
+.cardLock {
+  display: inline-block;
+  width: 0.78rem;
+  height: 0.78rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.08em;
 }
 
 .sketchPair {
@@ -376,6 +401,118 @@
   margin-bottom: 1.25rem;
 }
 
+.brandOpening h1.academyTitle {
+  max-width: 11ch;
+}
+
+.brandOpening h1.foxTitle {
+  max-width: none;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+.foxRole {
+  margin: 0;
+  color: #3c3934;
+  font-size: 1.05rem;
+}
+
+.foxHero {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 2.75rem;
+}
+
+.foxAccess {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 40rem;
+  margin-top: 4.75rem;
+  padding-top: 2.75rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+.foxAccess h2 {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.foxAccess p {
+  margin: 0;
+  color: #2c2a26;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.foxAccessLock {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: #5e5a52;
+}
+
+.foxAccessForm {
+  display: grid;
+  justify-items: start;
+  gap: 0.85rem;
+  width: min(100%, 22rem);
+  margin-top: 0.35rem;
+}
+
+.foxAccessForm label {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  color: #5e5a52;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.foxAccessForm input {
+  min-height: 2.9rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(22, 21, 19, 0.18);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.foxAccessForm button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.05rem;
+  border: 1px solid rgba(22, 21, 19, 0.28);
+  background: transparent;
+  color: #161513;
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.foxAccessForm button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.academySubhead {
+  margin: 1.75rem 0 0;
+  max-width: none;
+  color: #2c2a26;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
 .brandOpening h1 {
   margin: 0 0 3.5rem;
   max-width: 8.2ch;
@@ -465,6 +602,10 @@
 
   .brandOpening h1 {
     margin-bottom: 2.5rem;
+  }
+
+  .brandOpening h1.foxTitle {
+    white-space: normal;
   }
 
   .brandRow {
@@ -594,7 +735,7 @@
   }
 
   .wrap {
-    width: min(1180px, calc(100% - 1.5rem));
+    width: min(1360px, calc(100% - 1.5rem));
   }
 
   .sectionHead {
@@ -667,6 +808,83 @@
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.45;
+}
+
+.home .heroIntro {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 38rem;
+  margin-top: 1.75rem;
+}
+
+.home .heroIntro p {
+  margin: 0;
+  color: #3c3934;
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.6rem;
+  margin: 0 0 1.75rem;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+.filters button {
+  margin: 0;
+  padding: 0.35rem 0 0.75rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: #5e5a52;
+  font: inherit;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.filters button:hover,
+.filters button:focus-visible {
+  color: #161513;
+}
+
+.filters button:focus-visible {
+  outline: 2px solid #161513;
+  outline-offset: 3px;
+}
+
+.filters button.filterActive {
+  color: #161513;
+  border-bottom-color: #161513;
+}
+
+.grid {
+  animation: projectGridIn 280ms ease;
+}
+
+@keyframes projectGridIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid,
+  .filters button {
+    animation: none;
+    transition: none;
+  }
 }
 
 .home .reel {
@@ -1231,6 +1449,19 @@
   margin-top: 4.5rem;
 }
 
+.campaignStill {
+  margin: 0;
+}
+
+.campaignStill figcaption {
+  margin: 0.85rem 0 0;
+  color: #5e5a52;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
 .studyFigure {
   margin: 0;
 }
@@ -1329,6 +1560,56 @@
   line-height: 1.5;
 }
 
+.hbcuSection[id] {
+  scroll-margin-top: 8.5rem;
+}
+
+.campaignNav {
+  position: sticky;
+  top: 5.6rem;
+  z-index: 4;
+  display: flex;
+  gap: 1.75rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem 0;
+  background: #f6f4ef;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+.campaignNav a {
+  color: #161513;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.related {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 3.5rem 0 1rem;
+}
+
+.related a {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(22, 21, 19, 0.16);
+  color: #161513;
+  text-decoration: none;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: 1.45rem;
+}
+
+.related span {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5e5a52;
+}
+
 .hbcuBack {
   display: grid;
   gap: 0.85rem;
@@ -1347,6 +1628,16 @@
 
   .hbcuStack {
     gap: 2.5rem;
+  }
+
+  .campaignNav {
+    top: 4.6rem;
+    gap: 1rem;
+    overflow-x: auto;
+  }
+
+  .related {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProjectCard } from "./ProjectCard";
+import { ProjectBrowser } from "./ProjectBrowser";
 import { TrustedByVideo } from "./TrustedByVideo";
 import styles from "./creative.module.css";
 import {
@@ -26,11 +26,31 @@ export default function HomePage() {
     <div className={`${styles.page} ${styles.home}`}>
       <header className={`${styles.hero} ${styles.wrap}`}>
         <h1 className={styles.identity}>STILLS.</h1>
-        <p className={styles.title}>Creative Director & Creative Technologist</p>
-        <p className={styles.statement}>
-          At the intersection of Engineering, Design & Storytelling.
+        <p className={styles.title}>
+          Creative Director.
+          <br />
+          Creative Technologist.
+          <br />
+          Storyteller.
         </p>
-        <p className={styles.support}>Bringing bold ideas from concept to reality.</p>
+        <div className={styles.heroIntro}>
+          <p>
+            With 15+ years of experience across agency and in-house creative
+            environments, I lead multidisciplinary teams at the intersection of
+            creativity, technology, and storytelling.
+          </p>
+          <p>
+            My work spans integrated campaigns, branded entertainment, interactive
+            experiences, emerging technology, and original intellectual property. I
+            focus on developing compelling creative strategies, elevating creative
+            execution, and bringing ambitious ideas to life through collaboration,
+            design, and technology.
+          </p>
+          <p>
+            My goal is to empower creative teams to produce meaningful work that
+            connects brands, audiences, and experiences.
+          </p>
+        </div>
       </header>
 
       <section className={`${styles.reel} ${styles.wrap}`} aria-label="Demo reel">
@@ -52,22 +72,7 @@ export default function HomePage() {
               All projects
             </Link>
           </div>
-          <div className={styles.grid}>
-            {listedProjects().map((project) => (
-              <ProjectCard
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                image={project.image}
-                imageAlt={project.imageAlt}
-                title={project.title}
-                label={project.label}
-                loopSrc={project.cardLoop}
-                hoverSrc={project.previewVideo}
-                full={project.slug === "caidens-courage"}
-                contain={project.slug === "montage"}
-              />
-            ))}
-          </div>
+          <ProjectBrowser projects={listedProjects()} />
         </div>
       </section>
 

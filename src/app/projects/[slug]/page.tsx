@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AmiraPlay } from "../../AmiraPlay";
 import { B4Showcase } from "../../B4Showcase";
+import { FoxOneStudy } from "../../FoxOneStudy";
+import { CaidenCampaigns } from "../../CaidenCampaigns";
+import { CaidenWorldClose } from "../../CaidenWorldClose";
 import { CartoonNetworkStudy } from "../../CartoonNetworkStudy";
 import { GeniusSportsStudy } from "../../GeniusSportsStudy";
 import { HbcugoFootball, HbcugoRelaunch } from "../../HbcugoRelaunch";
@@ -28,6 +31,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = projectBySlug(slug);
   if (!project) return {};
+  if (project.slug === "streaming-experience") {
+    return buildPageMetadata({
+      title: "Streaming Experience | Private Case Study",
+      description: "A private case study. The full study is available upon request.",
+      path: "/projects/streaming-experience",
+      absoluteTitle: true,
+      robots: { index: false, follow: false },
+    });
+  }
+  if (project.slug === "state-farm") {
+    return buildPageMetadata({
+      title: project.title,
+      description: project.overview,
+      path: `/projects/${project.slug}`,
+      robots: { index: false, follow: true },
+    });
+  }
   return buildPageMetadata({
     title: project.title,
     description: project.overview,
@@ -40,12 +60,24 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = projectBySlug(slug);
   if (!project) notFound();
   const isCaiden = project.slug === "caidens-courage";
+  const isCaidenCampaigns = project.slug === "caidens-courage-campaigns";
+  const isCaidenInteractive = project.slug === "caidens-courage-interactive";
   const isHbcu = project.slug === "hbcu-go" || project.slug === "hbcu-go-football";
   const isCartoon = project.slug === "cartoon-network";
   const isMontage = project.slug === "montage";
   const isAmira = project.slug === "amira-learning";
   const isGenius = project.slug === "genius-sports";
-  const isEditorial = isCaiden || isHbcu || isCartoon || isMontage || isAmira || isGenius;
+  const isFox = project.slug === "streaming-experience";
+  const isEditorial =
+    isCaiden ||
+    isCaidenCampaigns ||
+    isCaidenInteractive ||
+    isHbcu ||
+    isCartoon ||
+    isMontage ||
+    isAmira ||
+    isGenius ||
+    isFox;
   const showOriginSketches = false;
 
   const sections = [
@@ -70,6 +102,12 @@ export default async function ProjectPage({ params }: PageProps) {
         <MontageStudy />
       ) : isGenius ? (
         <GeniusSportsStudy />
+      ) : isFox ? (
+        <FoxOneStudy />
+      ) : isCaidenCampaigns ? (
+        <CaidenCampaigns />
+      ) : isCaidenInteractive ? (
+        <B4Showcase />
       ) : isCaiden ? (
         <header className={styles.brandOpening}>
           <p className={styles.kicker}>{project.label}</p>
@@ -234,7 +272,7 @@ export default async function ProjectPage({ params }: PageProps) {
           )}
         </header>
       )}
-        {isHbcu || isCartoon || isMontage || isGenius ? null : <div className={styles.projectBody}>
+        {isHbcu || isCartoon || isMontage || isGenius || isFox || isCaidenCampaigns || isCaidenInteractive ? null : <div className={styles.projectBody}>
           {isAmira ? <AmiraPlay /> : null}
           {isCaiden && showOriginSketches ? (
             <section className={styles.originSection} aria-labelledby="origin-heading">
@@ -261,7 +299,7 @@ export default async function ProjectPage({ params }: PageProps) {
               </section>
             ) : null,
           )}
-          {project.slug === "caidens-courage" ? <B4Showcase /> : null}
+          {project.slug === "caidens-courage" ? <CaidenWorldClose /> : null}
           {project.campaigns ? (
             <section className={`${styles.projectBlock} ${styles.campaignSection}`} aria-labelledby="campaign-heading">
               <h2 id="campaign-heading">{project.campaigns.heading}</h2>
@@ -333,7 +371,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 ))}
               </div>
             </section>
-          ) : isCaiden ? null : (
+          ) : isCaiden || isCaidenCampaigns || isCaidenInteractive ? null : (
             <section className={styles.projectBlock} aria-label="Visual work">
               <h2>Visual work</h2>
               <div

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProjectCard } from "../ProjectCard";
+import { ProjectBrowser } from "../ProjectBrowser";
 import styles from "../creative.module.css";
 import { listedProjects } from "@/data/creative-portfolio";
 import { buildPageMetadata } from "@/data/site-seo";
@@ -19,21 +19,7 @@ export default function ProjectsPage() {
           <p className={styles.kicker}>Projects</p>
           <h1>Selected work</h1>
         </header>
-        <div className={styles.grid}>
-          {listedProjects().map((project) => (
-            <ProjectCard
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              image={project.image}
-              imageAlt={project.imageAlt}
-              title={project.title}
-              label={project.label}
-              loopSrc={project.cardLoop}
-              full={project.slug === "caidens-courage"}
-              contain={project.slug === "montage"}
-            />
-          ))}
-        </div>
+        <ProjectBrowser projects={listedProjects()} />
       </div>
     </div>
   );

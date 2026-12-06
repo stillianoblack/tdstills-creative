@@ -725,10 +725,10 @@
 }
 
 .siteHeaderShell {
-  width: 100%;
-  max-width: var(--max);
+  width: min(1360px, calc(100% - 3rem));
+  max-width: none;
   margin: 0 auto;
-  padding: 0 var(--pad-x);
+  padding: 0;
   pointer-events: none;
 }
 
@@ -2502,6 +2502,7 @@
 }
 
 @media (max-width: 720px) {
+  .siteHeaderShell,
   .siteHeaderHome .siteHeaderShell {
     width: min(1360px, calc(100% - 1.5rem));
   }

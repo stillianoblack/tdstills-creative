@@ -91,7 +91,7 @@ export function CaidenCampaigns() {
         <a href="#season-of-courage">Season of Courage</a>
         <a href="#focus-flame">Focus Is Your Flame</a>
       </nav>
-      <section className={styles.hbcuSection} aria-labelledby="brand-system-heading">
+      <section className={styles.hbcuSection} id="brand-system" aria-labelledby="brand-system-heading">
         <h2 id="brand-system-heading" className={styles.chapterTitle}>
           One Brand. Extraordinary Possibilities.
         </h2>

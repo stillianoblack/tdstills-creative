@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CreativeShowcase } from "./CreativeShowcase";
 import { ProjectBrowser } from "./ProjectBrowser";
 import { TrustedByVideo } from "./TrustedByVideo";
 import styles from "./creative.module.css";
@@ -52,6 +53,8 @@ export default function HomePage() {
           </p>
         </div>
       </header>
+
+      <CreativeShowcase />
 
       <section className={`${styles.reel} ${styles.wrap}`} aria-label="Demo reel">
         <div className={styles.reelFrame}>

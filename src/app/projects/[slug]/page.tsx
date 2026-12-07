@@ -110,37 +110,16 @@ export default async function ProjectPage({ params }: PageProps) {
         <B4Showcase />
       ) : isCaiden ? (
         <header className={styles.brandOpening}>
-          <p className={styles.kicker}>{project.label}</p>
-          <h1>{project.title}</h1>
-          <div className={styles.brandIntro}>
-            <div className={styles.brandRow}>
-              <p>Caiden&apos;s Courage</p>
-              <p className={styles.brandStatement}>Different Minds. Extraordinary Power.</p>
-            </div>
-            <div className={styles.brandRow}>
-              <p>Creator &amp; Creative Director</p>
-              <p>
-                Brand Strategy, Art Direction, Illustration, Publishing, Motion &amp;
-                Creative Technology
-              </p>
-            </div>
-            <div className={`${styles.brandRow} ${styles.brandStory}`}>
-              <div className={styles.brandCopy}>
-                <p>
-                  What if the things that make us different are the very things that
-                  make us extraordinary?
-                </p>
-                <p>
-                  Caiden&apos;s Courage is an original children&apos;s entertainment property
-                  exploring courage, identity, and the extraordinary potential of
-                  different minds. Beginning with a graphic novel and companion
-                  workbook, the world extends into interactive learning, character
-                  design, motion, and physical brand experiences.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className={styles.brandHeroFrame}>
+          <p className={styles.kicker}>Brand Development · Creative Direction · Entertainment IP</p>
+          <h1 className={styles.caidenTitle}>{project.title}</h1>
+          <p className={styles.projectIntro}>
+            Building an imaginative entertainment brand through character development,
+            visual storytelling, publishing, and immersive brand experiences.
+          </p>
+          <p className={styles.disciplineLine}>
+            Creative Direction · Brand Strategy · Character Development · Visual Storytelling
+          </p>
+          <div className={`${styles.brandHeroFrame} ${styles.tightHero}`}>
             <img
               src={project.image}
               alt={project.imageAlt}
@@ -150,7 +129,7 @@ export default async function ProjectPage({ params }: PageProps) {
             />
           </div>
           <section className={styles.hbcuSection} aria-labelledby="caiden-sketches">
-            <p className={styles.kicker}>Visual Development</p>
+            <p className={styles.kicker}>Character Development · Visual Development &amp; World-Building</p>
             <h2 id="caiden-sketches" className={styles.chapterTitle}>
               Every world begins with a sketch.
             </h2>
@@ -189,6 +168,15 @@ export default async function ProjectPage({ params }: PageProps) {
                 <figcaption>Storyboard</figcaption>
               </figure>
             </div>
+            <img
+              className={styles.sketchFollow}
+              src="/images/caidens-courage/sketches/character_study_2.webp"
+              alt="Caiden character study: a large falling pose and two smaller poses, with the line Built For Brave Minds."
+              width={2739}
+              height={1707}
+              loading="lazy"
+              decoding="async"
+            />
           </section>
         </header>
       ) : (

@@ -17,7 +17,7 @@ export const PERSON_JOB_TITLES = [
 ] as const;
 
 export const PERSON_DESCRIPTION =
-  "Creative director, creative technologist, and the creator, author, and illustrator of Caiden's Courage.";
+  "Creative director and creative technologist working across brand development, campaigns, interactive experiences, and creative technology.";
 
 export const HOME_META_DESCRIPTION =
   "TD Stills is a creative director and creative technologist working at the intersection of design, engineering, and storytelling.";
@@ -47,7 +47,7 @@ export const FOUNDED_ORGANIZATIONS = [
     /** Current public brand site */
     url: "https://caidenscourage.com/",
     description:
-      "Original children's entertainment property by creator, author, and illustrator Tarus D. Stills, spanning publishing, character design, illustration, and world-building.",
+      "Original children's entertainment property. Author and illustrator credit: Tarus D. Stills. The work spans publishing, character design, illustration, and world-building.",
   },
   {
     id: "montage",

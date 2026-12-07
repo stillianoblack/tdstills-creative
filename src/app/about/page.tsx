@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/data/site-seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "TD Stills is a creative director and creative technologist. Tarus D. Stills is the creator, author, and illustrator of Caiden's Courage.",
+    "TD Stills is a creative director and creative technologist working across brand, campaigns, and interactive experiences.",
   path: "/about",
 });
 
@@ -15,7 +15,7 @@ const experience = [
   ["Genius Sports", "Principal Product Designer"],
   ["Amira Learning", "Product and experience design, education technology"],
   ["Montage", "Founder, creator platform"],
-  ["Caiden's Courage", "Creator, original story world"],
+  ["Caiden's Courage", "Creative direction, brand, and character development"],
 ] as const;
 
 export default function AboutPage() {
@@ -37,10 +37,12 @@ export default function AboutPage() {
               experiences, and original intellectual property.
             </p>
             <p>
-              I&apos;m also the creator, author, and illustrator of Caiden&apos;s Courage,
-              an original children&apos;s entertainment property that brings together
-              publishing, character design, interactive learning, and world-building.
-              The official author and illustrator credit is Tarus D. Stills.
+              I develop brands, lead multidisciplinary teams, and collaborate with
+              agencies and in-house partners on campaigns, interactive experiences,
+              and original entertainment.
+            </p>
+            <p>
+              Author and illustrator credit for the Caiden&apos;s Courage books: Tarus D. Stills.
             </p>
             <p>
               <Link className={styles.textLink} href="/projects">

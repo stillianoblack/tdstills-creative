@@ -109,15 +109,9 @@ export function HbcugoRelaunch() {
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            As Head of Product &amp; Design, I led creative direction, digital
-            experience design, and agency partnerships to bring the HBCU basketball
-            experience to life across broadcast and streaming platforms.
-          </p>
-          <p>
-            I designed interactive experiences and led a multidisciplinary design
-            team across web, mobile, and connected TV, while partnering with
-            external creative agencies and production vendors to deliver a cohesive
-            sports entertainment experience.
+            As Head of Product &amp; Design, I led the creative direction, the
+            streaming experience, and the agency partnership behind HBCU basketball
+            on broadcast and connected TV.
           </p>
         </div>
         <div className={styles.brandIntro}>
@@ -150,14 +144,8 @@ export function HbcugoRelaunch() {
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            I led the creative direction and experience design of HBCUgo&apos;s
-            digital platforms, translating the energy and cultural identity of live
-            sports into interactive streaming experiences across web, mobile, and
+            The streaming experience carries the live game across web, mobile, and
             connected TV.
-          </p>
-          <p>
-            My responsibilities included hands-on design, design team leadership,
-            visual direction, and cross-functional collaboration.
           </p>
         </div>
         <div className={styles.hbcuStack}>
@@ -284,14 +272,8 @@ export function HbcugoFootball() {
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            As Head of Product &amp; Design, I led the creative direction and design
-            of HBCUgo&apos;s streaming experience across web, mobile, and connected
-            TV, helping establish a digital destination for HBCU sports and culture.
-          </p>
-          <p>
-            Alongside leading the internal design team, I managed creative agency
-            relationships and coordinated vendor delivery to support the launch of
-            the inaugural football broadcast package and streaming experience.
+            As Head of Product &amp; Design, I led the streaming experience and the
+            agency partnership behind the inaugural football broadcast.
           </p>
         </div>
         <div className={styles.brandIntro}>
@@ -351,14 +333,8 @@ export function HbcugoFootball() {
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            I led the creative direction and experience design of HBCUgo&apos;s
-            digital platforms, translating the energy and cultural identity of live
-            sports into interactive streaming experiences across web, mobile, and
-            connected TV.
-          </p>
-          <p>
-            My responsibilities included hands-on design, design team leadership,
-            visual direction, and cross-functional collaboration.
+            The same streaming experience, shaped for football across web, mobile,
+            and connected TV.
           </p>
         </div>
         <div className={styles.hbcuStack}>

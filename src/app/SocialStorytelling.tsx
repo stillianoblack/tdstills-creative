@@ -84,17 +84,6 @@ export function SocialStorytelling() {
     <div className={styles.storyBlock}>
       <p className={styles.kicker}>Social Storytelling</p>
       <h3 className={styles.eraHeading}>Turning focus into a source of extraordinary power.</h3>
-      <div className={styles.eraCopy}>
-        <p>
-          Through character-driven storytelling, expressive copywriting, and emotionally
-          resonant social content, the campaign explores focus, individuality, and
-          confidence through the world of Caiden&apos;s Courage.
-        </p>
-        <p>
-          Each execution translates the brand&apos;s philosophy into accessible, memorable
-          messages designed to connect with families, educators, and communities.
-        </p>
-      </div>
       <div className={styles.storyGrid} role="list">
         {slides.map((slide) => (
           <figure key={slide.src} className={styles.storyCard} role="listitem">

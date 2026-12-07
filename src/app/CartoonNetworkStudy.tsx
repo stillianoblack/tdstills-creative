@@ -51,20 +51,11 @@ export function CartoonNetworkStudy() {
         <p className={styles.disciplineLine}>
           Animation · Motion Design · Branded Entertainment · Visual Effects · Sports Entertainment
         </p>
+        <p className={styles.projectIntro}>
+          Cartoon Network and professional basketball, brought together through
+          character-driven motion for a live broadcast.
+        </p>
       </header>
-
-      <section className={styles.hbcuIntro} aria-labelledby="cn-intro">
-        <h2 id="cn-intro" className={styles.chapterTitle}>
-          Where Basketball Meets Animation.
-        </h2>
-        <div className={styles.eraCopy}>
-          <p>
-            An animated sports entertainment experience bringing the worlds of Cartoon
-            Network and professional basketball together through character-driven
-            storytelling, motion design, and broadcast innovation.
-          </p>
-        </div>
-      </section>
 
       <div className={styles.hbcuStack}>
         <div className={styles.reelPlain}>

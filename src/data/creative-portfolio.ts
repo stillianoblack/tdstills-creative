@@ -10,10 +10,42 @@ export const projectFilters = [
   "Creative Direction",
   "Campaigns & Storytelling",
   "Interactive & Product Design",
+  "Kids & Family Entertainment",
 ] as const;
 
 export type ProjectFilter = (typeof projectFilters)[number];
 export type ProjectCategory = Exclude<ProjectFilter, "All Work">;
+
+export const projectFilterHash: Record<ProjectFilter, string> = {
+  "All Work": "all-work",
+  "Creative Direction": "creative-direction",
+  "Campaigns & Storytelling": "campaigns-storytelling",
+  "Interactive & Product Design": "interactive-product-design",
+  "Kids & Family Entertainment": "kids-family-entertainment",
+};
+
+const kidsFamilyOrder = [
+  "caidens-courage",
+  "cartoon-network",
+  "caidens-courage-campaigns",
+  "caidens-courage-interactive",
+  "amira-learning",
+] as const;
+
+export function projectsForFilter(
+  projects: readonly CreativeProject[],
+  filter: ProjectFilter,
+) {
+  if (filter === "All Work") return projects;
+  const matched = projects.filter((project) => project.categories?.includes(filter));
+  if (filter !== "Kids & Family Entertainment") return matched;
+  const rank = new Map<string, number>(kidsFamilyOrder.map((slug, index) => [slug, index]));
+  return matched.slice().sort((a, b) => (rank.get(a.slug) ?? 99) - (rank.get(b.slug) ?? 99));
+}
+
+export const caidenLeadership = {
+  liveUrl: "https://caidenscourage.com/",
+} as const;
 
 export type CreativeProject = {
   slug: string;
@@ -160,7 +192,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "cartoon-network",
     title: "Cartoon Network",
-    categories: ["Creative Direction", "Campaigns & Storytelling"],
+    categories: ["Creative Direction", "Campaigns & Storytelling", "Kids & Family Entertainment"],
     label: "NBA All-Star Slam Dunk Contest",
     discipline: "Creative Direction",
     image:
@@ -302,7 +334,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "amira-learning",
     title: "Amira Learning",
-    categories: ["Creative Direction", "Interactive & Product Design"],
+    categories: ["Creative Direction", "Interactive & Product Design", "Kids & Family Entertainment"],
     label: "AI & Interactive Storytelling",
     discipline: "Creative Technology",
     image: "/images/Heros/Amira_Hero_2.webp",
@@ -316,15 +348,12 @@ export const creativeProjects: CreativeProject[] = [
     tertiaryVideo: "/videos/catch-that-bot-title-card.mp4",
     showHeaderStill: false,
     overview:
-      "Interactive learning experiences for Amira, combining reading practice with character, progression, and emotional reinforcement.",
-    challenge:
-      "Practice had to feel worth continuing, in a classroom or alone, without the feedback becoming punitive.",
+      "Interactive learning for Amira, where reading practice meets character, progression, and a reason to continue.",
+    challenge: "",
     role:
-      "Product and experience design for an AI reading platform, including progression, character feedback, and session pacing.",
-    approach:
-      "Build loops around effort, milestones, and character reactions so students can see momentum and want to return.",
-    execution:
-      "Progression systems, reward moments, character animation, and marketing films that show the experience in motion.",
+      "Product and experience design for character, progression, and the pace of a reading session.",
+    approach: "",
+    execution: "",
     gallery: [
       {
         src: "/images/Heros/Amira_Hero_2.webp",
@@ -354,18 +383,17 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage",
     title: "Caiden's Courage",
-    categories: ["Creative Direction"],
+    categories: ["Creative Direction", "Kids & Family Entertainment"],
     label: "Original IP · Creative Direction · World-Building",
     discipline: "Original IP",
     image: "/images/caidens-courage/hero/Courage_Brand_Hero%20copy.webp",
     imageAlt:
       "Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences.",
     overview:
-      "An original children's story world about confidence, imagination, and courage, spanning books, illustration, and interactive storytelling.",
-    challenge:
-      "The story needed to hold together as a world, not only a single book, so a child could meet it in more than one form.",
+      "Building an imaginative entertainment brand through character development, visual storytelling, publishing, and immersive brand experiences.",
+    challenge: "",
     role:
-      "Creator. Story, characters, world-building, and the interactive experiences that extend the world.",
+      "Creative Direction · Brand Strategy · Character Development · Visual Storytelling",
     approach:
       "Start with the character and the world, then let books, illustration, and participation grow from the same story.",
     execution:
@@ -388,16 +416,17 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage-campaigns",
     title: "Caiden's Courage: Campaigns",
-    categories: ["Creative Direction", "Campaigns & Storytelling"],
+    categories: ["Creative Direction", "Campaigns & Storytelling", "Kids & Family Entertainment"],
     label: "Creative Direction · Integrated Campaigns · Brand Storytelling",
     discipline: "Creative Direction",
     cardLoop: "/videos/Caiden_Camp_Reel.mp4",
     image: "/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign%20copy.webp",
     imageAlt: "Different Minds. Extraordinary Power. campaign composition.",
     overview:
-      "Integrated campaigns for Caiden's Courage, from Different Minds to Focus Is Your Flame and the Season of Courage.",
+      "Three campaigns carrying one idea: different minds are extraordinary, focus is a strength, and courage can be held.",
     challenge: "",
-    role: "Creator and creative director.",
+    role:
+      "Creative Direction · Brand Strategy · Art Direction · Campaign Storytelling",
     approach: "",
     execution: "",
     gallery: [],
@@ -405,16 +434,17 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage-interactive",
     title: "Focus Flame Academy",
-    categories: ["Creative Direction", "Interactive & Product Design"],
+    categories: ["Creative Direction", "Interactive & Product Design", "Kids & Family Entertainment"],
     label: "Creative Technology · Interactive Design · EdTech",
     discipline: "Creative Technology",
     cardLoop: "/videos/B-4InteractiveScreen.mp4",
     image: "/images/caidens-courage/b4/action/B_4_interact_in_action.webp",
     imageAlt: "B-4 interactive guide inside the learning experience.",
     overview:
-      "An interactive learning experience that brings the world of Caiden's Courage to life through character-driven technology, educational games, and meaningful digital experiences.",
+      "A character-driven interactive experience that extends Caiden's Courage into games, guidance, and mobile play.",
     challenge: "",
-    role: "Creator and creative technologist.",
+    role:
+      "Creative Direction · Character Development · Interactive Experience Design · Creative Technology",
     approach: "",
     execution: "",
     gallery: [],
@@ -447,15 +477,11 @@ export const creativeProjects: CreativeProject[] = [
     image: "/images/Selected%20Works/MontageCMS/4MontageCMS_header.webp",
     imageAlt: "Montage creator platform",
     overview:
-      "As the founding designer of Montage, I led the creative vision, product design, and development of a media technology platform connecting content management, streaming, and creative workflows.",
-    challenge:
-      "Creators needed one place to manage stories, channels, and releases without the watching experience feeling like a tool.",
-    role:
-      "Founder. I defined the product vision, designed the creator and viewer experiences, and established the visual and interaction language.",
-    approach:
-      "Research with creators and filmmakers, then design the workspace, the viewer, and the system that connects them.",
-    execution:
-      "Creator workspace, viewer experience, scheduling, visual system, and the architecture that holds the platform together.",
+      "Creative direction and product design for Montage, a media platform connecting content management, streaming, and creative workflows.",
+    challenge: "",
+    role: "Head of Product Design",
+    approach: "",
+    execution: "",
     gallery: [
       {
         src: "/images/Selected%20Works/MontageCMS/montagecms-creator-workspace.webp",
@@ -479,16 +505,15 @@ export const creativeProjects: CreativeProject[] = [
     discipline: "Film & Production",
     image: "/images/Selected%20Works/2x2selected_works/musicvideo_1.webp",
     imageAlt: "Music video production still",
+    credit:
+      "Producer, assistant director, executive producer, and associate producer, depending on the project.",
+    leadWithOverview: true,
     overview:
       "Film, commercial, and music-video production across narrative, branded, and music work.",
-    challenge:
-      "Each production asked for a different kind of leadership, from a short on a festival path to a feature made on a tight schedule.",
-    role:
-      "Producer, assistant director, executive producer, and associate producer, depending on the project.",
-    approach:
-      "Shape the story on set and in post, and keep the production moving without losing the picture.",
-    execution:
-      "Narrative shorts and a feature, branded commercial work, and music videos.",
+    challenge: "",
+    role: "",
+    approach: "",
+    execution: "",
     recognition:
       "Telly Award-winning short screened at Cannes, as Producer and Assistant Director. A short selected for the LA Film Festival, as Executive Producer. A feature produced on a 14-day schedule. Associate Producer on a Lil Baby music video.",
     gallery: [

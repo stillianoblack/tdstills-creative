@@ -1,20 +1,71 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, type KeyboardEvent, useState } from "react";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./creative.module.css";
 import {
+  projectFilterHash,
   projectFilters,
+  projectsForFilter,
   type CreativeProject,
   type ProjectFilter,
 } from "@/data/creative-portfolio";
 
-export function ProjectBrowser({ projects }: { projects: readonly CreativeProject[] }) {
+const filterFromHash = new Map<string, ProjectFilter>(
+  projectFilters.map((name) => [projectFilterHash[name], name]),
+);
+
+function readFilterHash(): ProjectFilter | null {
+  if (typeof window === "undefined") return null;
+  return filterFromHash.get(window.location.hash.replace(/^#/, "")) ?? null;
+}
+
+function scrollToSelectedProjects() {
+  document.getElementById("selected-projects")?.scrollIntoView({ block: "start" });
+}
+
+export function ProjectBrowser({
+  projects,
+  syncHash = false,
+}: {
+  projects: readonly CreativeProject[];
+  syncHash?: boolean;
+}) {
   const [filter, setFilter] = useState<ProjectFilter>("All Work");
-  const visible =
-    filter === "All Work"
-      ? projects
-      : projects.filter((project) => project.categories?.includes(filter));
+  const visible = projectsForFilter(projects, filter);
+
+  useEffect(() => {
+    if (!syncHash) return;
+
+    const apply = (scroll: boolean) => {
+      const next = readFilterHash();
+      setFilter(next ?? "All Work");
+      if (scroll && next) {
+        requestAnimationFrame(scrollToSelectedProjects);
+      }
+    };
+
+    apply(true);
+
+    const onHistory = () => apply(true);
+    window.addEventListener("hashchange", onHistory);
+    window.addEventListener("popstate", onHistory);
+    window.addEventListener("load", onHistory);
+
+    return () => {
+      window.removeEventListener("hashchange", onHistory);
+      window.removeEventListener("popstate", onHistory);
+      window.removeEventListener("load", onHistory);
+    };
+  }, [syncHash]);
+
+  const selectFilter = (name: ProjectFilter) => {
+    setFilter(name);
+    if (!syncHash) return;
+    const hash = `#${projectFilterHash[name]}`;
+    if (window.location.hash === hash) return;
+    window.history.pushState(null, "", hash);
+  };
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const next: Record<string, number> = {
@@ -26,8 +77,7 @@ export function ProjectBrowser({ projects }: { projects: readonly CreativeProjec
     const target = next[event.key];
     if (target === undefined) return;
     event.preventDefault();
-    const name = projectFilters[target];
-    setFilter(name);
+    selectFilter(projectFilters[target]);
     const tabs = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
     tabs?.[target]?.focus();
   };
@@ -47,7 +97,7 @@ export function ProjectBrowser({ projects }: { projects: readonly CreativeProjec
               aria-controls="project-filter-grid"
               tabIndex={selected ? 0 : -1}
               className={selected ? styles.filterActive : undefined}
-              onClick={() => setFilter(name)}
+              onClick={() => selectFilter(name)}
               onKeyDown={(event) => onKeyDown(event, index)}
             >
               {name}

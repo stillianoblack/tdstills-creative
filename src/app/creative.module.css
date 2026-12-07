@@ -15,7 +15,7 @@
 }
 
 .kicker {
-  margin: 0 0 1.25rem;
+  margin: 0 0 16px;
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -200,9 +200,9 @@
 .sketchPair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: 16px;
   align-items: stretch;
-  margin-top: 2.75rem;
+  margin-top: 20px;
 }
 
 .sketchPair figure {
@@ -243,6 +243,13 @@
   color: #5e5a52;
   font-size: 0.92rem;
   line-height: 1.4;
+}
+
+.sketchFollow {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 40px;
 }
 
 @media (max-width: 860px) {
@@ -419,15 +426,32 @@
 }
 
 .brandOpening .kicker {
-  margin-bottom: 1.25rem;
+  margin-bottom: 16px;
 }
 
 .brandOpening h1.academyTitle {
   max-width: 11ch;
+  margin-bottom: 20px;
+}
+
+.brandOpening h1.caidenTitle,
+.brandOpening h1.campaignPageTitle {
+  max-width: none;
+  margin-bottom: 20px;
+  white-space: nowrap;
+}
+
+.brandOpening h1.caidenTitle {
+  font-size: clamp(2.7rem, 6vw, 5.5rem);
+}
+
+.brandOpening h1.campaignPageTitle {
+  font-size: clamp(2rem, 4.2vw, 4rem);
 }
 
 .brandOpening h1.foxTitle {
   max-width: none;
+  margin-bottom: 20px;
   font-size: clamp(2.4rem, 5vw, 4.4rem);
   line-height: 0.95;
   white-space: nowrap;
@@ -443,7 +467,7 @@
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 2.75rem;
+  margin-top: 48px;
 }
 
 .foxAccess {
@@ -607,6 +631,11 @@
   height: auto;
 }
 
+.brandHeroFrame.tightHero,
+.reelPlain.tightHero {
+  margin-top: 48px;
+}
+
 .originSection {
   display: grid;
   gap: 0.85rem;
@@ -625,7 +654,9 @@
     margin-bottom: 2.5rem;
   }
 
-  .brandOpening h1.foxTitle {
+  .brandOpening h1.foxTitle,
+  .brandOpening h1.caidenTitle,
+  .brandOpening h1.campaignPageTitle {
     white-space: normal;
   }
 
@@ -889,6 +920,46 @@
   animation: projectGridIn 280ms ease;
 }
 
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.related a,
+.related > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(22, 21, 19, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: #161513;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.related a:hover {
+  border-color: #161513;
+}
+
+.related a:focus-visible {
+  outline: 2px solid #161513;
+  outline-offset: 3px;
+}
+
+.related > span {
+  border-color: #161513;
+  background: #161513;
+  color: #f6f4ef;
+}
+
 @keyframes projectGridIn {
   from {
     opacity: 0;
@@ -1138,6 +1209,10 @@
   margin-top: 8.75rem;
 }
 
+:global(#selected-projects) {
+  scroll-margin-top: calc(12px + 4.5rem + 1.25rem);
+}
+
 .home .grid {
   column-gap: 2.75rem;
   row-gap: 4.5rem;
@@ -1257,6 +1332,10 @@
     padding: 0;
   }
 
+  :global(#selected-projects) {
+    scroll-margin-top: calc(10px + 52px + 1rem);
+  }
+
   .home .contact {
     margin-bottom: 4.5rem;
   }
@@ -1306,7 +1385,7 @@
 }
 
 .disciplineLine {
-  margin: 0.85rem 0 0;
+  margin: 20px 0 0;
   color: #3c3934;
   font-size: 0.95rem;
 }
@@ -1356,7 +1435,7 @@
 
 .projectIntro {
   max-width: 42rem;
-  margin: 0.35rem 0 0;
+  margin: 0;
   color: #2c2a26;
   font-size: 1.05rem;
   line-height: 1.55;
@@ -1574,7 +1653,7 @@
 }
 
 .hbcuHeader h1 {
-  margin: 0 0 2.5rem;
+  margin: 0 0 20px;
   max-width: 100%;
   font-family: var(--font-instrument-serif), Georgia, serif;
   font-size: clamp(2.7rem, 5.4vw, 5.1rem);
@@ -1584,10 +1663,14 @@
   white-space: nowrap;
 }
 
+.hbcuHeader .reelPlain {
+  margin-top: 48px;
+}
+
 .hbcuIntro {
   display: grid;
-  gap: 1.35rem;
-  margin-top: 4.5rem;
+  gap: 16px;
+  margin-top: 112px;
 }
 
 .hbcuIntro .brandIntro {
@@ -1596,8 +1679,12 @@
 
 .hbcuStack {
   display: grid;
-  gap: 4.5rem;
-  margin-top: 4.5rem;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.hbcuHeader + .hbcuStack {
+  margin-top: 48px;
 }
 
 .campaignStill {
@@ -1636,14 +1723,23 @@
 
 .hbcuSection {
   display: grid;
-  gap: 1.15rem;
-  margin-top: 5.5rem;
+  gap: 16px;
+  margin-top: 112px;
+}
+
+.hbcuSection > .kicker,
+.hbcuSection > .b4Kicker,
+.packSection > .b4Kicker,
+.conSection > .b4Kicker {
+  margin-bottom: 0;
 }
 
 .hbcuSection .hbcuStack,
 .hbcuVideo,
-.youtube {
-  margin-top: 1.75rem;
+.youtube,
+.hbcuSection .brandBleed,
+.hbcuSection .sketchPair {
+  margin-top: 20px;
 }
 
 .hbcuBroadcast {
@@ -1712,7 +1808,7 @@
 }
 
 .hbcuSection[id] {
-  scroll-margin-top: 8.5rem;
+  scroll-margin-top: 104px;
 }
 
 .campaignIntro {
@@ -1847,50 +1943,121 @@
   text-transform: uppercase;
 }
 
-.campaignNav {
-  position: sticky;
-  top: 5.6rem;
-  z-index: 4;
-  display: flex;
-  gap: 1.75rem;
-  margin: 0 0 2rem;
-  padding: 0.9rem 0;
-  background: #f6f4ef;
-  border-bottom: 1px solid rgba(22, 21, 19, 0.12);
+.campaignStudy {
+  position: relative;
 }
 
-.campaignNav a {
-  color: #161513;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
+.campaignRailTrack {
+  display: none;
+}
+
+.campaignSelect {
+  margin: 0 0 8px;
+}
+
+.campaignSelect p,
+.campaignRail p {
+  margin: 0 0 16px;
+  color: #8a8478;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
   text-transform: uppercase;
+}
+
+.campaignSelect ol,
+.campaignRail ol {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.campaignSelect a,
+.campaignRail a {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding-left: 12px;
+  color: #8a8478;
+  font-size: 0.95rem;
+  line-height: 1.3;
   text-decoration: none;
+}
+
+.campaignSelect a span,
+.campaignRail a span {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.campaignSelect a[aria-current="true"],
+.campaignRail a[aria-current="true"] {
+  color: #161513;
+}
+
+.campaignSelect a[aria-current="true"]::before,
+.campaignRail a[aria-current="true"]::before {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  bottom: 0.2em;
+  left: 0;
+  width: 1px;
+  background: #161513;
+}
+
+.campaignSelect a:focus-visible,
+.campaignRail a:focus-visible {
+  outline: 2px solid #161513;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1680px) {
+  .campaignRailTrack {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 48px);
+    width: 148px;
+  }
+
+  .campaignRail {
+    position: sticky;
+    top: 88px;
+  }
+
+  .campaignSelect {
+    display: none;
+  }
+
+  .campaignStudy .brandBleed {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 1679px) {
+  .campaignSelect + .hbcuSection {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 1679px) {
+  .campaignSelect {
+    display: grid;
+    margin-top: 48px;
+  }
 }
 
 .related {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
   margin: 3.5rem 0 1rem;
-}
-
-.related a {
-  display: grid;
-  gap: 0.35rem;
-  padding: 1.1rem 0;
-  border-top: 1px solid rgba(22, 21, 19, 0.16);
-  color: #161513;
-  text-decoration: none;
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-size: 1.45rem;
-}
-
-.related span {
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #5e5a52;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.12);
 }
 
 .hbcuBack {
@@ -1913,10 +2080,8 @@
     gap: 2.5rem;
   }
 
-  .campaignNav {
-    top: 4.6rem;
-    gap: 1rem;
-    overflow-x: auto;
+  .hbcuSection[id] {
+    scroll-margin-top: 88px;
   }
 
   .rationaleGrid {
@@ -1941,7 +2106,7 @@
   }
 
   .related {
-    grid-template-columns: 1fr;
+    margin-top: 2.75rem;
   }
 }
 
@@ -2581,24 +2746,192 @@
 
 .packSection {
   display: grid;
-  gap: 1rem;
-  margin-top: 6.5rem;
+  gap: 16px;
+  margin-top: 112px;
 }
 
 .packHero {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center;
-  margin-top: 0.75rem;
+}
+
+.packHeroFrame {
+  margin-top: 20px;
 }
 
 .packBoxes {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.worldHero {
+  margin-top: 20px;
+}
+
+.worldHero img,
+.worldPair img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.worldPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.worldStack,
+.handsStack {
+  display: grid;
+  margin-top: 20px;
+}
+
+.worldStack {
+  gap: 40px;
+}
+
+.handsStack {
+  gap: 24px;
+}
+
+.worldStack img,
+.handsStack img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.packQuad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-top: 20px;
+}
+
+.packQuad > div {
+  aspect-ratio: 3 / 2;
+  background: #e7e2d8;
+}
+
+.packQuad img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.packQuad figcaption {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #5e5a52;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
+.fashionPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+  margin: 24px 0 0;
+}
+
+.fashionPair img,
+.retailSet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fashionPair figcaption,
+.retailSet figcaption {
+  margin: 0.15rem 0 0;
+  color: #5e5a52;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
+.fashionPair figcaption {
+  grid-column: 1 / -1;
+}
+
+.retailSet {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.retailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.conceptStill {
+  cursor: auto;
+  transform: none;
+}
+
+.conceptFeature {
+  margin: 24px 0 0;
+}
+
+.conceptFeature img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.conceptTrio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 0;
+}
+
+.conceptTrio .trioCell {
+  aspect-ratio: 16 / 9;
+  background: #e7e2d8;
+  min-width: 0;
+}
+
+.conceptTrio img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #e7e2d8;
+}
+
+.conceptTrio .trioCell img {
+  aspect-ratio: auto;
+}
+
+.conceptTrio figcaption {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #5e5a52;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
+@media (max-width: 1100px) {
+  .packQuad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .packStrip {
@@ -2670,8 +3003,8 @@
 
 .conSection {
   display: grid;
-  gap: 1rem;
-  margin-top: 6.5rem;
+  gap: 16px;
+  margin-top: 112px;
 }
 
 .conSubtitle {
@@ -2739,14 +3072,30 @@
     margin-top: 3.5rem;
   }
 
-  .b4Strip {
+  .b4Strip,
+  .packQuad {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .fashionPair,
+  .retailGrid,
+  .conceptTrio,
+  .worldPair {
+    grid-template-columns: 1fr;
+  }
+
+  .hbcuSection,
   .mindSection,
   .packSection,
   .conSection {
-    margin-top: 3.5rem;
+    margin-top: 72px;
+  }
+
+  .brandHeroFrame.tightHero,
+  .reelPlain.tightHero,
+  .foxHero,
+  .hbcuHeader + .hbcuStack {
+    margin-top: 32px;
   }
 
   .socialBanner,

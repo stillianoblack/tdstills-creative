@@ -192,15 +192,14 @@ export function B4Showcase() {
       <header className={styles.brandOpening}>
         <p className={styles.kicker}>Creative Technology · Interactive Design · EdTech</p>
         <h1 className={styles.academyTitle}>Focus Flame Academy</h1>
-        <div className={styles.eraCopy}>
-          <p>
-            An interactive learning experience that brings the world of Caiden&apos;s Courage to life through character-driven technology, educational games, and meaningful digital experiences.
-          </p>
-        </div>
-        <p className={styles.academySubhead}>
-          B-4 carries the world from the page into a guide children, educators, and families can use.
+        <p className={styles.projectIntro}>
+          A character-driven interactive experience that extends Caiden&apos;s Courage
+          into games, guidance, and mobile play.
         </p>
-        <div className={styles.reelPlain}>
+        <p className={styles.disciplineLine}>
+          Creative Direction · Character Development · Interactive Experience Design · Creative Technology
+        </p>
+        <div className={`${styles.reelPlain} ${styles.tightHero}`}>
           <TrustedByVideo
             src="/videos/B-4InteractiveScreen.mp4"
             ariaLabel="B-4 interactive screen, from character design to the guide experience"
@@ -215,9 +214,8 @@ export function B4Showcase() {
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            Designed to extend the Caiden&apos;s Courage experience beyond the pages,
-            Focus Flame Academy brings interactive adventures, character-guided
-            learning, and meaningful progression to mobile devices.
+            The story continues on a phone, with character-guided play a child can
+            pick up and continue.
           </p>
         </div>
         <div className={styles.hbcuStack}>
@@ -249,14 +247,8 @@ export function B4Showcase() {
             <div className={styles.meetCopy}>
               <p className={styles.meetLead}>Every hero needs a guide.</p>
               <p>
-                B-4 is a robotic companion from the world of Caiden&apos;s Courage,
-                created to help young heroes navigate their emotions, discover their
-                strengths, and find the courage within.
-              </p>
-              <p>
-                What began as a character in a graphic novel evolved into a flexible
-                character system connecting storytelling, interactive learning, and
-                everyday experiences.
+                B-4 carries the story from the page into a companion for children,
+                educators, and families.
               </p>
             </div>
           </div>

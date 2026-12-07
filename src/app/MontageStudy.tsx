@@ -26,6 +26,10 @@ export function MontageStudy() {
       <header className={styles.hbcuHeader}>
         <p className={styles.kicker}>Creative Technology &amp; Product Innovation</p>
         <h1>Montage</h1>
+        <p className={styles.projectIntro}>
+          I led the creative vision and a five-person design team across brand
+          identity, product design, and a media platform for storytellers.
+        </p>
         <div className={styles.brandIntro}>
           <div className={styles.brandRow}>
             <p>Role</p>
@@ -34,25 +38,12 @@ export function MontageStudy() {
           <div className={styles.brandRow}>
             <p>Disciplines</p>
             <p>
-              Creative Direction · Founding Design · Interactive Experiences · Media
+              Creative Direction · Product Design · Interactive Experiences · Media
               Technology · Product Leadership
             </p>
           </div>
         </div>
       </header>
-
-      <section className={styles.hbcuIntro} aria-labelledby="montage-brand-vision">
-        <h2 id="montage-brand-vision" className={styles.chapterTitle}>
-          Building a Brand for Storytellers.
-        </h2>
-        <div className={styles.eraCopy}>
-          <p>
-            As the founding designer of Montage, I led the creative vision, managed
-            five designers, and directed the product design of a media platform where
-            brand identity, storytelling, and technology shared one experience.
-          </p>
-        </div>
-      </section>
 
       <section className={styles.hbcuSection} aria-labelledby="montage-brand">
         <h2 id="montage-brand" className={styles.chapterTitle}>
@@ -80,12 +71,8 @@ export function MontageStudy() {
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            The work connected content management, streaming, and creative workflows
-            so creators could shape a story and carry it through to an audience.
-          </p>
-          <p>
-            From brand identity and interactive experiences to platform systems, design
-            and technology supported how creators manage and distribute their content.
+            Content management, streaming, and creative workflows share one system,
+            from the story being made to the audience watching it.
           </p>
         </div>
         <div className={styles.hbcuStack}>

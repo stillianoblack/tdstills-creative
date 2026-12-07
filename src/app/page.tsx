@@ -65,7 +65,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="selected-work-heading">
+      <section id="selected-projects" className={styles.section} aria-labelledby="selected-work-heading">
         <div className={styles.wrap}>
           <div className={styles.sectionHead}>
             <h2 id="selected-work-heading" className={styles.sectionTitle}>
@@ -75,7 +75,7 @@ export default function HomePage() {
               All projects
             </Link>
           </div>
-          <ProjectBrowser projects={listedProjects()} />
+          <ProjectBrowser projects={listedProjects()} syncHash />
         </div>
       </section>
 
@@ -110,9 +110,9 @@ export default function HomePage() {
               experiences, and original intellectual property.
             </p>
             <p>
-              I&apos;m also the creator, author, and illustrator of Caiden&apos;s Courage,
-              an original children&apos;s entertainment property that brings together
-              publishing, character design, interactive learning, and world-building.
+              I develop brands, lead multidisciplinary teams, and collaborate with
+              agencies and in-house partners on campaigns, interactive experiences,
+              and original entertainment.
             </p>
             <p>
               <Link className={styles.textLink} href="/about">

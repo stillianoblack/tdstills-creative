@@ -20,6 +20,10 @@ export function GeniusSportsStudy() {
       <header className={styles.hbcuHeader}>
         <p className={styles.kicker}>Fan Engagement + Genius IQ</p>
         <h1>Genius Sports</h1>
+        <p className={styles.projectIntro}>
+          Real-time data, artificial intelligence, and interactive technology,
+          shaped into a sports experience a fan can see and stay with.
+        </p>
         <div className={styles.brandIntro}>
           <div className={styles.brandRow}>
             <p>Role</p>
@@ -34,19 +38,6 @@ export function GeniusSportsStudy() {
           </div>
         </div>
       </header>
-
-      <section className={styles.hbcuIntro} aria-labelledby="genius-intro">
-        <h2 id="genius-intro" className={styles.chapterTitle}>
-          Reimagining the way fans experience sports.
-        </h2>
-        <div className={styles.eraCopy}>
-          <p>
-            At Genius Sports, I led design initiatives exploring how real-time data,
-            artificial intelligence, visual storytelling, and interactive technology
-            could create more immersive sports entertainment experiences.
-          </p>
-        </div>
-      </section>
 
       <div className={styles.hbcuStack}>
         <div className={styles.reelPlain}>
@@ -137,19 +128,6 @@ export function GeniusSportsStudy() {
               honorReducedMotion
             />
           </div>
-        </div>
-      </section>
-
-      <section className={styles.hbcuSection} aria-labelledby="genius-leadership">
-        <h2 id="genius-leadership" className={styles.chapterTitle}>
-          Creative &amp; Design Leadership.
-        </h2>
-        <div className={styles.eraCopy}>
-          <p>
-            As Principal Product Designer, I worked across design, product, and
-            engineering to hold the quality of the experience, from the first
-            concept through partner-facing execution.
-          </p>
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter_Tight, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+import { MediaGuard } from "./MediaGuard";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { SiteJsonLd } from "./SiteJsonLd";
@@ -83,6 +84,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} ${interTight.variable}`}
     >
       <body className={geistSans.className}>
+        <MediaGuard />
         <SiteJsonLd />
         <SiteHeader />
         {children}

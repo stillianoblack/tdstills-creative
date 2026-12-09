@@ -1,0 +1,252 @@
+.canvas {
+  background: #f3eee4;
+}
+
+.hero {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "photos type"
+    "intro .";
+  column-gap: 0.85rem;
+  align-items: start;
+  padding: 0.15rem 0 120px;
+}
+
+.display {
+  grid-area: type;
+  align-self: center;
+  min-width: 0;
+}
+
+.display h1 {
+  margin: 0;
+  color: #161513;
+  font-family: var(--font-condensed), "Arial Narrow", sans-serif;
+  font-size: 14.7cqi;
+  font-weight: 700;
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+  line-height: 0.74;
+  text-transform: uppercase;
+}
+
+.triptych {
+  grid-area: photos;
+  display: grid;
+  grid-template-columns: 1fr 1.38fr 1fr;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  margin-top: 5.1rem;
+}
+
+.still,
+.portrait {
+  min-width: 0;
+}
+
+.still img,
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portrait {
+  position: relative;
+}
+
+.portrait img {
+  filter: grayscale(1);
+}
+
+.roles {
+  position: absolute;
+  bottom: calc(100% + 0.7rem);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  margin: 0;
+  color: #161513;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.intro {
+  grid-area: intro;
+  max-width: 46rem;
+  margin-top: 1.35rem;
+}
+
+.intro p {
+  margin: 0;
+  color: #2f2c28;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.explore {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.4);
+  color: #161513;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.explore:focus-visible {
+  outline: 2px solid #161513;
+  outline-offset: 4px;
+}
+
+.transition {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin: 40px auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.16);
+  color: #5e5a52;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.caption {
+  margin: 0.9rem 0 0;
+  max-width: 36rem;
+  color: #5e5a52;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.close {
+  margin-top: 7.5rem;
+  padding: 4.5rem 0 7rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.14);
+}
+
+.close h2 {
+  margin: 0;
+  color: #161513;
+  font-family: var(--font-condensed), "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(3.6rem, 8.4vw, 8rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.78;
+  text-transform: uppercase;
+}
+
+.closeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.closeLinks a {
+  color: #161513;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.28);
+  padding-bottom: 0.12rem;
+}
+
+.closeLinks a:focus-visible {
+  outline: 2px solid #161513;
+  outline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "type"
+      "photos"
+      "intro";
+    row-gap: 2.25rem;
+    padding-bottom: 88px;
+  }
+
+  .display h1 {
+    font-size: clamp(5.2rem, 24.5vw, 15rem);
+    letter-spacing: 0;
+    line-height: 0.76;
+  }
+
+  .triptych {
+    margin-top: 5.15rem;
+  }
+
+  .intro p {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .intro p {
+    font-size: 1.125rem;
+  }
+
+  .roles {
+    font-size: 0.82rem;
+  }
+
+  .triptych {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 0;
+    padding-top: 5.35rem;
+  }
+
+  .portrait {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .still:first-child {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .still:last-child {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .hero {
+    padding-bottom: 64px;
+  }
+
+  .transition {
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 40px;
+  }
+
+  .close {
+    margin-top: 4.5rem;
+    padding: 3rem 0 4.5rem;
+  }
+
+  .close h2 {
+    font-size: clamp(2.8rem, 13vw, 4.2rem);
+  }
+}

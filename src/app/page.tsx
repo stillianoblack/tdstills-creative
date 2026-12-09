@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import { Barlow_Condensed } from "next/font/google";
 import Link from "next/link";
 import { CreativeShowcase } from "./CreativeShowcase";
 import { ProjectBrowser } from "./ProjectBrowser";
 import { TrustedByVideo } from "./TrustedByVideo";
 import styles from "./creative.module.css";
-import {
-  creativeCapabilities,
-  listedProjects,
-} from "@/data/creative-portfolio";
-import { storiesRecognitionEntries } from "@/data/stories-slate-content";
+import home from "./home.module.css";
+import { listedProjects } from "@/data/creative-portfolio";
 import {
   HOME_META_DESCRIPTION,
   buildPageMetadata,
   pageTitle,
 } from "@/data/site-seo";
+
+const condensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-condensed",
+});
 
 export const metadata: Metadata = buildPageMetadata({
   title: pageTitle("Creative Director & Creative Technologist"),
@@ -24,46 +28,75 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function HomePage() {
   return (
-    <div className={`${styles.page} ${styles.home}`}>
-      <header className={`${styles.hero} ${styles.wrap}`}>
-        <h1 className={styles.identity}>STILLS.</h1>
-        <p className={styles.title}>
-          Creative Director.
-          <br />
-          Creative Technologist.
-          <br />
-          Storyteller.
-        </p>
-        <div className={styles.heroIntro}>
-          <p>
-            With 15+ years of experience across agency and in-house creative
-            environments, I lead multidisciplinary teams at the intersection of
-            creativity, technology, and storytelling.
-          </p>
-          <p>
-            My work spans integrated campaigns, branded entertainment, interactive
-            experiences, emerging technology, and original intellectual property. I
-            focus on developing compelling creative strategies, elevating creative
-            execution, and bringing ambitious ideas to life through collaboration,
-            design, and technology.
-          </p>
-          <p>
-            My goal is to empower creative teams to produce meaningful work that
-            connects brands, audiences, and experiences.
-          </p>
+    <div className={`${styles.page} ${styles.home} ${home.canvas} ${condensed.variable}`}>
+      <section className={`${styles.wrap} ${home.hero}`} aria-label="TD Stills">
+        <div className={home.display}>
+          <h1>
+            Crafting
+            <br />
+            culture.
+          </h1>
         </div>
-      </header>
+        <div className={home.triptych}>
+          <div className={home.still}>
+            <img
+              src="/images/caidens-courage/lifestyle/couragecompanion_lifestlye.webp"
+              alt="An open Caiden's Courage activity workbook on a wooden desk with colored pencils."
+              width={1769}
+              height={2332}
+            />
+          </div>
+          <div className={home.portrait}>
+            <p className={home.roles}>
+              <span>Designer</span>
+              <span>Founder</span>
+              <span>Creative Director</span>
+            </p>
+            <img
+              src="/images/headshots-profiles/CD_TD_Headshot_copy.webp"
+              alt="Tarus D. Stills."
+              width={3727}
+              height={5413}
+            />
+          </div>
+          <div className={home.still}>
+            <img
+              src="/images/caidens-courage/lifestyle/phoneapp_lifestlye.webp"
+              alt="A phone showing the Caiden's Courage Focus Flight screen, set on a stack of books."
+              width={1769}
+              height={2332}
+            />
+          </div>
+        </div>
+        <div className={home.intro}>
+          <p>
+            Tarus D. Stills is a multidisciplinary creative director and creative
+            technologist working at the intersection of design, technology, and
+            storytelling. His work spans entertainment, sports, brand development,
+            interactive experiences, and original intellectual property.
+          </p>
+          <a className={home.explore} href="#selected-projects">
+            Explore selected work ↓
+          </a>
+        </div>
+      </section>
 
       <CreativeShowcase />
 
       <section className={`${styles.reel} ${styles.wrap}`} aria-label="Demo reel">
         <div className={styles.reelFrame}>
-          <TrustedByVideo
-            src="/videos/demo_2026_1.mp4"
-            ariaLabel="Demo reel"
-          />
+          <TrustedByVideo src="/videos/demo_2026_1.mp4" ariaLabel="Demo reel" />
         </div>
+        <p className={home.caption}>
+          A selection of work across entertainment, sports, technology, and original
+          storytelling.
+        </p>
       </section>
+
+      <div className={`${styles.wrap} ${home.transition}`}>
+        <span>Design. Technology. Storytelling.</span>
+        <span>Selected Work / 2026</span>
+      </div>
 
       <section id="selected-projects" className={styles.section} aria-labelledby="selected-work-heading">
         <div className={styles.wrap}>
@@ -79,75 +112,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={styles.section} aria-labelledby="capabilities-heading">
-        <div className={styles.wrap}>
-          <h2 id="capabilities-heading" className={styles.sectionTitle}>
-            Creative Capabilities
-          </h2>
-          <div className={styles.disciplines} style={{ marginTop: "2rem" }}>
-            {creativeCapabilities.map((item) => (
-              <article key={item.title} className={styles.discipline}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="about-preview-heading">
-        <div className={styles.wrap}>
-          <h2 id="about-preview-heading" className={styles.sectionTitle}>
-            About
-          </h2>
-          <div className={styles.prose} style={{ marginTop: "1.5rem" }}>
-            <p>
-              I&apos;m a multidisciplinary creative director and creative technologist
-              working at the intersection of design, engineering, and storytelling.
-            </p>
-            <p>
-              My work spans entertainment, sports, brand identity, motion, interactive
-              experiences, and original intellectual property.
-            </p>
-            <p>
-              I develop brands, lead multidisciplinary teams, and collaborate with
-              agencies and in-house partners on campaigns, interactive experiences,
-              and original entertainment.
-            </p>
-            <p>
-              <Link className={styles.textLink} href="/about">
-                Read the full story
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="recognition-heading">
-        <div className={styles.wrap}>
-          <div className={styles.sectionHead}>
-            <h2 id="recognition-heading" className={styles.sectionTitle}>
-              Recognition
-            </h2>
-            <Link className={styles.sectionLink} href="/awards">
-              Awards
-            </Link>
-          </div>
-          <div className={styles.recognition}>
-            {storiesRecognitionEntries.map((entry) => (
-              <article key={entry.id}>
-                <h3>{entry.title}</h3>
-                <p>{entry.detail}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="contact-heading">
-        <div className={`${styles.wrap} ${styles.contact}`}>
-          <h2 id="contact-heading">Let&apos;s make something meaningful.</h2>
-          <a href="mailto:tarusstills06@gmail.com">tarusstills06@gmail.com</a>
+      <section className={`${styles.wrap} ${home.close}`} aria-labelledby="close-heading">
+        <h2 id="close-heading">
+          Let&apos;s make
+          <br />
+          something
+          <br />
+          extraordinary.
+        </h2>
+        <div className={home.closeLinks}>
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
+          <a href="https://tarusstills.com">Product &amp; Technology Portfolio</a>
         </div>
       </section>
     </div>

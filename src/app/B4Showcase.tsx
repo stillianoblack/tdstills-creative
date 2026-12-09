@@ -201,8 +201,9 @@ export function B4Showcase() {
         </p>
         <div className={`${styles.reelPlain} ${styles.tightHero}`}>
           <TrustedByVideo
-            src="/videos/B-4InteractiveScreen.mp4"
-            ariaLabel="B-4 interactive screen, from character design to the guide experience"
+            src="/videos/FocusFlamecadmey_1.mp4"
+            ariaLabel="A hand choosing a guide in Focus Flame Academy."
+            frameRatio="16 / 9"
             honorReducedMotion
           />
         </div>
@@ -218,23 +219,33 @@ export function B4Showcase() {
             pick up and continue.
           </p>
         </div>
-        <div className={styles.hbcuStack}>
+        <div className={styles.deviceLead}>
           <img
-            src="/images/caidens-courage/mobile/mobile_courage_mockup.webp"
-            alt="Caiden's Courage mobile experience on a phone."
-            width={2250}
-            height={1500}
+            src="/images/caidens-courage/mobile/desktop_mockup.webp"
+            alt="A laptop on a library desk showing Focus Flame Academy, with the line Story, play, and practice in one place."
+            width={1920}
+            height={1080}
             loading="lazy"
             decoding="async"
           />
-          <img
-            src="/images/caidens-courage/mobile/mobile_courage_mockup_hand.webp"
-            alt="A hand holding the Caiden's Courage mobile experience."
-            width={2250}
-            height={1500}
-            loading="lazy"
-            decoding="async"
-          />
+          <div className={styles.hbcuStack}>
+            <img
+              src="/images/caidens-courage/mobile/mobile_courage_mockup.webp"
+              alt="Caiden's Courage mobile experience on a phone."
+              width={2250}
+              height={1500}
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src="/images/caidens-courage/mobile/mobile_courage_mockup_hand.webp"
+              alt="A hand holding the Caiden's Courage mobile experience."
+              width={2250}
+              height={1500}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </section>
       <section className={styles.meetSection} aria-labelledby="meet-b4">

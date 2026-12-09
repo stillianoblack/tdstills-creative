@@ -140,43 +140,41 @@ export default async function ProjectPage({ params }: PageProps) {
                 world-building to establish a distinctive creative identity.
               </p>
             </div>
-            <div className={styles.sketchPair}>
+            <div className={styles.sketchStack}>
               <figure>
-                <div className={`${styles.sketchFrame} ${styles.sketchTurnaround}`}>
-                  <img
-                    src="/images/caidens-courage/sketches/caiden_sketches.webp"
-                    alt="Caiden character turnaround: front, three-quarter, profile, and head studies."
-                    width={1728}
-                    height={1117}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                <img
+                  src="/images/caidens-courage/photoslider/NewSlider/CharacterDevelopment.webp"
+                  alt="Character development sketches of Caiden, with the word courage in script below."
+                  width={1920}
+                  height={1080}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <figcaption>Character turnaround</figcaption>
               </figure>
               <figure>
-                <div className={styles.sketchFrame}>
-                  <img
-                    src="/images/caidens-courage/sketches/caiden_sketches_1.webp"
-                    alt="Storyboard page of Caiden with B-4, including close-ups of his face and the back of his head."
-                    width={2732}
-                    height={2048}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                <img
+                  src="/images/caidens-courage/sketches/caiden_sketches_1.webp"
+                  alt="Storyboard page of Caiden with B-4, including close-ups of his face and the back of his head."
+                  width={2732}
+                  height={2048}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <figcaption>Storyboard</figcaption>
               </figure>
+              <figure>
+                <img
+                  src="/images/caidens-courage/photoslider/NewSlider/caiden_brand_sweater_1.webp"
+                  alt="Caiden character poses on a navy textile, with the line Different Minds. Extraordinary Power. A brand concept, not an available product."
+                  width={1920}
+                  height={1080}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Character studies</figcaption>
+              </figure>
             </div>
-            <img
-              className={styles.sketchFollow}
-              src="/images/caidens-courage/sketches/character_study_2.webp"
-              alt="Caiden character study: a large falling pose and two smaller poses, with the line Built For Brave Minds."
-              width={2739}
-              height={1707}
-              loading="lazy"
-              decoding="async"
-            />
           </section>
         </header>
       ) : (

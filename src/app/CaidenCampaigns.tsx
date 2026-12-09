@@ -58,8 +58,8 @@ export function CaidenCampaigns() {
             height={1117}
           />
           <img
-            src="/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign_2.webp"
-            alt="Different Minds. Extraordinary Power. campaign prints, including a quote card, character postcard, and poster."
+            src="/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign_2.webp?v=2"
+            alt="Different Minds. Extraordinary Power. campaign prints, including a camp progress card, a counselor quote, and Join the Brave Mind Club."
             width={1728}
             height={1117}
             loading="lazy"

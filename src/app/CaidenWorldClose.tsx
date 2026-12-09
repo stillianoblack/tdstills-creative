@@ -18,10 +18,10 @@ export function CaidenWorldClose() {
         <div className={styles.worldHero}>
           <img
             className={styles.conceptStill}
-            src="/images/caidens-courage/world/Kidbook_hero.webp"
-            alt="An open Caiden's Courage graphic novel, with an underwater comic sequence across both pages."
-            width={2720}
-            height={1536}
+            src="/images/caidens-courage/world/bookonchair_2.webp"
+            alt="An open Caiden's Courage graphic novel resting on a cognac leather ottoman."
+            width={1920}
+            height={1080}
             loading="lazy"
             decoding="async"
           />
@@ -49,6 +49,17 @@ export function CaidenWorldClose() {
               decoding="async"
             />
           </div>
+        </div>
+        <div className={styles.worldHero}>
+          <img
+            className={styles.conceptStill}
+            src="/images/caidens-courage/photoslider/NewSlider/stickers.webp?v=2"
+            alt="Caiden's Courage character stickers on a wooden table with colored pencils and an open gift box."
+            width={1920}
+            height={1080}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </section>
       <section className={styles.packSection} aria-labelledby="products-heading">
@@ -122,29 +133,25 @@ export function CaidenWorldClose() {
           </div>
           <figcaption>Merchandise and retail experience concepts</figcaption>
         </figure>
-        <figure className={styles.fashionPair}>
-          <div>
-            <img
-              className={styles.conceptStill}
-              src="/images/caidens-courage/fashion/fashion_slider_2.webp"
-              alt="Concept sweaters in cream and burgundy, with a close view of the embroidered Caiden's Courage mark and neck label."
-              width={2739}
-              height={1707}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div>
-            <img
-              className={styles.conceptStill}
-              src="/images/caidens-courage/fashion/fashion_slider_boy.webp"
-              alt="A boy wearing a burgundy concept sweater, beside a close view of the embroidered Caiden's Courage mark."
-              width={2739}
-              height={1707}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+        <figure className={styles.fashionStack}>
+          <img
+            className={styles.conceptStill}
+            src="/images/caidens-courage/photoslider/NewSlider/caiden_brand_sweater_3.webp"
+            alt="Concept knitwear studies: folded sweaters, an embroidered C, a Caiden's Courage neck label, and a character embroidered on navy. Not an available product."
+            width={1920}
+            height={1080}
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            className={styles.conceptStill}
+            src="/images/caidens-courage/fashion/fashion_slider_2.webp"
+            alt="Concept sweaters in cream and burgundy, with a close view of the embroidered Caiden's Courage mark and neck label."
+            width={2739}
+            height={1707}
+            loading="lazy"
+            decoding="async"
+          />
           <figcaption>COURAGE Lifestyle — Concept Collection, 2026.</figcaption>
         </figure>
       </section>

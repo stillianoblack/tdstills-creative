@@ -1,259 +1,384 @@
-/* About — masked portrait + left-aligned bio */
-
-.page {
-  background: var(--bg);
-  color: var(--text);
+.canvas {
+  background: #f3eee4;
 }
 
 .hero {
-  padding: clamp(7rem, 14vw, 10rem) 0 clamp(4rem, 8vw, 6rem);
-  background: var(--bg);
-}
-
-.heroShell {
-  max-width: min(52rem, 100%);
-  margin: 0 auto;
-  text-align: left;
-}
-
-.heroLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(2rem, 5vw, 3.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  column-gap: clamp(1.25rem, 2vw, 2.25rem);
+  row-gap: 2.4rem;
+  align-items: start;
+  padding: 0.25rem 0 5.5rem;
 }
 
-.heroCopy {
+.story {
+  display: contents;
+}
+
+.triptych {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 14px;
+  align-items: start;
   min-width: 0;
-  text-align: left;
 }
 
-.heroHeading {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-size: clamp(2.15rem, 4.5vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  color: var(--text);
-  text-align: left;
-}
-
-.heroByline {
-  margin: 0 0 1.25rem;
-  font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.4;
-  color: rgba(20, 20, 19, 0.72);
-  text-align: left;
-}
-
-.heroBody {
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
-  text-align: left;
-}
-
-.heroBody p {
-  margin: 0;
-  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-  line-height: 1.7;
-  color: rgba(20, 20, 19, 0.78);
-  text-align: left;
-}
-
-.heroMission {
-  font-weight: 600;
-  color: var(--text) !important;
-}
-
-.heroMask {
-  justify-self: center;
-  width: min(100%, 20rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
+.frame {
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: #141413;
-  box-shadow: 0 18px 48px rgba(8, 16, 32, 0.14);
 }
 
-.heroMask img {
+.frame img,
+.worlds img {
   display: block;
   width: 100%;
+}
+
+.frame img {
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
-  transform: scale(1.12);
-  transform-origin: center 28%;
 }
 
-.section {
-  padding: clamp(3.5rem, 8vw, 5.5rem) 0;
-  scroll-margin-top: 6rem;
+.stillLeft {
+  margin-top: 22%;
 }
 
-.sectionAlt {
-  background: #fafaf8;
-  border-top: 1px solid rgba(20, 20, 19, 0.06);
-  border-bottom: 1px solid rgba(20, 20, 19, 0.06);
+.stillLeft img {
+  object-position: 86% 50%;
 }
 
-.inner {
-  width: 100%;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 var(--pad-x);
+.stillRight {
+  margin-top: 46%;
 }
 
-.blockInner {
-  max-width: min(46rem, 100%);
-  margin-left: auto;
-  margin-right: auto;
+.stillRight img {
+  object-position: left center;
+}
+
+.center {
+  min-width: 0;
+}
+
+.roles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.22rem;
+  margin: 0 0 0.75rem;
+  color: #161513;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
   text-align: left;
-}
-
-.kicker {
-  margin: 0 0 1rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(20, 20, 19, 0.5);
 }
 
-.heading {
-  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
-  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-  color: var(--text);
+.portrait {
+  filter: grayscale(1);
+  object-position: center center;
 }
 
-.experienceList {
+.bio {
+  display: grid;
+  grid-column: 1;
+  grid-row: 2;
+  gap: 1.05rem;
+  max-width: 40rem;
+}
+
+.bio p,
+.copy p {
+  margin: 0;
+  color: #2f2c28;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.statement {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  min-width: 0;
+  padding-top: 1.5rem;
+}
+
+.statement h1,
+.close h2 {
+  margin: 0;
+  color: #161513;
+  font-family: var(--font-condensed), "Arial Narrow", Impact, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.76;
+  text-transform: uppercase;
+}
+
+.statement h1 {
+  font-size: clamp(5.5rem, 8.5vw, 9.2rem);
+}
+
+.statement p {
+  margin: 1.15rem 0 0;
+  color: #161513;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.philosophy,
+.worlds {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2.25rem, 4vw, 4rem);
+  align-items: start;
+  padding: 5.25rem 0;
+  border-top: 1px solid rgba(22, 21, 19, 0.14);
+}
+
+.philosophy h2,
+.worlds h2 {
+  margin: 0;
+  color: #161513;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.7rem, 3.6vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+}
+
+.philosophy h2,
+.worlds h2 {
+  max-width: none;
+}
+
+.worlds h2 {
+  margin-bottom: 1.75rem;
+}
+
+.copy {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 40rem;
+}
+
+.band {
+  padding: 4.75rem 0 5rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.14);
+}
+
+.label {
+  margin: 0 0 2rem;
+  color: #5e5a52;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.marks,
+.capabilities,
+.worldLinks,
+.closeLinks {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border-top: 1px solid rgba(20, 20, 19, 0.1);
 }
 
-.experienceItem {
-  display: grid;
-  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
-  gap: 0.75rem 1.5rem;
-  padding: 1.05rem 0;
-  border-bottom: 1px solid rgba(20, 20, 19, 0.1);
-}
-
-.experienceOrg {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--text);
-}
-
-.experienceRole {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: rgba(20, 20, 19, 0.62);
-}
-
-.prose {
-  margin: 0;
-  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-  line-height: 1.7;
-  color: rgba(20, 20, 19, 0.78);
-}
-
-.cta {
-  padding: clamp(4rem, 9vw, 6.5rem) 0;
-}
-
-.ctaInner {
-  max-width: min(36rem, 100%);
-}
-
-.ctaHeading {
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-  color: var(--text);
-}
-
-.ctaBody {
-  margin: 0 0 clamp(1.75rem, 3.5vw, 2.25rem);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: rgba(20, 20, 19, 0.65);
-  max-width: 36ch;
-}
-
-.ctaActions {
+.marks {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem 1.25rem;
-  align-items: center;
+  justify-content: space-between;
+  gap: 1.35rem 2rem;
+  align-items: baseline;
+  width: 100%;
 }
 
-.ctaPrimary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0.85rem 1.35rem;
-  border-radius: 14px;
-  background: #f9e04c;
-  color: #141413;
-  font-size: 0.875rem;
-  font-weight: 700;
+.marks a,
+.marks span,
+.worldLinks a,
+.closeLinks a {
+  color: #161513;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.ctaPrimary:hover {
-  background: #f3d84b;
-  transform: translateY(-1px);
-}
-
-.ctaSecondary {
-  font-size: 0.875rem;
+.marks a,
+.marks span {
+  font-family: var(--font-condensed), "Arial Narrow", sans-serif;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
   font-weight: 600;
-  color: rgba(20, 20, 19, 0.72);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(20, 20, 19, 0.22);
-  padding-bottom: 0.1rem;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
-.ctaSecondary:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+.worldLinks a,
+.closeLinks a {
+  transition: opacity 160ms ease, border-color 160ms ease;
 }
 
-@media (max-width: 960px) {
-  .heroLayout {
+.marks a:hover,
+.worldLinks a:hover,
+.closeLinks a:hover {
+  opacity: 0.5;
+  border-bottom-color: #161513;
+}
+
+.worldFrame {
+  aspect-ratio: 16 / 8.5;
+  overflow: hidden;
+}
+
+.worldFrame img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center 68%;
+}
+
+.worldLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 1.75rem;
+}
+
+.worldLinks a,
+.closeLinks a {
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.28);
+  padding-bottom: 0.12rem;
+}
+
+.capabilities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.9rem 2.25rem;
+}
+
+.capabilities li {
+  color: #161513;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.close {
+  padding: 6rem 0 7rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.14);
+}
+
+.close h2 {
+  max-width: none;
+  font-size: clamp(4.6rem, 10.5vw, 9.8rem);
+}
+
+.closeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  margin-top: 3.25rem;
+}
+
+@media (max-width: 980px) {
+  .philosophy,
+  .worlds {
     grid-template-columns: 1fr;
   }
 
-  .heroMask {
-    justify-self: center;
-    width: min(100%, 18rem);
-    order: -1;
+  .hero {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 1.75rem 14px;
+    padding-bottom: 4.75rem;
+  }
+
+  .story,
+  .triptych {
+    display: contents;
+  }
+
+  .center {
+    order: 1;
+    width: min(100%, 26rem);
+  }
+
+  .statement {
+    order: 2;
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .stillLeft,
+  .stillRight {
+    order: 3;
+    width: calc(50% - 7px);
+    margin-top: 0;
+  }
+
+  .bio {
+    order: 4;
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .statement h1 {
+    font-size: clamp(4.4rem, 14vw, 6.6rem);
+  }
+
+  .close h2 {
+    font-size: clamp(3.2rem, 12vw, 5.4rem);
+  }
+
+  .philosophy h2,
+  .worlds h2 {
+    max-width: none;
+  }
+
+  .capabilities {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (max-width: 640px) {
-  .experienceItem {
+@media (max-width: 720px) {
+  .stillLeft,
+  .stillRight {
+    width: 100%;
+  }
+
+  .stillLeft {
+    aspect-ratio: 16 / 10;
+  }
+
+  .stillRight {
+    aspect-ratio: 3 / 4;
+  }
+
+  .stillLeft img {
+    object-position: 78% 50%;
+  }
+
+  .portrait {
+    width: 100%;
+    max-width: none;
+  }
+
+  .capabilities {
     grid-template-columns: 1fr;
-    gap: 0.25rem;
+  }
+
+  .philosophy,
+  .worlds,
+  .band {
+    padding: 3.5rem 0;
+  }
+
+  .close {
+    padding: 4rem 0 5rem;
   }
 }

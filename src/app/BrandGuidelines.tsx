@@ -26,7 +26,7 @@ const GUIDES = [
     label: "Color System",
   },
   {
-    src: "/images/caidens-courage/brand-system/brand_expressions_3x.webp",
+    src: "/images/caidens-courage/brand-system/brand_expressions_3x.webp?v=3",
     alt: "Brand expressions on navy, showing the embroidered Courage emblem and Caiden with the signature.",
     label: "Brand Expressions",
   },

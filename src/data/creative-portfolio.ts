@@ -63,7 +63,10 @@ export type CreativeProject = {
   execution: string;
   recognition?: string;
   gallery: Array<{ src: string; alt: string }>;
-  /** Hidden from the homepage and projects index. The project page stays available. */
+  /**
+   * Hidden from the homepage and projects index.
+   * Unpublished projects also redirect their public URL to the portfolio listing.
+   */
   listed?: boolean;
   /** Verified public site. The project header hides the link when this is absent. */
   liveUrl?: string;
@@ -465,6 +468,8 @@ export const creativeProjects: CreativeProject[] = [
     execution: "",
     gallery: [],
     showHeaderStill: false,
+    /** Temporary. Set true and remove the portfolio redirects to publish again. */
+    listed: false,
   },
   {
     slug: "montage",
@@ -536,7 +541,7 @@ export const creativeProjects: CreativeProject[] = [
     categories: ["Creative Direction", "Interactive & Product Design"],
     label: "Creative Direction & Streaming Innovation",
     discipline: "Creative Direction",
-    image: "/images/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.gif",
+    image: "/images/hbcu-go/hbcugo_basketball_clip_02_poster.jpg",
     imageAlt: "HBCUgo basketball broadcast",
     cardLoop: "/videos/hbcu-go/hbcugo-basketball-clip-02.mp4",
     overview:

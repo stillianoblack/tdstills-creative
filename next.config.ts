@@ -76,8 +76,13 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/projects/fox-one",
-        destination: "/projects/streaming-experience",
-        permanent: true,
+        destination: "/projects",
+        permanent: false,
+      },
+      {
+        source: "/projects/streaming-experience",
+        destination: "/projects",
+        permanent: false,
       },
       {
         source: "/product",

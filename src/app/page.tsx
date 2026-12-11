@@ -15,7 +15,7 @@ import {
 
 const condensed = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "700",
   variable: "--font-condensed",
 });
 
@@ -40,7 +40,9 @@ export default function HomePage() {
         <div className={home.triptych}>
           <div className={home.still}>
             <img
-              src="/images/caidens-courage/lifestyle/couragecompanion_lifestlye.webp"
+              src="/images/caidens-courage/lifestyle/couragecompanion_lifestlye-800.webp"
+              srcSet="/images/caidens-courage/lifestyle/couragecompanion_lifestlye-480.webp 480w, /images/caidens-courage/lifestyle/couragecompanion_lifestlye-800.webp 800w"
+              sizes="(max-width: 720px) 48vw, 220px"
               alt="An open Caiden's Courage activity workbook on a wooden desk with colored pencils."
               width={1769}
               height={2332}
@@ -53,7 +55,10 @@ export default function HomePage() {
               <span>Creative Director</span>
             </p>
             <img
-              src="/images/headshots-profiles/CD_TD_Headshot_copy.webp"
+              src="/images/headshots-profiles/CD_TD_Headshot_copy-800.webp"
+              srcSet="/images/headshots-profiles/CD_TD_Headshot_copy-480.webp 480w, /images/headshots-profiles/CD_TD_Headshot_copy-800.webp 800w, /images/headshots-profiles/CD_TD_Headshot_copy-1200.webp 1200w"
+              sizes="(max-width: 720px) 92vw, 280px"
+              fetchPriority="high"
               alt="Tarus D. Stills."
               width={3727}
               height={5413}
@@ -61,7 +66,9 @@ export default function HomePage() {
           </div>
           <div className={home.still}>
             <img
-              src="/images/caidens-courage/lifestyle/phoneapp_lifestlye.webp"
+              src="/images/caidens-courage/lifestyle/phoneapp_lifestlye-800.webp"
+              srcSet="/images/caidens-courage/lifestyle/phoneapp_lifestlye-480.webp 480w, /images/caidens-courage/lifestyle/phoneapp_lifestlye-800.webp 800w"
+              sizes="(max-width: 720px) 48vw, 220px"
               alt="A phone showing the Caiden's Courage Focus Flight screen, set on a stack of books."
               width={1769}
               height={2332}

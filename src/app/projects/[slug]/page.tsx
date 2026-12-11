@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AmiraPlay } from "../../AmiraPlay";
 import { B4Showcase } from "../../B4Showcase";
 import { BrandGuidelines } from "../../BrandGuidelines";
@@ -25,7 +25,9 @@ type PageProps = {
 };
 
 export function generateStaticParams() {
-  return creativeProjects.map((project) => ({ slug: project.slug }));
+  return creativeProjects
+    .filter((project) => project.listed !== false)
+    .map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -60,6 +62,7 @@ export default async function ProjectPage({ params }: PageProps) {
   const { slug } = await params;
   const project = projectBySlug(slug);
   if (!project) notFound();
+  if (project.listed === false) redirect("/projects");
   const isCaiden = project.slug === "caidens-courage";
   const isCaidenCampaigns = project.slug === "caidens-courage-campaigns";
   const isCaidenInteractive = project.slug === "caidens-courage-interactive";

@@ -21,6 +21,7 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 const sourceSerif = Source_Serif_4({
@@ -34,6 +35,7 @@ const interTight = Inter_Tight({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  preload: false,
 });
 
 const defaultTitle = pageTitle("Creative Director & Creative Technologist");

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AmiraPlay } from "../../AmiraPlay";
 import { B4Showcase } from "../../B4Showcase";
+import { BrandGuidelines } from "../../BrandGuidelines";
 import { FoxOneStudy } from "../../FoxOneStudy";
 import { CaidenCampaigns } from "../../CaidenCampaigns";
 import { CaidenWorldClose } from "../../CaidenWorldClose";
@@ -110,14 +111,17 @@ export default async function ProjectPage({ params }: PageProps) {
         <B4Showcase />
       ) : isCaiden ? (
         <header className={styles.brandOpening}>
-          <p className={styles.kicker}>Brand Development · Creative Direction · Entertainment IP</p>
+          <p className={styles.kicker}>Brand Development · Creative Direction · Original Entertainment IP</p>
           <h1 className={styles.caidenTitle}>{project.title}</h1>
           <p className={styles.projectIntro}>
-            Building an imaginative entertainment brand through character development,
-            visual storytelling, publishing, and immersive brand experiences.
+            Creating an original children&apos;s entertainment property that celebrates
+            different minds through character development, visual storytelling, publishing,
+            interactive technology, and immersive brand experiences.
           </p>
           <p className={styles.disciplineLine}>
-            Creative Direction · Brand Strategy · Character Development · Visual Storytelling
+            Creative Director, Author &amp; Illustrator
+            <br />
+            Brand Strategy · Art Direction · Visual Identity · Character Development · Visual Storytelling · Consumer Experiences
           </p>
           <div className={`${styles.brandHeroFrame} ${styles.tightHero}`}>
             <img
@@ -128,6 +132,22 @@ export default async function ProjectPage({ params }: PageProps) {
               fetchPriority="high"
             />
           </div>
+          <section className={styles.brandGuide} aria-labelledby="caiden-guidelines">
+            <p className={styles.kicker}>Brand Identity &amp; Creative Standards</p>
+            <h2 id="caiden-guidelines" className={styles.chapterTitle}>
+              An identity beyond the story.
+            </h2>
+            <div className={styles.eraCopy}>
+              <p>
+                A visual identity rooted in imagination, individuality, and timeless
+                craftsmanship. From signature emblems and typography to character
+                development and color systems, every element is designed to create a
+                cohesive brand experience across entertainment, publishing, education,
+                and lifestyle.
+              </p>
+            </div>
+            <BrandGuidelines />
+          </section>
           <section className={styles.hbcuSection} aria-labelledby="caiden-sketches">
             <p className={styles.kicker}>Character Development · Visual Development &amp; World-Building</p>
             <h2 id="caiden-sketches" className={styles.chapterTitle}>

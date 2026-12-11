@@ -7,10 +7,10 @@ export type CreativeDiscipline =
 
 export const projectFilters = [
   "All Work",
+  "Kids & Family Entertainment",
   "Creative Direction",
   "Campaigns & Storytelling",
   "Interactive & Product Design",
-  "Kids & Family Entertainment",
 ] as const;
 
 export type ProjectFilter = (typeof projectFilters)[number];
@@ -26,8 +26,8 @@ export const projectFilterHash: Record<ProjectFilter, string> = {
 
 const kidsFamilyOrder = [
   "caidens-courage",
-  "cartoon-network",
   "caidens-courage-campaigns",
+  "cartoon-network",
   "caidens-courage-interactive",
   "amira-learning",
 ] as const;
@@ -384,16 +384,15 @@ export const creativeProjects: CreativeProject[] = [
     slug: "caidens-courage",
     title: "Caiden's Courage",
     categories: ["Creative Direction", "Kids & Family Entertainment"],
-    label: "Original IP · Creative Direction · World-Building",
+    label: "Original IP · Creative Direction · Brand Development · World-Building",
     discipline: "Original IP",
     image: "/images/caidens-courage/hero/Courage_Brand_Hero%20copy.webp",
     imageAlt:
       "Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences.",
     overview:
-      "Building an imaginative entertainment brand through character development, visual storytelling, publishing, and immersive brand experiences.",
+      "Creating an original children's entertainment property that celebrates different minds through character development, visual storytelling, publishing, interactive technology, and immersive brand experiences.",
     challenge: "",
-    role:
-      "Creative Direction · Brand Strategy · Character Development · Visual Storytelling",
+    role: "Creative Director, Author & Illustrator",
     approach:
       "Start with the character and the world, then let books, illustration, and participation grow from the same story.",
     execution:
@@ -437,7 +436,7 @@ export const creativeProjects: CreativeProject[] = [
     categories: ["Creative Direction", "Interactive & Product Design", "Kids & Family Entertainment"],
     label: "Creative Technology · Interactive Design · EdTech",
     discipline: "Creative Technology",
-    cardLoop: "/videos/B-4InteractiveScreen.mp4",
+    cardLoop: "/videos/FocusFlamecadmey_1.mp4",
     image: "/images/caidens-courage/b4/action/B_4_interact_in_action.webp",
     imageAlt: "B-4 interactive guide inside the learning experience.",
     overview:
@@ -595,17 +594,17 @@ export const creativeDisciplineOrder: CreativeDiscipline[] = [
 ];
 
 const creativeListingOrder = [
+  "caidens-courage",
   "hbcu-go",
+  "cartoon-network",
+  "caidens-courage-campaigns",
+  "genius-sports",
+  "caidens-courage-interactive",
+  "amira-learning",
   "hbcu-go-football",
   "streaming-experience",
-  "genius-sports",
-  "cartoon-network",
-  "caidens-courage",
-  "caidens-courage-campaigns",
-  "caidens-courage-interactive",
-  "montage",
-  "amira-learning",
   "film",
+  "montage",
 ] as const;
 
 export function listedProjects() {

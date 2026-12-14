@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { CaidenRelated } from "./CaidenRelated";
+import { RetailReel } from "./RetailReel";
 import styles from "./creative.module.css";
 
 export function CaidenWorldClose() {
@@ -62,6 +64,53 @@ export function CaidenWorldClose() {
           />
         </div>
       </section>
+      <section className={styles.digitalBand} aria-label="Website landing page">
+        <div className={styles.digitalFrame}>
+          <img
+            src="/images/caidens-courage/digital/websample_landing.webp?v=3"
+            srcSet="/images/caidens-courage/digital/websample_landing.webp?v=3 2416w"
+            sizes="(max-width: 800px) 92vw, 75vw"
+            alt="Caiden's Courage website in a browser window, open to the landing page."
+            width={2416}
+            height={3186}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </section>
+      <section className={styles.packSection} aria-labelledby="digital-experiences">
+        <p className={styles.b4Kicker}>Digital Experiences</p>
+        <h2 id="digital-experiences" className={`${styles.chapterTitle} ${styles.digitalTitle}`}>
+          <span>We didn&apos;t just create a graphic novel.</span>{" "}
+          <span>We built a children&apos;s universe.</span>
+        </h2>
+        <div className={styles.digitalWorks}>
+          <img
+            src="/images/caidens-courage/mobile/mobile_courage_mockup_hand.webp"
+            alt="A hand holding a phone open to the Caiden's Courage weekly adventures screen."
+            width={2250}
+            height={1500}
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="/images/caidens-courage/digital/PhoneScreens_CC.webp"
+            alt="Four Caiden's Courage phone screens: kids' characters, a feelings question, this week's challenge, and the Courage portal."
+            width={5414}
+            height={3044}
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="/images/caidens-courage/digital/desktopScreens_CC.jpg"
+            alt="The Caiden's Courage desktop adventure map, Finding Your Voice, shown in a browser window."
+            width={5414}
+            height={3044}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </section>
       <section className={styles.packSection} aria-labelledby="products-heading">
         <p className={styles.b4Kicker}>Consumer Products &amp; Collectibles · Fashion &amp; Lifestyle</p>
         <h2 id="products-heading" className={styles.chapterTitle}>
@@ -73,66 +122,6 @@ export function CaidenWorldClose() {
             not manufactured products.
           </p>
         </div>
-        <div className={styles.handsStack}>
-          <div>
-            <img
-              className={styles.conceptStill}
-              src="/images/caidens-courage/b4/packaging/courageboxes.webp"
-              alt="Caiden's Courage boxes packed, delivered, and opened. A packaging design visualization, not a manufactured product."
-              width={1728}
-              height={555}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </div>
-        <figure className={styles.conceptFeature}>
-          <img
-            className={styles.conceptStill}
-            src="/images/caidens-courage/retail/retail_kids_1.webp"
-            alt="Concept Courage sweaters, plush companions, and character stickers arranged with children at a library table."
-            width={1920}
-            height={1084}
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-        <figure className={styles.conceptTrio}>
-          <div className={styles.trioCell}>
-            <img
-              className={styles.conceptStill}
-              src="/images/caidens-courage/b4/merch/b4-wide-collection.webp"
-              alt="Merchandise design exploration with concept plush characters, a tote, miniatures, and a notebook."
-              width={1672}
-              height={941}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div className={styles.trioCell}>
-            <img
-              className={styles.conceptStill}
-              src="/images/caidens-courage/retail/retail_kids_2.webp"
-              alt="A child in a cream concept sweater holding a blue companion."
-              width={1800}
-              height={1016}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div className={styles.trioCell}>
-            <img
-              className={styles.conceptStill}
-              src="/images/caidens-courage/retail/retail_kids_3.webp"
-              alt="A child in a lilac concept sweater holding a purple companion."
-              width={1800}
-              height={1016}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <figcaption>Merchandise and retail experience concepts</figcaption>
-        </figure>
         <figure className={styles.fashionStack}>
           <img
             className={styles.conceptStill}
@@ -180,54 +169,10 @@ export function CaidenWorldClose() {
               decoding="async"
             />
           </div>
-          <div className={styles.retailGrid}>
-            <div>
-              <img
-                className={styles.conceptStill}
-                src="/images/caidens-courage/retail/storefront_1@3x.webp"
-                alt="Concept shop interior with character artwork, books, and plush displays."
-                width={2739}
-                height={1707}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div>
-              <img
-                className={styles.conceptStill}
-                src="/images/caidens-courage/retail/storefront_2@3x.webp"
-                alt="Concept reading room with bookshelves, seating, and story artwork."
-                width={2739}
-                height={1707}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div>
-              <img
-                className={styles.conceptStill}
-                src="/images/caidens-courage/retail/storefront_3@3x.webp"
-                alt="Concept retail interior with apparel, books, and a Caiden's Courage wall mark."
-                width={2739}
-                height={1707}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div>
-              <img
-                className={styles.conceptStill}
-                src="/images/caidens-courage/retail/storefront_4@3x.webp"
-                alt="Concept apparel display with embroidered sweaters on a rack and a table."
-                width={2739}
-                height={1707}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
           <figcaption>Caiden&apos;s Courage — Flagship Retail Concept, 2026.</figcaption>
         </figure>
+        <RetailReel />
+        <p className={styles.retailNote}>Merchandise and retail experience concepts</p>
       </section>
       <section className={styles.packSection} aria-labelledby="packaging-heading">
         <p className={styles.b4Kicker}>Publishing &amp; Packaging</p>
@@ -235,10 +180,7 @@ export function CaidenWorldClose() {
           Courage, Delivered.
         </h2>
         <div className={styles.b4Copy}>
-          <p>
-            The graphic novel and companion workbook are published books. The packaging
-            shown here is a design visualization, not a manufactured product.
-          </p>
+          <p>The graphic novel and companion workbook are published books.</p>
         </div>
         <div className={styles.packHeroFrame}>
           <img
@@ -256,7 +198,7 @@ export function CaidenWorldClose() {
             <img
               className={styles.conceptStill}
               src="/images/caidens-courage/b4/packaging/packaging_image_2.webp"
-              alt="Focus Is Your Flame packaging tape roll. A design visualization, not a manufactured product."
+              alt="Focus Is Your Flame packaging tape roll."
               width={1600}
               height={905}
               loading="lazy"
@@ -267,7 +209,7 @@ export function CaidenWorldClose() {
             <img
               className={styles.conceptStill}
               src="/images/caidens-courage/b4/packaging/packaging_image_3.webp"
-              alt="Focus Is Your Flame tape on a mailer. A design visualization, not a manufactured product."
+              alt="Focus Is Your Flame tape on a mailer."
               width={1600}
               height={1053}
               loading="lazy"
@@ -289,14 +231,24 @@ export function CaidenWorldClose() {
             <img
               className={styles.conceptStill}
               src="/images/caidens-courage/b4/packaging/packaging_image_1.webp"
-              alt="Stacked boxes wrapped in Focus Is Your Flame tape. A design visualization, not a manufactured product."
+              alt="Stacked boxes wrapped in Focus Is Your Flame tape."
               width={1600}
               height={955}
               loading="lazy"
               decoding="async"
             />
           </div>
-          <figcaption>Packaging Visualization</figcaption>
+          <figcaption>Packaging</figcaption>
+        </figure>
+        <figure className={styles.fulfillment}>
+          <img
+            src="/images/caidens-courage/b4/packaging/courageboxes.webp"
+            alt="Customers receiving Caiden's Courage, including a delivered box, an unboxing, and orders packed for fulfillment."
+            width={1728}
+            height={555}
+            loading="lazy"
+            decoding="async"
+          />
         </figure>
       </section>
       <section className={styles.conSection} aria-labelledby="comiccon-heading">
@@ -324,6 +276,83 @@ export function CaidenWorldClose() {
           <span>Los Angeles Comic Con</span>
           <span>2026</span>
         </p>
+      </section>
+      <section className={styles.impact} aria-labelledby="caiden-impact">
+        <p className={styles.kicker}>Impact &amp; Early Traction</p>
+        <h2 id="caiden-impact" className={styles.chapterTitle}>
+          From imagination to impact.
+        </h2>
+        <div className={styles.impactGrid}>
+          <p>
+            What began as an original story has grown into published books, classroom
+            experiences, and a growing community of young readers.
+          </p>
+          <dl>
+            <div>
+              <dt>$10K</dt>
+              <dd>Sales</dd>
+            </div>
+            <div>
+              <dt>45K+</dt>
+              <dd>Social media views</dd>
+            </div>
+            <div>
+              <dt>3</dt>
+              <dd>School and camp partnerships</dd>
+            </div>
+            <div>
+              <dt>17</dt>
+              <dd>Weeks of facilitator curriculum</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section className={styles.packSection} aria-labelledby="caiden-campaign-preview">
+        <p className={styles.b4Kicker}>Campaigns</p>
+        <h2 id="caiden-campaign-preview" className={styles.srOnly}>
+          Campaign previews
+        </h2>
+        <div className={styles.campaignPreview}>
+          <Link href="/projects/caidens-courage-campaigns#focus-flame">
+            <span className={styles.campaignThumb}>
+              <img
+                src="/images/caidens-courage/b4/packaging/packaging_hero.webp"
+                alt="Focus Is Your Flame packaging, with branded boxes, a mailer, and a roll of campaign tape."
+                width={3174}
+                height={1932}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span>Focus Is Your Flame</span>
+          </Link>
+          <Link href="/projects/caidens-courage-campaigns#season-of-courage">
+            <span className={styles.campaignThumb}>
+              <img
+                src="/images/caidens-courage/b4/campaigns/Seasonofcourage.webp"
+                alt="The Season of Courage holiday campaign board."
+                width={1728}
+                height={1117}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span>Season of Courage</span>
+          </Link>
+          <Link href="/projects/caidens-courage-campaigns#different-minds">
+            <span className={styles.campaignThumb}>
+              <img
+                src="/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign%20copy.webp"
+                alt="Different Minds. Extraordinary Power. campaign composition."
+                width={1728}
+                height={1117}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span>Different Minds Have Extraordinary Powers</span>
+          </Link>
+        </div>
       </section>
       <CaidenRelated current="/projects/caidens-courage" />
     </>

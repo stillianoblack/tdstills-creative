@@ -6,6 +6,7 @@ import { B4Showcase } from "../../B4Showcase";
 import { BrandGuidelines } from "../../BrandGuidelines";
 import { FoxOneStudy } from "../../FoxOneStudy";
 import { CaidenCampaigns } from "../../CaidenCampaigns";
+import { CaidenLetters } from "../../CaidenLetters";
 import { CaidenWorldClose } from "../../CaidenWorldClose";
 import { CartoonNetworkStudy } from "../../CartoonNetworkStudy";
 import { GeniusSportsStudy } from "../../GeniusSportsStudy";
@@ -135,6 +136,14 @@ export default async function ProjectPage({ params }: PageProps) {
               fetchPriority="high"
             />
           </div>
+          <figure className={styles.emblemBanner}>
+            <img
+              src="/images/caidens-courage/brand-system/heritage_c_threaded.webp"
+              alt="Embroidered Courage emblem on navy cloth."
+              width={8640}
+              height={2055}
+            />
+          </figure>
           <section className={styles.brandGuide} aria-labelledby="caiden-guidelines">
             <p className={styles.kicker}>Brand Identity &amp; Creative Standards</p>
             <h2 id="caiden-guidelines" className={styles.chapterTitle}>
@@ -151,6 +160,23 @@ export default async function ProjectPage({ params }: PageProps) {
             </div>
             <BrandGuidelines />
           </section>
+          <section className={styles.graphicLanguage} aria-labelledby="caiden-graphic-language">
+            <p className={styles.kicker}>Graphic Language &amp; Brand Applications</p>
+            <h2 id="caiden-graphic-language" className={styles.chapterTitle}>
+              A brand brought to life.
+            </h2>
+            <figure className={styles.graphicPlate}>
+              <img
+                src="/images/caidens-courage/brand-system/Caiden_brandsystem_cards.webp"
+                alt="Eight-panel Caiden's Courage brand system, with classroom photographs, student artwork, and graphic language."
+                width={2880}
+                height={2035}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </section>
+          <CaidenLetters />
           <section className={styles.hbcuSection} aria-labelledby="caiden-sketches">
             <p className={styles.kicker}>Character Development · Visual Development &amp; World-Building</p>
             <h2 id="caiden-sketches" className={styles.chapterTitle}>
@@ -166,25 +192,25 @@ export default async function ProjectPage({ params }: PageProps) {
             <div className={styles.sketchStack}>
               <figure>
                 <img
-                  src="/images/caidens-courage/photoslider/NewSlider/CharacterDevelopment.webp"
-                  alt="Character development sketches of Caiden, with the word courage in script below."
-                  width={1920}
-                  height={1080}
+                  src="/images/caidens-courage/sketches/Courage_Caiden.webp"
+                  alt="Caiden character sketches and turnaround, with oversized courage lettering."
+                  width={4048}
+                  height={2276}
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption>Character turnaround</figcaption>
+                <figcaption>Caiden</figcaption>
               </figure>
               <figure>
                 <img
-                  src="/images/caidens-courage/sketches/caiden_sketches_1.webp"
-                  alt="Storyboard page of Caiden with B-4, including close-ups of his face and the back of his head."
-                  width={2732}
-                  height={2048}
+                  src="/images/caidens-courage/sketches/curiosity_Miranda.webp"
+                  alt="Miranda character sketches and turnaround, with oversized curiosity lettering."
+                  width={4048}
+                  height={2276}
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption>Storyboard</figcaption>
+                <figcaption>Miranda</figcaption>
               </figure>
               <figure>
                 <img

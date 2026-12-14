@@ -13,6 +13,18 @@ export function CampaignExplore() {
   const [active, setActive] = useState<(typeof chapters)[number]["id"]>(chapters[0].id);
 
   useEffect(() => {
+    const scrollToHash = () => {
+      const id = window.location.hash.slice(1);
+      if (!id) return;
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+    };
+
+    scrollToHash();
+    window.addEventListener("hashchange", scrollToHash);
+    return () => window.removeEventListener("hashchange", scrollToHash);
+  }, []);
+
+  useEffect(() => {
     const nodes = chapters
       .map((chapter) => document.getElementById(chapter.id))
       .filter((node): node is HTMLElement => node instanceof HTMLElement);

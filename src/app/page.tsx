@@ -27,6 +27,12 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
+  const catalog = listedProjects();
+  const basketball = catalog.find((project) => project.slug === "hbcu-go");
+  const selectedProjects = basketball
+    ? [basketball, ...catalog.filter((project) => project.slug !== "hbcu-go")]
+    : catalog;
+
   return (
     <div className={`${styles.page} ${styles.home} ${home.canvas} ${condensed.variable}`}>
       <section className={`${styles.wrap} ${home.hero}`} aria-label="TD Stills">
@@ -115,7 +121,7 @@ export default function HomePage() {
               All projects
             </Link>
           </div>
-          <ProjectBrowser projects={listedProjects()} syncHash />
+          <ProjectBrowser projects={selectedProjects} fullSlug={null} syncHash />
         </div>
       </section>
 

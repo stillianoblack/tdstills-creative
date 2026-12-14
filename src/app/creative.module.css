@@ -460,6 +460,37 @@
   border-radius: 0;
 }
 
+.emblemBanner,
+.graphicPlate {
+  width: 100vw;
+  max-width: 100vw;
+  margin-right: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  line-height: 0;
+}
+
+.emblemBanner {
+  margin-top: 48px;
+  margin-bottom: 0;
+}
+
+.emblemBanner img,
+.graphicPlate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+
 .brandOpening {
   margin: 4rem 0 0;
 }
@@ -1802,6 +1833,7 @@
   display: grid;
   gap: 16px;
   margin-top: 112px;
+  scroll-margin-top: 7rem;
 }
 
 .hbcuSection > .kicker,
@@ -1898,8 +1930,68 @@
   line-height: 1.45;
 }
 
-.brandGuide + .hbcuSection {
+.brandGuide + .hbcuSection,
+.graphicLanguage,
+.letters,
+.letters + .hbcuSection {
   margin-top: 112px;
+}
+
+.graphicLanguage .chapterTitle {
+  margin-bottom: 44px;
+}
+
+.graphicPlate {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.letters {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding: 2.25rem 0 3rem;
+  overflow: clip;
+}
+
+.letterAmber,
+.letterEj {
+  width: min(20rem, 38%);
+  margin: 0;
+  flex: 0 1 20rem;
+}
+
+.letterEj {
+  margin-top: 5.25rem;
+}
+
+.letterAmber img,
+.letterEj img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 22px 48px rgba(22, 21, 19, 0.14);
+  transform: rotate(var(--letter-tilt)) translate3d(0, var(--letter-shift, 0px), 0);
+  transform-origin: center;
+}
+
+.letterAmber img {
+  --letter-tilt: -6.5deg;
+}
+
+.letterEj img {
+  --letter-tilt: 5.5deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letterAmber img,
+  .letterEj img {
+    transform: rotate(var(--letter-tilt));
+  }
 }
 
 .guideLightbox {
@@ -2000,7 +2092,10 @@
 
 @media (max-width: 980px) {
   .brandGuide,
-  .brandGuide + .hbcuSection {
+  .brandGuide + .hbcuSection,
+  .graphicLanguage,
+  .letters,
+  .letters + .hbcuSection {
     margin-top: 80px;
   }
 
@@ -2011,8 +2106,48 @@
 
 @media (max-width: 720px) {
   .brandGuide,
-  .brandGuide + .hbcuSection {
+  .brandGuide + .hbcuSection,
+  .graphicLanguage,
+  .letters,
+  .letters + .hbcuSection {
     margin-top: 56px;
+  }
+}
+
+@media (max-width: 800px) {
+  .letters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.15rem;
+    padding: 1.25rem 0.5rem 2rem;
+  }
+
+  .letterAmber,
+  .letterEj {
+    width: min(20rem, 84%);
+    flex: none;
+  }
+
+  .letterAmber {
+    align-self: flex-start;
+  }
+
+  .letterEj {
+    align-self: flex-end;
+    margin-top: 0;
+  }
+
+  .letterAmber img {
+    --letter-tilt: -2.5deg;
+  }
+
+  .letterEj img {
+    --letter-tilt: 2.5deg;
+  }
+
+  .campaignPreview,
+  .impactGrid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -3175,6 +3310,70 @@
   margin-top: 20px;
 }
 
+.retailReel {
+  position: relative;
+  min-width: 0;
+  margin-top: 4px;
+  container-type: inline-size;
+}
+
+.retailViewport {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  outline: none;
+}
+
+.retailViewport:focus-visible {
+  outline: 2px solid #161513;
+  outline-offset: 3px;
+}
+
+.retailTrack {
+  display: flex;
+  width: max-content;
+}
+
+.retailGroup {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.retailGroup img {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+  height: 17.5rem;
+  height: calc((100cqi - 32px) / 2.65 * 1707 / 2739);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.retailNote {
+  margin: 0.7rem 0 0;
+  color: #5e5a52;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .retailGroup {
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .retailGroup img {
+    height: calc((100cqi - 12px) / 1.18 * 1707 / 2739);
+  }
+}
+
 .retailGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3342,6 +3541,201 @@
   text-transform: uppercase;
 }
 
+.plushGallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.plushGallery img,
+.fulfillment img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plushGallery figcaption,
+.fulfillment figcaption {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #5e5a52;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
+.fulfillment {
+  margin-top: 4px;
+}
+
+.campaignPreview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 16px;
+  align-items: start;
+}
+
+.campaignPreview a {
+  display: grid;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.campaignPreview a:focus-visible {
+  outline: 2px solid #161513;
+  outline-offset: 4px;
+}
+
+.campaignThumb {
+  display: block;
+  aspect-ratio: 1728 / 1117;
+  overflow: hidden;
+  border-radius: 0;
+  background: #e7e2d8;
+  line-height: 0;
+}
+
+.campaignPreview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.campaignPreview span {
+  color: #161513;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.digitalBand {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100vw;
+  max-width: 100vw;
+  margin-top: 112px;
+  margin-right: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  padding: clamp(4.5rem, 8vw, 7rem) 0 0;
+  overflow: clip;
+  background: #17243c;
+}
+
+.digitalFrame {
+  position: relative;
+  width: min(75vw, 100%);
+  aspect-ratio: 2416 / 2060;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.digitalFrame img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.digitalTitle {
+  margin-top: 0.35rem;
+  margin-bottom: 0.85rem;
+  font-size: clamp(2.8rem, 5.6vw, 4.34rem);
+  line-height: 1.16;
+}
+
+.digitalTitle span {
+  display: inline;
+}
+
+.digitalWorks {
+  display: grid;
+  gap: 28px;
+  margin: 1.75rem 0 0;
+}
+
+@media (min-width: 801px) {
+  .digitalTitle span {
+    display: block;
+  }
+}
+
+.digitalWorks img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 800px) {
+  .digitalBand {
+    padding-top: clamp(2.75rem, 8vw, 4rem);
+  }
+
+  .digitalFrame {
+    width: min(92vw, 100%);
+  }
+}
+
+.impact {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 112px;
+}
+
+.impactGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.impactGrid > p {
+  margin: 0;
+  max-width: 28rem;
+  color: #2c2a26;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.impactGrid dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.75rem 2rem;
+  margin: 0;
+}
+
+.impactGrid dt {
+  margin: 0;
+  color: #161513;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.6rem, 4.4vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.impactGrid dd {
+  margin: 0.55rem 0 0;
+  color: #5e5a52;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
 @media (max-width: 860px) {
   .guidePortal {
     aspect-ratio: auto;
@@ -3392,8 +3786,14 @@
   .hbcuSection,
   .mindSection,
   .packSection,
-  .conSection {
+  .conSection,
+  .digitalBand,
+  .impact {
     margin-top: 72px;
+  }
+
+  .campaignPreview {
+    grid-template-columns: 1fr;
   }
 
   .brandHeroFrame.tightHero,

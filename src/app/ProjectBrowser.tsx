@@ -27,9 +27,12 @@ function scrollToSelectedProjects() {
 export function ProjectBrowser({
   projects,
   syncHash = false,
+  fullSlug = "caidens-courage",
 }: {
   projects: readonly CreativeProject[];
   syncHash?: boolean;
+  /** Slug that uses the full-bleed card treatment. Null keeps every card regular. */
+  fullSlug?: string | null;
 }) {
   const [filter, setFilter] = useState<ProjectFilter>("All Work");
   const visible = projectsForFilter(projects, filter);
@@ -122,7 +125,7 @@ export function ProjectBrowser({
             label={project.label}
             loopSrc={project.cardLoop}
             hoverSrc={project.previewVideo}
-            full={project.slug === "caidens-courage"}
+            full={fullSlug != null && project.slug === fullSlug}
             contain={project.slug === "montage"}
             film={project.slug === "streaming-experience" || project.slug === "genius-sports"}
             restricted={project.slug === "streaming-experience"}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CaidenRelated } from "./CaidenRelated";
 import { RetailReel } from "./RetailReel";
+import { caidenBrandTraction } from "@/data/caiden-traction";
 import styles from "./creative.module.css";
 
 export function CaidenWorldClose() {
@@ -287,6 +288,14 @@ export function CaidenWorldClose() {
             What began as an original story has grown into published books, classroom
             experiences, and a growing community of young readers.
           </p>
+          <dl>
+            {caidenBrandTraction.map((stat) => (
+              <div key={stat.label}>
+                <dt>{stat.value}</dt>
+                <dd>{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
       <figure className={styles.brandBleed}>

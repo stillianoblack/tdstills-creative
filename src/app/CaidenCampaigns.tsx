@@ -2,6 +2,7 @@ import { CaidenRelated } from "./CaidenRelated";
 import { CampaignExplore } from "./CampaignExplore";
 import { FlameSocial, MastheadFilm } from "./FocusFlameMotion";
 import { SocialStorytelling } from "./SocialStorytelling";
+import { caidenBrandTraction } from "@/data/caiden-traction";
 import styles from "./creative.module.css";
 
 export function CaidenCampaigns() {
@@ -59,12 +60,24 @@ export function CaidenCampaigns() {
               <h3 id="flame-results" className={styles.flameResultsTitle}>
                 Every extraordinary journey starts somewhere.
               </h3>
+              <p className={styles.flameResultsCopy}>
+                The inaugural campaign introduced Caiden&apos;s Courage through cinematic
+                storytelling, digital advertising, and interactive experiences across
+                YouTube, Facebook, and Instagram.
+              </p>
+              <p className={styles.flameResultsNote}>
+                Cumulative brand traction from the franchise launch, not results from a
+                single advertising channel.
+              </p>
             </div>
-            <p className={styles.flameResultsCopy}>
-              The inaugural campaign introduced Caiden&apos;s Courage through cinematic
-              storytelling, digital advertising, and interactive experiences across
-              YouTube, Facebook, and Instagram.
-            </p>
+            <dl className={styles.flameStats}>
+              {caidenBrandTraction.map((stat) => (
+                <div key={stat.label}>
+                  <dt>{stat.value}</dt>
+                  <dd>{stat.label}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
       </section>
@@ -184,27 +197,33 @@ export function CaidenCampaigns() {
         <section className={styles.seasonResults} aria-labelledby="season-results">
           <div className={styles.seasonResultsInner}>
             <div>
-              <p className={styles.seasonResultsEyebrow}>Integrated Campaign Execution</p>
+              <p className={styles.seasonResultsEyebrow}>Campaign Performance — 2026</p>
               <h3 id="season-results" className={styles.seasonResultsTitle}>
                 Creativity that delivered.
               </h3>
               <p className={styles.seasonResultsCopy}>
-                A seasonal campaign bringing the world of Caiden&apos;s Courage to life
-                through cinematic storytelling, digital advertising, social content,
-                product photography, and holiday gifting experiences.
-              </p>
-              <p className={styles.seasonResultsCopy}>
-                Designed to connect imagination with meaningful moments across the
-                customer journey.
+                An integrated holiday campaign connecting storytelling, digital
+                experiences, and product discovery with commercial growth.
               </p>
             </div>
-            <div>
-              <p className={styles.seasonResultsEyebrow}>Creative Scope</p>
-              <p className={styles.seasonResultsCopy}>
-                Creative Direction · Seasonal Storytelling · Digital Advertising · Social
-                Campaigns · Product Marketing
-              </p>
-            </div>
+            <dl className={styles.seasonStats}>
+              <div>
+                <dt>+45%</dt>
+                <dd>Holiday sales growth</dd>
+              </div>
+              <div>
+                <dt>30–45%</dt>
+                <dd>Email open rate target</dd>
+              </div>
+              <div>
+                <dt>2–5%</dt>
+                <dd>Click-through rate target</dd>
+              </div>
+              <div>
+                <dt>1–5%</dt>
+                <dd>Conversion rate target</dd>
+              </div>
+            </dl>
           </div>
         </section>
       </section>

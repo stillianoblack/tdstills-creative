@@ -387,6 +387,10 @@ export function HbcugoRelaunch() {
             <p className={styles.hbcuMetricValue}>Emmy-winning</p>
             <p>Contribution to Ford&apos;s Accelerating Brilliance campaign.</p>
           </article>
+          <article>
+            <p className={styles.hbcuMetricValue}>30+</p>
+            <p>Cross-functional collaborators across product, design, engineering, content, and broadcast.</p>
+          </article>
         </div>
       </section>
 

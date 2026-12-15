@@ -287,26 +287,18 @@ export function CaidenWorldClose() {
             What began as an original story has grown into published books, classroom
             experiences, and a growing community of young readers.
           </p>
-          <dl>
-            <div>
-              <dt>$10K</dt>
-              <dd>Sales</dd>
-            </div>
-            <div>
-              <dt>45K+</dt>
-              <dd>Social media views</dd>
-            </div>
-            <div>
-              <dt>3</dt>
-              <dd>School and camp partnerships</dd>
-            </div>
-            <div>
-              <dt>17</dt>
-              <dd>Weeks of facilitator curriculum</dd>
-            </div>
-          </dl>
         </div>
       </section>
+      <figure className={styles.brandBleed}>
+        <img
+          src="/images/caidens-courage/b4/campaigns/Caiden_brandsystem.webp"
+          alt="Caiden's Courage brand system, covering logo, color, typography, character identity, digital interfaces, and campaign applications."
+          width={2880}
+          height={1860}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
       <section className={styles.packSection} aria-labelledby="caiden-campaign-preview">
         <p className={styles.b4Kicker}>Campaigns</p>
         <h2 id="caiden-campaign-preview" className={styles.srOnly}>
@@ -326,19 +318,6 @@ export function CaidenWorldClose() {
             </span>
             <span>Focus Is Your Flame</span>
           </Link>
-          <Link href="/projects/caidens-courage-campaigns#season-of-courage">
-            <span className={styles.campaignThumb}>
-              <img
-                src="/images/caidens-courage/b4/campaigns/Seasonofcourage.webp"
-                alt="The Season of Courage holiday campaign board."
-                width={1728}
-                height={1117}
-                loading="lazy"
-                decoding="async"
-              />
-            </span>
-            <span>Season of Courage</span>
-          </Link>
           <Link href="/projects/caidens-courage-campaigns#different-minds">
             <span className={styles.campaignThumb}>
               <img
@@ -351,6 +330,19 @@ export function CaidenWorldClose() {
               />
             </span>
             <span>Different Minds Have Extraordinary Powers</span>
+          </Link>
+          <Link href="/projects/caidens-courage-campaigns#season-of-courage">
+            <span className={styles.campaignThumb}>
+              <img
+                src="/images/caidens-courage/b4/campaigns/Seasonofcourage.webp"
+                alt="The Season of Courage holiday campaign board."
+                width={1728}
+                height={1117}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span>Season of Courage</span>
           </Link>
         </div>
       </section>

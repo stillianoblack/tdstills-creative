@@ -3786,6 +3786,10 @@
   align-items: start;
 }
 
+.impactGrid:not(:has(dl)) {
+  grid-template-columns: minmax(0, 40rem);
+}
+
 .impactGrid > p {
   margin: 0;
   max-width: 28rem;

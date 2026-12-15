@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import styles from "./creative.module.css";
 
 const chapters = [
-  { id: "different-minds", number: "01", label: "Different Minds" },
-  { id: "season-of-courage", number: "02", label: "Season of Courage" },
-  { id: "focus-flame", number: "03", label: "Focus Is Your Flame" },
+  { id: "focus-flame", number: "01", label: "Focus Is Your Flame" },
+  { id: "different-minds", number: "02", label: "Different Minds" },
+  { id: "season-of-courage", number: "03", label: "Season of Courage" },
 ] as const;
 
 export function CampaignExplore() {

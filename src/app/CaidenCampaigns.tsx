@@ -1,5 +1,6 @@
 import { CaidenRelated } from "./CaidenRelated";
 import { CampaignExplore } from "./CampaignExplore";
+import { FlameSocial, MastheadFilm } from "./FocusFlameMotion";
 import { SocialStorytelling } from "./SocialStorytelling";
 import styles from "./creative.module.css";
 
@@ -19,25 +20,53 @@ export function CaidenCampaigns() {
       </header>
       <div className={styles.campaignStudy}>
       <CampaignExplore />
-      <section className={styles.hbcuSection} id="brand-system" aria-labelledby="brand-system-heading">
-        <h2 id="brand-system-heading" className={styles.chapterTitle}>
-          One Brand. Extraordinary Possibilities.
+      <section className={styles.hbcuSection} id="focus-flame" aria-labelledby="focus-flame-heading">
+        <p className={styles.kicker}>Campaign</p>
+        <h2 id="focus-flame-heading" className={styles.chapterTitle}>
+          Focus Is Your Flame.
         </h2>
         <div className={styles.eraCopy}>
-          <p>
-            A unified brand system connecting character identity, visual language, and
-            storytelling across digital experiences, integrated campaigns, and consumer
-            products.
-          </p>
+          <p>Focus becomes a symbol of confidence: the flame a child already has.</p>
         </div>
-        <div className={styles.brandBleed}>
+        <div className={styles.hbcuStack}>
+          <figure className={styles.campaignStill}>
+            <MastheadFilm />
+            <figcaption>YouTube Masthead · Motion Advertising</figcaption>
+          </figure>
           <img
-            src="/images/caidens-courage/b4/campaigns/Caiden_brandsystem.webp"
-            alt="Caiden's Courage brand system, covering logo, color, typography, character identity, digital interfaces, and campaign applications."
-            width={2880}
-            height={1860}
+            src="/images/caidens-courage/b4/campaigns/focusisyourflame_campaign.webp"
+            alt="Focus Is Your Flame integrated campaign on a cinematic ground, with the desktop experience, mobile experience, and email marketing."
+            width={5184}
+            height={3612}
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src="/images/caidens-courage/b4/campaigns/bannermockup_focusflame.webp"
+            alt="Focus Is Your Flame advertisement presented in a bus-shelter display."
+            width={1500}
+            height={1000}
+            loading="lazy"
+            decoding="async"
           />
         </div>
+        <FlameSocial />
+        <SocialStorytelling />
+        <section className={styles.flameResults} aria-labelledby="flame-results">
+          <div className={styles.flameResultsInner}>
+            <div>
+              <p className={styles.flameResultsEyebrow}>Franchise Launch &amp; Early Traction</p>
+              <h3 id="flame-results" className={styles.flameResultsTitle}>
+                Every extraordinary journey starts somewhere.
+              </h3>
+            </div>
+            <p className={styles.flameResultsCopy}>
+              The inaugural campaign introduced Caiden&apos;s Courage through cinematic
+              storytelling, digital advertising, and interactive experiences across
+              YouTube, Facebook, and Instagram.
+            </p>
+          </div>
+        </section>
       </section>
       <section className={styles.hbcuSection} id="different-minds" aria-labelledby="different-minds-heading">
         <p className={styles.kicker}>Campaign</p>
@@ -68,7 +97,7 @@ export function CaidenCampaigns() {
           <figure className={styles.campaignStill}>
             <img
               className={styles.conceptStill}
-              src="/images/caidens-courage/b4/campaigns/Courage-billboard-mockup.webp"
+              src="/images/caidens-courage/b4/campaigns/outdoorad_campaign.webp"
               alt="Bus-shelter billboard concept for Different Minds. Extraordinary Power."
               width={1500}
               height={1000}
@@ -98,13 +127,13 @@ export function CaidenCampaigns() {
         <figure className={styles.socialBanner}>
           <img
             src="/images/caidens-courage/b4/campaigns/socialmedia_campaign%20copy.webp"
-            alt="Social campaign concepts for Caiden's Courage, arranged as six Facebook advertisement layouts."
+            alt="Six Facebook advertisements for Caiden's Courage, shown together as one campaign presentation."
             width={1728}
             height={1117}
             loading="lazy"
             decoding="async"
           />
-          <figcaption>Integrated social campaign concepts.</figcaption>
+          <figcaption>Facebook advertising.</figcaption>
         </figure>
       </section>
       <section className={styles.hbcuSection} id="season-of-courage" aria-labelledby="season-heading">
@@ -137,50 +166,47 @@ export function CaidenCampaigns() {
           />
           <img
             src="/images/caidens-courage/b4/campaigns/seasonofcourage_phone.webp"
-            alt="A hand holding a phone showing a Season of Courage social post concept."
+            alt="A hand holding a phone showing a Season of Courage social advertisement."
             width={1500}
             height={1000}
             loading="lazy"
             decoding="async"
           />
           <img
-            src="/images/caidens-courage/b4/packaging/courageboxes.webp"
-            alt="Caiden's Courage boxes packed, delivered, and opened."
+            src="/images/caidens-courage/b4/campaigns/seasonofcourage_campaign.webp"
+            alt="Season of Courage integrated campaign on a navy ground, with the desktop landing page, mobile experience, and email marketing."
             width={1728}
-            height={555}
+            height={1204}
             loading="lazy"
             decoding="async"
           />
         </div>
-        <p className={styles.b4Note}>
-          Design visualizations of the packaging and stationery, not manufactured products.
-        </p>
-      </section>
-      <section className={styles.hbcuSection} id="focus-flame" aria-labelledby="focus-flame-heading">
-        <p className={styles.kicker}>Campaign</p>
-        <h2 id="focus-flame-heading" className={styles.chapterTitle}>
-          Focus Is Your Flame.
-        </h2>
-        <div className={styles.eraCopy}>
-          <p>Focus becomes a symbol of confidence: the flame a child already has.</p>
-        </div>
-        <div className={styles.hbcuStack}>
-          <img
-            src="/images/Portfolio%20Cards/Caidenscourage/Caiden%27sCourageFlame_Page1.webp"
-            alt="Focus Is Your Flame campaign page."
-            loading="lazy"
-            decoding="async"
-          />
-          <img
-            src="/images/caidens-courage/b4/packaging/packaging_hero.webp"
-            alt="Focus Is Your Flame packaging, with branded boxes, a mailer, and a roll of campaign tape."
-            width={3174}
-            height={1932}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <SocialStorytelling />
+        <section className={styles.seasonResults} aria-labelledby="season-results">
+          <div className={styles.seasonResultsInner}>
+            <div>
+              <p className={styles.seasonResultsEyebrow}>Integrated Campaign Execution</p>
+              <h3 id="season-results" className={styles.seasonResultsTitle}>
+                Creativity that delivered.
+              </h3>
+              <p className={styles.seasonResultsCopy}>
+                A seasonal campaign bringing the world of Caiden&apos;s Courage to life
+                through cinematic storytelling, digital advertising, social content,
+                product photography, and holiday gifting experiences.
+              </p>
+              <p className={styles.seasonResultsCopy}>
+                Designed to connect imagination with meaningful moments across the
+                customer journey.
+              </p>
+            </div>
+            <div>
+              <p className={styles.seasonResultsEyebrow}>Creative Scope</p>
+              <p className={styles.seasonResultsCopy}>
+                Creative Direction · Seasonal Storytelling · Digital Advertising · Social
+                Campaigns · Product Marketing
+              </p>
+            </div>
+          </div>
+        </section>
       </section>
       </div>
       <CaidenRelated current="/projects/caidens-courage-campaigns" />

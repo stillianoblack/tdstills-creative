@@ -68,6 +68,8 @@ export type CreativeProject = {
    * Unpublished projects also redirect their public URL to the portfolio listing.
    */
   listed?: boolean;
+  /** Kept at its URL, and omitted from the homepage and projects grids. */
+  showInGrid?: boolean;
   /** Verified public site. The project header hides the link when this is absent. */
   liveUrl?: string;
   /** Place the overview above the hero media, then omit it from the body. */
@@ -537,19 +539,19 @@ export const creativeProjects: CreativeProject[] = [
   },
   {
     slug: "hbcu-go",
-    title: "HBCUgo Basketball",
+    title: "HBCU GO",
     categories: ["Creative Direction", "Interactive & Product Design"],
-    label: "Creative Direction & Streaming Innovation",
+    label: "Brand Evolution · Creative Direction · Digital Entertainment",
     discipline: "Creative Direction",
     image: "/images/hbcu-go/hbcugo_basketball_clip_02_poster.jpg",
-    imageAlt: "HBCUgo basketball broadcast",
+    imageAlt: "HBCU GO broadcast identity",
     cardLoop: "/videos/hbcu-go/hbcugo-basketball-clip-02.mp4",
     overview:
-      "As Head of Product & Design, I led creative direction, digital experience design, and agency partnerships to bring the HBCU basketball experience to life across broadcast and streaming platforms.",
+      "Evolving a culturally significant media brand into a connected sports and entertainment ecosystem through broadcast identity, motion design, streaming products, and branded entertainment.",
     challenge:
       "The work had to carry the energy of HBCU culture in a commercial and in a living-room streaming experience.",
     role:
-      "Head of Product & Design for the HBCU GO streaming and CTV experience. The Emmy recognized the Ford x HBCU GO branded series, which was made by a larger production team.",
+      "Head of Product, Design & Content. The Emmy recognized the Ford x HBCU GO branded series, which was made by a larger production team.",
     approach:
       "Treat the commercial and the product as parts of the same cultural story: discovery, navigation, and pride in the presentation.",
     execution:
@@ -574,6 +576,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "hbcu-go-football",
     title: "HBCUgo Football",
+    showInGrid: false,
     categories: ["Creative Direction", "Interactive & Product Design"],
     label: "Creative Direction & Streaming Innovation",
     discipline: "Creative Direction",
@@ -581,9 +584,9 @@ export const creativeProjects: CreativeProject[] = [
     imageAlt: "HBCUgo football logo animation",
     cardLoop: "/videos/hbcu-go/HBCUGO_Sizzle_logo.mp4",
     overview:
-      "As Head of Product & Design, I led the creative direction and design of HBCUgo's streaming experience across web, mobile, and connected TV, helping establish a digital destination for HBCU sports and culture.",
+      "As Head of Product, Design & Content, I led the creative direction and design of HBCU GO's streaming experience across web, mobile, and connected TV, helping establish a digital destination for HBCU sports and culture.",
     challenge: "",
-    role: "Head of Product & Design",
+    role: "Head of Product, Design & Content",
     approach: "",
     execution: "",
     gallery: [],
@@ -606,7 +609,6 @@ const creativeListingOrder = [
   "genius-sports",
   "caidens-courage-interactive",
   "amira-learning",
-  "hbcu-go-football",
   "streaming-experience",
   "film",
   "montage",
@@ -617,7 +619,7 @@ export function listedProjects() {
     creativeListingOrder.map((slug, index) => [slug, index]),
   );
   return creativeProjects
-    .filter((project) => project.listed !== false)
+    .filter((project) => project.listed !== false && project.showInGrid !== false)
     .slice()
     .sort((a, b) => (rank.get(a.slug) ?? 99) - (rank.get(b.slug) ?? 99));
 }

@@ -155,7 +155,7 @@ export const featuredWorkProjects: FeaturedWorkProject[] = [
   {
     slug: "hbcugo",
     kicker: "STREAMING / SPORTS / CULTURE",
-    campaignTitle: "HBCUgo",
+    campaignTitle: "HBCU GO",
     headline: "Building the digital home for Black college sports.",
     description:
       "Led the platform transformation across OTT, mobile, web, and connected TV — aligning live sports, cultural programming, audience engagement, and monetization into one scalable streaming ecosystem.",

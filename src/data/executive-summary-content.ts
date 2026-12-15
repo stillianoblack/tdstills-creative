@@ -76,7 +76,7 @@ export const executiveSummaryBySlug = {
       "Built and shipped a connected children's product ecosystem spanning interactive learning, games, publishing, educator tools, AI-assisted experiences, and real-world pilot programs.",
   },
   hbcugo: {
-    role: "Head of Product & Design",
+    role: "Head of Product, Design & Content",
     team: "Cross-functional team across Product, Marketing, Engineering, Analytics, Broadcast Operations, Content, Customer Support, and Executive Leadership.",
     duration: "2022–2024",
     industry: "Streaming & Sports Entertainment",

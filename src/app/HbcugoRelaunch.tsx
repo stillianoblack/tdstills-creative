@@ -1,9 +1,8 @@
 import Link from "next/link";
+import { BrandEcosystem } from "./BrandEcosystem";
 import { EditorialLoop } from "./EditorialLoop";
 import { TrustedByVideo } from "./TrustedByVideo";
 import styles from "./creative.module.css";
-
-const RANGER_FOX = "https://rangerandfox.studio/work/hbcugo-2022-football";
 
 function Still({
   src,
@@ -28,50 +27,60 @@ function Still({
   );
 }
 
-function Partnership({ relatedHref, relatedLabel }: { relatedHref: string; relatedLabel: string }) {
+function Partnership({
+  relatedHref,
+  relatedLabel,
+  compact = false,
+}: {
+  relatedHref: string;
+  relatedLabel: string;
+  compact?: boolean;
+}) {
   return (
     <>
-      <section className={styles.hbcuCredits} aria-label="Creative credits">
-        <p className={styles.kicker}>Creative credits</p>
-        <div className={styles.brandIntro}>
-          <div className={styles.brandRow}>
-            <p>My Role</p>
-            <p>Head of Product &amp; Design</p>
-          </div>
-          <div className={styles.brandRow}>
-            <p>My Contributions</p>
+      {compact ? (
+        <section className={styles.hbcuCredits} aria-label="Creative credits">
+          <p className={styles.kicker}>Creative Credits</p>
+          <div className={styles.creditLines}>
+            <p>Tarus D. Stills — Head of Product, Design &amp; Content</p>
+            <p>Creative Agency — Ranger &amp; Fox</p>
             <p>
-              Creative Direction · Experience Design · Design Leadership · Agency
-              Partnerships · Streaming Innovation · Launch Execution
+              Agency Contributions — Broadcast identity, motion design, live
+              graphics and broadcast packaging.
             </p>
           </div>
-          <div className={styles.brandRow}>
-            <p>Platforms</p>
-            <p>Web · Mobile · Connected TV</p>
+        </section>
+      ) : (
+        <section className={styles.hbcuCredits} aria-label="Creative credits">
+          <p className={styles.kicker}>Creative credits</p>
+          <div className={styles.brandIntro}>
+            <div className={styles.brandRow}>
+              <p>My Role</p>
+              <p>Head of Product, Design &amp; Content</p>
+            </div>
+            <div className={styles.brandRow}>
+              <p>My Contributions</p>
+              <p>
+                Creative Direction · Experience Design · Design Leadership · Agency
+                Partnerships · Streaming Innovation · Launch Execution
+              </p>
+            </div>
+            <div className={styles.brandRow}>
+              <p>Platforms</p>
+              <p>Web · Mobile · Connected TV</p>
+            </div>
+            <div className={styles.brandRow}>
+              <p>Creative Agency</p>
+              <p>Ranger &amp; Fox</p>
+            </div>
+            <div className={styles.brandRow}>
+              <p>Agency Contributions</p>
+              <p>Broadcast Identity · Motion Design · Live Graphics · Broadcast Packaging</p>
+            </div>
           </div>
-          <div className={styles.brandRow}>
-            <p>Creative Agency</p>
-            <p>Ranger &amp; Fox</p>
-          </div>
-          <div className={styles.brandRow}>
-            <p>Agency Contributions</p>
-            <p>Broadcast Identity · Motion Design · Live Graphics · Broadcast Packaging</p>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
       <div className={styles.hbcuBack}>
-        <p>
-          <a
-            className={styles.textLink}
-            href={RANGER_FOX}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ranger &amp; Fox agency case study
-            <span aria-hidden="true"> →</span>
-            <span className={styles.srOnly}> (opens in a new tab)</span>
-          </a>
-        </p>
         <p>
           <Link className={styles.textLink} href={relatedHref}>
             {relatedLabel}
@@ -92,148 +101,264 @@ export function HbcugoRelaunch() {
   return (
     <>
       <header className={styles.hbcuHeader}>
-        <p className={styles.kicker}>Creative Direction &amp; Streaming Innovation</p>
-        <h1>HBCUgo Basketball</h1>
+        <p className={styles.kicker}>
+          Brand Evolution · Creative Direction · Digital Entertainment
+        </p>
+        <h1>HBCU GO</h1>
+        <div className={styles.eraCopy}>
+          <p>
+            Evolving a culturally significant media brand into a connected sports
+            and entertainment ecosystem through broadcast identity, motion design,
+            streaming products, and branded entertainment.
+          </p>
+        </div>
         <div className={styles.reelPlain}>
           <TrustedByVideo
             src="/videos/hbcugo-college-basketball.mp4"
-            ariaLabel="HBCUgo basketball broadcast reel"
+            ariaLabel="HBCU GO basketball broadcast reel"
             honorReducedMotion
           />
         </div>
       </header>
 
-      <section className={styles.hbcuIntro} aria-labelledby="hbcu-era-heading">
-        <h2 id="hbcu-era-heading" className={styles.chapterTitle}>
-          A New Era for HBCUgo.
-        </h2>
-        <div className={styles.eraCopy}>
-          <p>
-            As Head of Product &amp; Design, I led the creative direction, the
-            streaming experience, and the agency partnership behind HBCU basketball
-            on broadcast and connected TV.
-          </p>
-        </div>
+      <section className={styles.hbcuIntro} aria-label="Project introduction">
         <div className={styles.brandIntro}>
           <div className={styles.brandRow}>
             <p>Role</p>
-            <p>Head of Product &amp; Design</p>
+            <p>Head of Product, Design &amp; Content</p>
           </div>
           <div className={styles.brandRow}>
-            <p>Disciplines</p>
+            <p>Organization</p>
+            <p>Allen Media Group</p>
+          </div>
+          <div className={styles.brandRow}>
+            <p>Period</p>
+            <p>2022–2024</p>
+          </div>
+          <div className={styles.brandRow}>
+            <p>Creative Scope</p>
             <p>
-              Creative Direction · Experience Design · Design Leadership · Streaming
-              Innovation
+              Brand Evolution · Creative Direction · Broadcast Identity · Motion
+              Design · Digital Experiences · Brand Partnerships
             </p>
           </div>
         </div>
       </section>
 
-      <div className={styles.hbcuStack}>
-        <Still
-          src="/images/hbcu-go/HBCUGO_Sizzle_Update.webp"
-          alt="HBCU GO Sports identity in a basketball arena, developed by Ranger & Fox"
-          width={1920}
-          height={1080}
-        />
-      </div>
-
-      <section className={styles.hbcuSection} aria-labelledby="platform-heading">
-        <h2 id="platform-heading" className={styles.chapterTitle}>
-          From Brand to Platform.
+      <section className={styles.hbcuSection} aria-labelledby="hbcu-era-heading">
+        <p className={styles.kicker}>Brand Evolution</p>
+        <h2 id="hbcu-era-heading" className={styles.chapterTitle}>
+          A New Era for HBCU GO.
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            The streaming experience carries the live game across web, mobile, and
-            connected TV.
+            The opportunity was to evolve HBCU GO into a cohesive sports and
+            entertainment experience that celebrates HBCU culture while connecting
+            audiences across broadcast, streaming, and digital platforms.
+          </p>
+        </div>
+      </section>
+
+      <section className={styles.hbcuSection} aria-labelledby="origin-heading">
+        <p className={styles.kicker}>The Starting Point</p>
+        <h2 id="origin-heading" className={styles.chapterTitle}>
+          Where the brand began.
+        </h2>
+        <div className={styles.eraCopy}>
+          <p>
+            An established cultural platform with an opportunity to evolve its
+            visual identity, content discovery, and digital entertainment
+            experience.
           </p>
         </div>
         <div className={styles.hbcuStack}>
-          <TrustedByVideo
-            src="/videos/hbcugo-platform.mp4"
-            ariaLabel="HBCUgo streaming experience across the platform"
-            honorReducedMotion
-          />
           <Still
-            src="/images/Selected%20Works/HBCUgo/CTVInterfaceSystem.webp"
-            alt="HBCUgo connected TV search interface"
+            src="/images/Selected%20Works/HBCUgo/legacyexperience.webp"
+            alt="The original HBCU GO website, with its navigation, Education Trending programming grid, and original visual identity"
+            width={5868}
+            height={3354}
+          />
+        </div>
+      </section>
+
+      <section className={styles.hbcuSection} aria-labelledby="transformation-heading">
+        <p className={styles.kicker}>The Transformation</p>
+        <h2 id="transformation-heading" className={styles.chapterTitle}>
+          A new vision for HBCU GO.
+        </h2>
+        <div className={styles.eraCopy}>
+          <p>
+            Reimagining the digital experience through a unified visual language,
+            immersive content presentation, and a connected approach to sports and
+            entertainment.
+          </p>
+        </div>
+        <div className={styles.hbcuStack}>
+          <Still
+            src="/images/Selected%20Works/HBCUgo/CulturalRelevance.webp"
+            alt="The evolved HBCU GO connected TV experience, with live matchups and school identities"
             width={1920}
             height={1080}
           />
           <Still
-            src="/images/Selected%20Works/HBCUgo/CulturalRelevance.webp"
-            alt="HBCUgo cultural presentation on connected TV"
+            src="/images/Selected%20Works/HBCUgo/EventLandingPage.webp"
+            alt="An evolved HBCU GO school schedule with live games, upcoming matchups, and replays"
             width={1920}
             height={1080}
           />
         </div>
       </section>
 
-      <section className={styles.hbcuSection} aria-labelledby="broadcast-heading">
-        <h2 id="broadcast-heading" className={styles.chapterTitle}>
-          The Broadcast Experience.
+      <section className={styles.hbcuSection} aria-labelledby="identity-heading">
+        <p className={styles.kicker}>Visual Identity</p>
+        <h2 id="identity-heading" className={styles.chapterTitle}>
+          One Brand. Multiple Expressions.
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            The broadcast package captured the energy and cultural identity of HBCU
-            basketball through dynamic motion graphics, sports openings, and a
-            cohesive on-air visual experience.
+            A recognizable visual language connects the energy of collegiate sports
+            with the cultural identity of HBCU GO, adapting across formats while
+            maintaining a consistent brand foundation.
           </p>
         </div>
         <div className={styles.hbcuStack}>
-          <EditorialLoop
-            src="/videos/hbcu-go/hbcugo-basketball-clip-01.mp4"
-            poster="/images/hbcu-go/hbcugo-basketball-clip-01-still.jpg"
-            label="HBCUgo basketball brand identity in motion, developed by Ranger & Fox"
-            width={960}
-            height={540}
+          <Still
+            src="/images/hbcu-go/HBCUgo_Final_Logo.webp"
+            alt="HBCU GO Sports logo, the original shield beside a refined wordmark, developed by Ranger & Fox"
+            width={2560}
+            height={1227}
+          />
+          <Still
+            src="/images/Selected%20Works/HBCUgo/visualsystem.webp"
+            alt="HBCU GO visual explorations in purple and gold gradients"
+            width={5661}
+            height={3543}
+          />
+        </div>
+      </section>
+
+      <section className={styles.hbcuSection} aria-labelledby="broadcast-heading">
+        <p className={styles.kicker}>Motion &amp; Broadcast</p>
+        <h2 id="broadcast-heading" className={styles.chapterTitle}>
+          An Identity in Motion.
+        </h2>
+        <div className={styles.eraCopy}>
+          <p>
+            The broadcast experience extends the HBCU GO identity through motion,
+            storytelling, live-game graphics, and sport-specific visual expressions.
+            Each touchpoint contributes to a consistent entertainment experience
+            while capturing the distinct energy of basketball and football.
+          </p>
+        </div>
+        <div className={styles.hbcuStack}>
+          <Still
+            src="/images/hbcu-go/HBCUGO_Sizzle_Update.webp"
+            alt="HBCU GO Sports identity in a basketball arena, developed by Ranger & Fox"
+            width={1920}
+            height={1080}
+          />
+          <Still
+            src="/images/hbcu-go/HBCUGO_Sizzle_2-still.jpg"
+            alt="HBCU GO football helmet in the broadcast color language, developed by Ranger & Fox"
+            width={800}
+            height={450}
           />
           <EditorialLoop
             src="/videos/hbcu-go/hbcugo-basketball-clip-02.mp4"
             poster="/images/hbcu-go/hbcugo-basketball-clip-02-still.jpg"
-            label="HBCUgo basketball sports opening, developed by Ranger & Fox"
+            label="HBCU GO basketball sports opening, developed by Ranger & Fox"
             width={960}
             height={540}
           />
           <EditorialLoop
             src="/videos/hbcu-go/hbcugo-basketball-clip-05.mp4"
             poster="/images/hbcu-go/hbcugo-basketball-clip-05-still.jpg"
-            label="HBCUgo basketball broadcast packaging, developed by Ranger & Fox"
+            label="HBCU GO basketball broadcast packaging, developed by Ranger & Fox"
             width={960}
             height={540}
+          />
+          <EditorialLoop
+            src="/videos/hbcu-go/HBCUGO_Sizzle_1.mp4"
+            poster="/images/hbcu-go/HBCUGO_Sizzle_1-still.jpg"
+            label="HBCU GO football motion branding, developed by Ranger & Fox"
+            width={800}
+            height={450}
+          />
+          <EditorialLoop
+            src="/videos/hbcu-go/Insert_Package_3_football.mp4"
+            poster="/images/hbcu-go/Insert_Package_3_football-still.jpg"
+            label="HBCU GO football live graphics, developed by Ranger & Fox"
+            width={800}
+            height={450}
+          />
+        </div>
+        <p className={styles.hbcuContinue}>
+          <Link className={styles.textLink} href="/projects/hbcu-go-football">
+            Explore the Football Broadcast Experience
+            <span aria-hidden="true"> →</span>
+          </Link>
+        </p>
+      </section>
+
+      <section className={styles.hbcuSection} aria-labelledby="platform-heading">
+        <p className={styles.kicker}>Digital Brand Experience</p>
+        <h2 id="platform-heading" className={styles.chapterTitle}>
+          From Brand to Platform.
+        </h2>
+        <div className={styles.eraCopy}>
+          <p>
+            The HBCU GO identity extends beyond broadcast into a connected digital
+            ecosystem. Streaming interfaces, content discovery, university-specific
+            experiences, and connected television applications bring the brand into
+            the everyday lives of its audience.
+          </p>
+        </div>
+        <div className={styles.hbcuStack}>
+          <TrustedByVideo
+            src="/videos/hbcugo-platform.mp4"
+            ariaLabel="HBCU GO streaming experience across the platform"
+            honorReducedMotion
+          />
+          <Still
+            src="/images/Selected%20Works/HBCUgo/CTVInterfaceSystem.webp"
+            alt="HBCU GO connected TV search interface"
+            width={1920}
+            height={1080}
           />
         </div>
       </section>
 
-      <div className={styles.hbcuStack}>
-        <Still
-          src="/images/hbcu-go/HBCUgo_Final_Logo.webp"
-          alt="HBCU GO Sports logo, original mark beside a text refinement, developed by Ranger & Fox"
-          width={2560}
-          height={1227}
-        />
-      </div>
-
-      <section className={styles.hbcuSection} aria-labelledby="ford-heading">
-        <p className={styles.kicker}>Branded Entertainment</p>
-        <h2 id="ford-heading" className={`${styles.chapterTitle} ${styles.fordTitle}`}>
-          Ford X HBCUgo
+      <section className={styles.hbcuSection} aria-labelledby="ecosystem-heading">
+        <p className={styles.kicker}>Brand Ecosystem</p>
+        <h2 id="ecosystem-heading" className={styles.chapterTitle}>
+          A Connected Brand Experience.
         </h2>
-        <p className={styles.hbcuSubhead}>Accelerating Brilliance</p>
         <div className={styles.eraCopy}>
           <p>
-            A branded entertainment partnership celebrating HBCU culture, talent,
-            and storytelling.
+            A cohesive creative vision connecting entertainment, technology,
+            culture, and commercial partnerships across the HBCU GO ecosystem.
           </p>
+        </div>
+        <BrandEcosystem />
+      </section>
+
+      <section className={styles.hbcuSection} aria-labelledby="ford-heading">
+        <p className={styles.kicker}>Brand Partnerships</p>
+        <h2 id="ford-heading" className={`${styles.chapterTitle} ${styles.fordTitle}`}>
+          Culture Meets Commerce.
+        </h2>
+        <p className={styles.hbcuSubhead}>Ford × HBCU GO, Accelerating Brilliance</p>
+        <div className={styles.eraCopy}>
           <p>
-            Emmy Award Winner — Ford x HBCU GO, for the branded commercial and
-            narrative series.
+            Celebrating HBCU culture and talent through branded entertainment,
+            connecting cultural storytelling with meaningful commercial partnerships.
           </p>
+          <p>Emmy Award Winner — Ford × HBCU GO, Accelerating Brilliance.</p>
         </div>
         <div className={styles.youtube}>
           <iframe
             src="https://www.youtube-nocookie.com/embed/1m22K8_Cr84"
-            title="Ford X HBCUgo, Accelerating Brilliance trailer"
+            title="Ford X HBCU GO, Accelerating Brilliance trailer"
             allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
             loading="lazy"
@@ -241,9 +366,34 @@ export function HbcugoRelaunch() {
         </div>
       </section>
 
+      <section className={styles.hbcuSection} aria-labelledby="impact-heading">
+        <p className={styles.kicker}>Brand &amp; Business Impact</p>
+        <h2 id="impact-heading" className={styles.chapterTitle}>
+          Beyond the Brand.
+        </h2>
+        <div className={styles.hbcuMetrics}>
+          <article>
+            <p className={styles.hbcuMetricValue}>4×</p>
+            <p>
+              Monthly audience growth from 50K to 200K+ monthly active users during
+              platform expansion. An organizational outcome.
+            </p>
+          </article>
+          <article>
+            <p className={styles.hbcuMetricValue}>Multi-platform</p>
+            <p>Web, mobile and connected television.</p>
+          </article>
+          <article>
+            <p className={styles.hbcuMetricValue}>Emmy-winning</p>
+            <p>Contribution to Ford&apos;s Accelerating Brilliance campaign.</p>
+          </article>
+        </div>
+      </section>
+
       <Partnership
+        compact
         relatedHref="/projects/hbcu-go-football"
-        relatedLabel="Explore HBCUgo Football"
+        relatedLabel="Explore the Football Broadcast Experience"
       />
     </>
   );
@@ -272,14 +422,14 @@ export function HbcugoFootball() {
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            As Head of Product &amp; Design, I led the streaming experience and the
-            agency partnership behind the inaugural football broadcast.
+            As Head of Product, Design &amp; Content, I led the streaming experience
+            and the agency partnership behind the inaugural football broadcast.
           </p>
         </div>
         <div className={styles.brandIntro}>
           <div className={styles.brandRow}>
             <p>Role</p>
-            <p>Head of Product &amp; Design</p>
+            <p>Head of Product, Design &amp; Content</p>
           </div>
           <div className={styles.brandRow}>
             <p>Disciplines</p>
@@ -373,7 +523,7 @@ export function HbcugoFootball() {
 
       <Partnership
         relatedHref="/projects/hbcu-go"
-        relatedLabel="Explore HBCUgo Basketball"
+        relatedLabel="Explore HBCU GO"
       />
     </>
   );

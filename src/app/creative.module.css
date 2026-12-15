@@ -442,14 +442,17 @@
 
 .brandBleed {
   width: 100vw;
-  max-width: none;
+  max-width: 100vw;
   min-width: 0;
   margin-top: clamp(3rem, 6vw, 4.5rem);
   margin-bottom: clamp(3rem, 6vw, 4.5rem);
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   padding: 0;
+  overflow: clip;
+  border: 0;
   border-radius: 0;
+  box-shadow: none;
 }
 
 .brandBleed img {
@@ -1112,7 +1115,7 @@
 .showcaseTrack {
   display: flex;
   width: max-content;
-  animation: creativeShowcase 168s linear infinite;
+  animation: creativeShowcase 197.5s linear infinite;
   will-change: transform;
 }
 
@@ -1135,11 +1138,18 @@
   line-height: 0;
 }
 
-.showcaseLink img {
+.showcaseLink img,
+.showcaseLink video {
   display: block;
   height: 220px;
   width: auto;
   max-width: none;
+  border-radius: 0;
+}
+
+.showcaseLink video {
+  object-fit: contain;
+  background: transparent;
 }
 
 .showcaseLink:focus-visible {
@@ -1157,19 +1167,22 @@
 }
 
 @media (min-width: 700px) {
-  .showcaseLink img {
+  .showcaseLink img,
+  .showcaseLink video {
     height: 280px;
   }
 }
 
 @media (min-width: 1100px) {
-  .showcaseLink img {
+  .showcaseLink img,
+  .showcaseLink video {
     height: 360px;
   }
 }
 
 @media (min-width: 1440px) {
-  .showcaseLink img {
+  .showcaseLink img,
+  .showcaseLink video {
     height: 400px;
   }
 }
@@ -2222,11 +2235,73 @@
   border: 0;
 }
 
+.hbcuMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.75rem 3.5rem;
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.16);
+}
+
+.hbcuMetrics article {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+
+.hbcuMetricValue {
+  margin: 0;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.16);
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.6rem, 4.2vw, 4.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.hbcuMetrics article p:last-child {
+  margin: 0;
+  max-width: 28rem;
+  color: #2c2a26;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.creditLines {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 40rem;
+}
+
+.creditLines p {
+  margin: 0;
+  color: #161513;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
 .hbcuCredits {
   display: grid;
   gap: 0.75rem;
   max-width: 42rem;
   margin-top: 5.5rem;
+}
+
+@media (min-width: 901px) {
+  .hbcuMetricValue {
+    display: flex;
+    align-items: flex-end;
+    min-height: 3.1em;
+  }
+}
+
+@media (max-width: 900px) {
+  .hbcuMetrics {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
 }
 
 .hbcuCredits ul {
@@ -2245,6 +2320,13 @@
   color: #5e5a52;
   font-size: 0.85rem;
   line-height: 1.5;
+}
+
+.hbcuCredits .creditLines p {
+  margin: 0;
+  color: #161513;
+  font-size: 1.05rem;
+  line-height: 1.45;
 }
 
 .hbcuSection[id] {
@@ -3828,6 +3910,405 @@
 
   .packStrip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.seasonResults {
+  width: 100vw;
+  max-width: 100vw;
+  min-width: 0;
+  margin-top: clamp(4.5rem, 8vw, 6.5rem);
+  margin-right: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  padding: clamp(4.75rem, 9vw, 7.5rem) 0;
+  overflow: clip;
+  background: #17243c;
+  color: #f1e8d5;
+}
+
+.seasonResultsInner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(3rem, 7vw, 6.5rem);
+  align-items: end;
+  width: min(var(--max), 100%);
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+.seasonResultsEyebrow {
+  margin: 0 0 1.35rem;
+  color: #eecc6e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.seasonResultsTitle {
+  margin: 0;
+  max-width: 9ch;
+  color: #f1e8d5;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(3.1rem, 5.6vw, 5.1rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+
+.seasonResultsCopy {
+  margin: 1.75rem 0 0;
+  max-width: 28rem;
+  color: #f1e8d5;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+.seasonStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+  margin: 0;
+}
+
+.seasonStats div {
+  margin: 0;
+  padding: 0 0 1.85rem;
+}
+
+.seasonStats div:nth-child(n + 3) {
+  padding-top: 1.85rem;
+  border-top: 1px solid rgba(241, 232, 213, 0.28);
+}
+
+.seasonStats dt {
+  margin: 0;
+  color: #f1e8d5;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.35rem, 3.4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.seasonStats div:first-child dt {
+  color: #eecc6e;
+  font-size: clamp(4.4rem, 6.8vw, 6.4rem);
+}
+
+.seasonStats dd {
+  margin: 0.75rem 0 0;
+  max-width: 11rem;
+  color: #f1e8d5;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 800px) {
+  .seasonResultsInner {
+    grid-template-columns: 1fr;
+    gap: 3.25rem;
+  }
+
+  .seasonResultsTitle {
+    max-width: 12ch;
+  }
+}
+
+.flameFilm {
+  min-width: 0;
+}
+
+.flameFilm img,
+.flameFilm video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.campaignStill .flameMedia img,
+.campaignStill .flameMedia video {
+  aspect-ratio: 1400 / 320;
+  object-fit: contain;
+  background: #0c0c0c;
+}
+
+.flameControl {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5e5a52;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.flameControl:focus-visible {
+  outline: 2px solid #eecc6e;
+  outline-offset: 3px;
+}
+
+.flameSocial {
+  width: 100vw;
+  max-width: 100vw;
+  min-width: 0;
+  margin-top: clamp(4.5rem, 8vw, 6.5rem);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(4.75rem, 9vw, 7.5rem) 0;
+  background: #325596;
+  color: #f1e8d5;
+}
+
+.flameSocialInner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+  width: min(var(--max), 100%);
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+.flameSocialEyebrow {
+  margin: 0 0 1.35rem;
+  color: #eecc6e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.flameSocialTitle {
+  margin: 0;
+  max-width: 11ch;
+  color: #f1e8d5;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.8rem, 4.8vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+
+.flameSocialCopy {
+  margin: 1.5rem 0 0;
+  max-width: 28rem;
+  color: #f1e8d5;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+.flameReels {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(0.85rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+
+.flameReel {
+  flex: 1 1 0;
+  max-width: 250px;
+  margin: 0;
+  min-width: 0;
+}
+
+.flameReel:nth-child(2) {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.flameReel .flameMedia {
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: #070b14;
+  line-height: 0;
+}
+
+.flameReel .flameMedia img,
+.flameReel .flameMedia video {
+  aspect-ratio: 390 / 828;
+  object-fit: cover;
+  transform: scale(1.045);
+}
+
+.flameSocial .flameControl {
+  color: #eecc6e;
+}
+
+.flameReel figcaption {
+  margin: 0.9rem 0 0;
+}
+
+.flameReelMeta {
+  display: block;
+  color: #eecc6e;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.flameReelQuote {
+  display: block;
+  margin-top: 0.4rem;
+  color: #f1e8d5;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.flameResults {
+  width: 100vw;
+  max-width: 100vw;
+  min-width: 0;
+  margin-top: clamp(4.5rem, 8vw, 6.5rem);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(4.75rem, 9vw, 7.5rem) 0;
+  background: #222224;
+  color: #f1e8d5;
+}
+
+.flameResultsInner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: end;
+  width: min(var(--max), 100%);
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+.flameResultsEyebrow {
+  margin: 0 0 1.35rem;
+  color: #eecc6e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.flameResultsTitle {
+  margin: 0;
+  max-width: 12ch;
+  color: #f1e8d5;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.8rem, 4.8vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+
+.flameResultsCopy,
+.flameResultsNote {
+  margin: 1.5rem 0 0;
+  max-width: 32rem;
+  color: #f1e8d5;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+.flameResultsNote {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.flameStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+  margin: 0;
+}
+
+.flameStats div {
+  margin: 0;
+  padding: 0 0 1.75rem;
+}
+
+.flameStats div:nth-child(n + 3) {
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(241, 232, 213, 0.28);
+}
+
+.flameStats dt {
+  margin: 0;
+  color: #eecc6e;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.8rem, 4.6vw, 4.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.flameStats dd {
+  margin: 0.7rem 0 0;
+  max-width: 12rem;
+  color: #f1e8d5;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 800px) {
+  .flameSocialInner,
+  .flameResultsInner {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+
+  .flameSocialTitle {
+    max-width: 12ch;
+  }
+
+  .flameReel {
+    max-width: none;
+  }
+}
+
+.hbcuContinue {
+  margin: 0.25rem 0 0;
+}
+
+.ecosystemFrame {
+  margin-top: 1.75rem;
+}
+
+.ecosystemDesktop,
+.ecosystemMobile {
+  width: 100%;
+  height: auto;
+}
+
+.ecosystemDesktop {
+  display: block;
+}
+
+.ecosystemMobile {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .ecosystemDesktop {
+    display: none;
+  }
+
+  .ecosystemMobile {
+    display: block;
   }
 }
 

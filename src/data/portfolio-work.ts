@@ -17,7 +17,7 @@ export const portfolioWorkItems: PortfolioWorkItem[] = [
   },
   {
     slug: "hbcugo",
-    title: "HBCUgo.tv",
+    title: "HBCU GO",
     desc: "Streaming strategy, CTV experience design, and fan engagement systems for HBCU sports and culture.",
     image: "/images/Portfolio%20Cards/HBCUgoCOmputer_stilliano.webp",
     href: "/work/hbcugo",

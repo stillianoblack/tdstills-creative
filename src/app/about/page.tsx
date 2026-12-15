@@ -23,7 +23,7 @@ const roles = ["Creative Director", "Designer", "Founder", "Storyteller"] as con
 const collaborations = [
   { name: "Genius Sports", href: "/projects/genius-sports" },
   { name: "Cartoon Network", href: "/projects/cartoon-network" },
-  { name: "HBCUgo", href: "/projects/hbcu-go" },
+  { name: "HBCU GO", href: "/projects/hbcu-go" },
   { name: "Amira Learning", href: "/projects/amira-learning" },
   { name: "State Farm" },
 ] as const;

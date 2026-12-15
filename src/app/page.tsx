@@ -27,11 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  const catalog = listedProjects();
-  const basketball = catalog.find((project) => project.slug === "hbcu-go");
-  const selectedProjects = basketball
-    ? [basketball, ...catalog.filter((project) => project.slug !== "hbcu-go")]
-    : catalog;
+  const selectedProjects = listedProjects();
 
   return (
     <div className={`${styles.page} ${styles.home} ${home.canvas} ${condensed.variable}`}>

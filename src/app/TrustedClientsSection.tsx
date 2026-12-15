@@ -7,7 +7,7 @@ const trustedClients = [
   "State Farm",
   "DC Comics",
   "Amira Learning AI",
-  "HBCUgo",
+  "HBCU GO",
   "TBS",
   "Target",
   "Petro Canada",

@@ -80,7 +80,7 @@ export default function AboutPage() {
               <div className={`${about.frame} ${about.stillRight}`}>
                 <img
                   src="/images/caidens-courage/fashion/fashion_slider_2.webp"
-                  alt="Folded ivory and burgundy Caiden's Courage concept sweaters with embroidered gold C monograms. A brand extension concept, not an available product."
+                  alt="Folded ivory and burgundy Caiden's Courage sweaters with embroidered gold C monograms. Produced apparel."
                   width={2739}
                   height={1707}
                 />

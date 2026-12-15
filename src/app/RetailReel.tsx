@@ -24,13 +24,13 @@ const frames = [
   },
   {
     src: "/images/caidens-courage/retail/storefront_4@3x.webp",
-    alt: "Concept apparel display with embroidered sweaters on a rack and a table.",
+    alt: "Retail concept showing produced Courage sweaters on a rack and a table.",
     width: 2739,
     height: 1707,
   },
   {
     src: "/images/caidens-courage/retail/retail_kids_1.webp",
-    alt: "Concept Courage sweaters, plush companions, and character stickers arranged with children at a library table.",
+    alt: "Produced Courage sweaters with plush companions and character stickers, arranged with children at a library table.",
     width: 1920,
     height: 1084,
   },
@@ -42,13 +42,13 @@ const frames = [
   },
   {
     src: "/images/caidens-courage/retail/retail_kids_2.webp",
-    alt: "A child in a cream concept sweater holding a blue companion.",
+    alt: "A child in a produced cream Courage sweater holding a blue companion.",
     width: 1800,
     height: 1016,
   },
   {
     src: "/images/caidens-courage/retail/retail_kids_3.webp",
-    alt: "A child in a lilac concept sweater holding a purple companion.",
+    alt: "A child in a produced lilac Courage sweater holding a purple companion.",
     width: 1800,
     height: 1016,
   },
@@ -182,7 +182,7 @@ export function RetailReel() {
         ref={viewportRef}
         className={styles.retailViewport}
         tabIndex={0}
-        aria-label="Retail interiors, merchandise, and plush concepts"
+        aria-label="Retail interiors, produced Courage knitwear, and plush concepts"
       >
         <div className={styles.retailTrack}>
           <div className={styles.retailGroup}>{slides(false)}</div>

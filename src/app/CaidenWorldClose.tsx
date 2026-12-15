@@ -113,21 +113,34 @@ export function CaidenWorldClose() {
         </div>
       </section>
       <section className={styles.packSection} aria-labelledby="products-heading">
-        <p className={styles.b4Kicker}>Consumer Products &amp; Collectibles · Fashion &amp; Lifestyle</p>
+        <p className={styles.b4Kicker}>Apparel · Consumer Products · Brand Extension</p>
         <h2 id="products-heading" className={styles.chapterTitle}>
-          From the world into the hands.
+          Courage, Woven Into Everyday Life.
         </h2>
         <div className={styles.b4Copy}>
-          <p className={styles.b4Note}>
-            Apparel, collectibles, and lifestyle studies. These are design concepts,
-            not manufactured products.
+          <p>
+            Extending the world of Caiden&apos;s Courage into apparel through signature
+            knitwear, embroidered emblems, character-led graphics, and thoughtfully
+            crafted garments.
+          </p>
+          <p>
+            From creative direction and visual development to stakeholder approvals and
+            production partnerships, the collection brings the Courage identity into
+            everyday life through physical products that celebrate imagination,
+            individuality, and craftsmanship.
+          </p>
+          <p>
+            Four Focus Is Your Flame T-shirt designs followed that path into
+            production: graphic and apparel design, brand application, stakeholder
+            presentations, iterative refinement, and manufacturing with apparel
+            partners.
           </p>
         </div>
         <figure className={styles.fashionStack}>
           <img
             className={styles.conceptStill}
             src="/images/caidens-courage/photoslider/NewSlider/caiden_brand_sweater_3.webp"
-            alt="Concept knitwear studies: folded sweaters, an embroidered C, a Caiden's Courage neck label, and a character embroidered on navy. Not an available product."
+            alt="Produced Courage sweaters: folded knitwear, an embroidered C, a Caiden's Courage neck label, and a character embroidered on navy."
             width={1920}
             height={1080}
             loading="lazy"
@@ -136,13 +149,13 @@ export function CaidenWorldClose() {
           <img
             className={styles.conceptStill}
             src="/images/caidens-courage/fashion/fashion_slider_2.webp"
-            alt="Concept sweaters in cream and burgundy, with a close view of the embroidered Caiden's Courage mark and neck label."
+            alt="Produced Courage sweaters in cream and burgundy, with the embroidered Caiden's Courage mark and neck label."
             width={2739}
             height={1707}
             loading="lazy"
             decoding="async"
           />
-          <figcaption>COURAGE Lifestyle — Concept Collection, 2026.</figcaption>
+          <figcaption>COURAGE Lifestyle — Apparel Collection, 2026.</figcaption>
         </figure>
       </section>
       <section className={styles.packSection} aria-labelledby="retail-heading">
@@ -152,8 +165,9 @@ export function CaidenWorldClose() {
         </h2>
         <div className={styles.b4Copy}>
           <p>
-            A proposed flagship retail environment. The store and the merchandise
-            shown here are conceptual creative development, not an operating store.
+            A proposed flagship retail environment. The store is conceptual creative
+            development, not an operating store. The Courage sweaters shown in it are
+            produced apparel.
           </p>
         </div>
         <figure className={styles.retailSet}>
@@ -173,7 +187,7 @@ export function CaidenWorldClose() {
           <figcaption>Caiden&apos;s Courage — Flagship Retail Concept, 2026.</figcaption>
         </figure>
         <RetailReel />
-        <p className={styles.retailNote}>Merchandise and retail experience concepts</p>
+        <p className={styles.retailNote}>Retail experience concept, with produced Courage knitwear</p>
       </section>
       <section className={styles.packSection} aria-labelledby="packaging-heading">
         <p className={styles.b4Kicker}>Publishing &amp; Packaging</p>

@@ -1411,10 +1411,15 @@ export default function CaidensCourageCaseStudyPage() {
               The goal was to create a brand language kids could emotionally identify with — not
               just consume.
             </p>
+            <p className="case-body case-section-lead case-section-lead--muted">
+              Courage sweaters and four Focus Is Your Flame T-shirt designs were produced
+              with apparel partners, from graphic development and stakeholder review through
+              physical production.
+            </p>
             <figure className="case-caiden-media-figure case-caiden-media-figure--wide case-caiden-merch-mockup">
               <img
                 src={MERCH_MOCKUP}
-                alt="Caiden's Courage merchandise and culture mockups — campaign language as wearable identity"
+                alt="Caiden's Courage brand language across digital experiences and apparel, including Focus Is Your Flame garment graphics."
                 loading="lazy"
                 decoding="async"
                 width={1600}

@@ -215,7 +215,7 @@ export default async function ProjectPage({ params }: PageProps) {
               <figure>
                 <img
                   src="/images/caidens-courage/photoslider/NewSlider/caiden_brand_sweater_1.webp"
-                  alt="Caiden character poses on a navy textile, with the line Different Minds. Extraordinary Power. A brand concept, not an available product."
+                  alt="Caiden character poses on navy Courage knitwear, with the line Different Minds. Extraordinary Power."
                   width={1920}
                   height={1080}
                   loading="lazy"

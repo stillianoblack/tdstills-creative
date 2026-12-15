@@ -16,7 +16,7 @@ const YOUTUBE_POSTER = "/videos/caidens-courage/Caidenvale_youtube-poster.jpg";
 const slides = [
   {
     src: slideSrc("Purpleplushies.webp"),
-    alt: "A child in a lilac concept sweater holding a purple Caiden's Courage companion. A brand concept, not an available product.",
+    alt: "A child in a produced lilac Courage sweater holding a purple Caiden's Courage companion.",
     href: WORLD,
     width: 1920,
     height: 1080,
@@ -46,7 +46,7 @@ const slides = [
   },
   {
     src: slideSrc("caiden_brand_sweater_2.webp"),
-    alt: "A navy textile graphic with the line Different Minds. Extraordinary Power. and a Caiden badge. A brand concept, not an available product.",
+    alt: "Navy Courage knitwear with a Caiden badge and the line Different Minds. Extraordinary Power.",
     href: WORLD,
     width: 1920,
     height: 1080,
@@ -81,7 +81,7 @@ const slides = [
   },
   {
     src: slideSrc("caiden_brand_sweater_1.webp"),
-    alt: "Caiden character poses on a navy textile, with the line Different Minds. Extraordinary Power. A brand concept, not an available product.",
+    alt: "Caiden character poses on navy Courage knitwear, with the line Different Minds. Extraordinary Power.",
     href: WORLD,
     width: 1920,
     height: 1080,
@@ -102,14 +102,14 @@ const slides = [
   },
   {
     src: slideSrc("caiden_brand_sweater_3.webp"),
-    alt: "Concept knitwear studies: folded sweaters, an embroidered C, a Caiden's Courage neck label, and a character embroidered on navy. Not an available product.",
+    alt: "Produced Courage sweaters: folded knitwear, an embroidered C, a Caiden's Courage neck label, and a character embroidered on navy.",
     href: WORLD,
     width: 1920,
     height: 1080,
   },
   {
     src: slideSrc("socialcampaign.webp"),
-    alt: "Social campaign layouts for Caiden's Courage, including packaging and a concept Focus Is Your Flame shirt.",
+    alt: "Social campaign layouts for Caiden's Courage, including packaging and a produced Focus Is Your Flame T-shirt.",
     href: CAMPAIGNS,
     width: 1920,
     height: 1080,

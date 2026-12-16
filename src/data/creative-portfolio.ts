@@ -9,6 +9,7 @@ export const projectFilters = [
   "All Work",
   "Kids & Family Entertainment",
   "Creative Direction",
+  "Brand Strategy & GTM",
   "Campaigns & Storytelling",
   "Interactive & Product Design",
 ] as const;
@@ -19,6 +20,7 @@ export type ProjectCategory = Exclude<ProjectFilter, "All Work">;
 export const projectFilterHash: Record<ProjectFilter, string> = {
   "All Work": "all-work",
   "Creative Direction": "creative-direction",
+  "Brand Strategy & GTM": "brand-strategy-gtm",
   "Campaigns & Storytelling": "campaigns-storytelling",
   "Interactive & Product Design": "interactive-product-design",
   "Kids & Family Entertainment": "kids-family-entertainment",
@@ -388,8 +390,8 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage",
     title: "Caiden's Courage",
-    categories: ["Creative Direction", "Kids & Family Entertainment"],
-    label: "Original IP · Creative Direction · Brand Development · World-Building",
+    categories: ["Creative Direction", "Brand Strategy & GTM", "Kids & Family Entertainment"],
+    label: "Product Marketing · Creative Direction · Brand Development · World-Building",
     discipline: "Original IP",
     image: "/images/caidens-courage/hero/Courage_Brand_Hero%20copy.webp",
     imageAlt:
@@ -420,7 +422,12 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage-campaigns",
     title: "Caiden's Courage: Campaigns",
-    categories: ["Creative Direction", "Campaigns & Storytelling", "Kids & Family Entertainment"],
+    categories: [
+      "Creative Direction",
+      "Brand Strategy & GTM",
+      "Campaigns & Storytelling",
+      "Kids & Family Entertainment",
+    ],
     label: "Creative Direction · Integrated Campaigns · Brand Storytelling",
     discipline: "Creative Direction",
     cardLoop: "/videos/Caiden_Camp_Reel.mp4",
@@ -438,7 +445,12 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage-interactive",
     title: "Focus Flame Academy",
-    categories: ["Creative Direction", "Interactive & Product Design", "Kids & Family Entertainment"],
+    categories: [
+      "Creative Direction",
+      "Brand Strategy & GTM",
+      "Interactive & Product Design",
+      "Kids & Family Entertainment",
+    ],
     label: "Creative Technology · Interactive Design · EdTech",
     discipline: "Creative Technology",
     cardLoop: "/videos/FocusFlamecadmey_1.mp4",
@@ -540,7 +552,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "hbcu-go",
     title: "HBCU GO",
-    categories: ["Creative Direction", "Interactive & Product Design"],
+    categories: ["Creative Direction", "Brand Strategy & GTM", "Interactive & Product Design"],
     label: "Brand Evolution · Creative Direction · Digital Entertainment",
     discipline: "Creative Direction",
     image: "/images/hbcu-go/hbcugo_basketball_clip_02_poster.jpg",

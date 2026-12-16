@@ -208,6 +208,28 @@ export function B4Showcase() {
           />
         </div>
       </header>
+      <section className={styles.hbcuSection} aria-labelledby="ffa-position-heading">
+        <p className={styles.kicker}>Competitive Positioning</p>
+        <h2 id="ffa-position-heading" className={styles.chapterTitle}>
+          Where storytelling meets learning.
+        </h2>
+        <div className={styles.eraCopy}>
+          <p>
+            An original story world connecting publishing, interactive technology and
+            social-emotional learning.
+          </p>
+        </div>
+        <div className={styles.hbcuStack}>
+          <img
+            src="/images/caidens-courage/b4/focusflame_diagram.webp"
+            alt="Focus Flame Academy diagram connecting storytelling, technology, and education."
+            width={2400}
+            height={1350}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </section>
       <section className={styles.hbcuSection} aria-labelledby="mobile-courage">
         <p className={styles.kicker}>Mobile Experience</p>
         <h2 id="mobile-courage" className={styles.chapterTitle}>
@@ -410,6 +432,82 @@ export function B4Showcase() {
             decoding="async"
           />
         </div>
+      </section>
+      <section className={styles.hbcuSection} aria-labelledby="ffa-commercial-heading">
+        <p className={styles.kicker}>Commercial Strategy</p>
+        <h2 id="ffa-commercial-heading" className={styles.chapterTitle}>
+          From individual adoption to institutional scale.
+        </h2>
+        <div className={styles.ffaOffers}>
+          <article className={styles.ffaOffer}>
+            <img
+              src="/images/Portfolio%20Cards/Caidenscourage/CaidenBook.webp"
+              alt="An open Caiden's Courage graphic novel beside the published book."
+              width={5680}
+              height={3420}
+              loading="lazy"
+              decoding="async"
+            />
+            <h3>Family</h3>
+            <p className={styles.ffaIndex}>Consumer adoption</p>
+            <p>Graphic novels, companion workbooks and interactive learning experiences.</p>
+          </article>
+          <article className={styles.ffaOffer}>
+            <img
+              src="/images/caidens-courage/b4/action/B_4_interact_in_action.webp"
+              alt="Facilitator view of the B-4 guide, with camp progress, mission launch, and explorer status."
+              width={1728}
+              height={1117}
+              loading="lazy"
+              decoding="async"
+            />
+            <h3>Classroom</h3>
+            <p className={styles.ffaIndex}>Educator adoption</p>
+            <p>Structured curriculum, facilitator tools, assessments and classroom progress.</p>
+          </article>
+          <article className={styles.ffaOffer}>
+            <img
+              src="/images/caidens-courage/b4/action/B_4_interact_in_action_1.webp"
+              alt="Program insights with the explorer roster, baseline completion, and academy reporting."
+              width={1728}
+              height={1117}
+              loading="lazy"
+              decoding="async"
+            />
+            <h3>Institution</h3>
+            <p className={styles.ffaIndex}>Organizational expansion</p>
+            <p>School licensing, program implementation, onboarding and institutional reporting.</p>
+          </article>
+        </div>
+      </section>
+      <section className={styles.hbcuSection} aria-labelledby="ffa-roadmap-heading">
+        <p className={styles.kicker}>Go-to-Market Strategy</p>
+        <h2 id="ffa-roadmap-heading" className={styles.chapterTitle}>
+          From pilot to platform.
+        </h2>
+        <ol className={styles.ffaRoad}>
+          <li className={`${styles.ffaStage} ${styles.ffaStageCurrent}`} aria-current="step">
+            <p className={styles.ffaIndex}>01</p>
+            <h3>Pilot Validation</h3>
+            <p>School pilots, teacher feedback and baseline assessments.</p>
+            <p className={styles.ffaStatus}>Underway</p>
+          </li>
+          <li className={styles.ffaStage}>
+            <p className={styles.ffaIndex}>02</p>
+            <h3>Educator Adoption</h3>
+            <p>Curriculum delivery, classroom onboarding and facilitator tools.</p>
+          </li>
+          <li className={styles.ffaStage}>
+            <p className={styles.ffaIndex}>03</p>
+            <h3>Institutional Sales</h3>
+            <p>School partnerships, annual licensing and implementation.</p>
+          </li>
+          <li className={styles.ffaStage}>
+            <p className={styles.ffaIndex}>04</p>
+            <h3>Market Expansion</h3>
+            <p>School-level expansion, renewals and district opportunities.</p>
+          </li>
+        </ol>
       </section>
       <CaidenRelated current="/projects/caidens-courage-interactive" />
     </>

@@ -97,6 +97,81 @@ function Partnership({
   );
 }
 
+const AUDIENCE_SEGMENTS = [
+  {
+    id: "students",
+    title: "Students",
+    body: "Campus culture and representation.",
+  },
+  {
+    id: "alumni",
+    title: "Alumni",
+    body: "Community, connection and institutional pride.",
+  },
+  {
+    id: "fans",
+    title: "Sports Fans",
+    body: "Live sports and original entertainment.",
+  },
+  {
+    id: "advertisers",
+    title: "Advertisers",
+    body: "Culturally relevant advertising and sponsorship opportunities.",
+  },
+  {
+    id: "distribution",
+    title: "Distribution Partners",
+    body: "Differentiated programming and expanded audience reach.",
+  },
+] as const;
+
+const AUDIENCE_SPOKES = [
+  { id: "students", x1: 50, y1: 31, x2: 50, y2: 13 },
+  { id: "alumni", x1: 39, y1: 38, x2: 30, y2: 30 },
+  { id: "fans", x1: 61, y1: 38, x2: 70, y2: 30 },
+  { id: "advertisers", x1: 39, y1: 58, x2: 30, y2: 66 },
+  { id: "distribution", x1: 61, y1: 58, x2: 70, y2: 66 },
+] as const;
+
+function AudienceOrbit() {
+  return (
+    <figure className={styles.audienceOrbit} aria-label="HBCU GO audience ecosystem">
+      <svg
+        className={styles.audienceLines}
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        {AUDIENCE_SPOKES.map((spoke) => (
+          <line
+            key={spoke.id}
+            x1={spoke.x1}
+            y1={spoke.y1}
+            x2={spoke.x2}
+            y2={spoke.y2}
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+      </svg>
+      <img
+        className={styles.audienceHub}
+        src="/images/hbcu-go/hbcugo-logo.png"
+        alt="HBCU GO"
+        width={966}
+        height={658}
+      />
+      <ul>
+        {AUDIENCE_SEGMENTS.map((segment) => (
+          <li key={segment.id} className={styles.audienceNode} data-id={segment.id}>
+            <strong>{segment.title}</strong>
+            <span>{segment.body}</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
 export function HbcugoRelaunch() {
   return (
     <>
@@ -179,6 +254,20 @@ export function HbcugoRelaunch() {
             height={3354}
           />
         </div>
+      </section>
+
+      <section className={styles.hbcuSection} aria-labelledby="hbcu-audience-heading">
+        <p className={styles.kicker}>Audience Expansion Strategy</p>
+        <h2 id="hbcu-audience-heading" className={styles.chapterTitle}>
+          Beyond the campus.
+        </h2>
+        <div className={styles.eraCopy}>
+          <p>
+            Expanding HBCU GO into a connected sports, culture and entertainment
+            platform.
+          </p>
+        </div>
+        <AudienceOrbit />
       </section>
 
       <section className={styles.hbcuSection} aria-labelledby="transformation-heading">

@@ -9,7 +9,7 @@ const EXPRESSIONS = [
   "Brand Partnerships",
 ] as const;
 
-const MARK = "/images/hbcu-go/hbcugo-sports-mark.png";
+const MARK = "/images/hbcu-go/hbcugo-logo.png";
 
 type Node = {
   label: string;
@@ -83,7 +83,6 @@ function Diagram({
       style={{ fontFamily: "inherit" }}
       aria-label="HBCU GO at the center of broadcast, motion, marketing, streaming, digital products, and brand partnerships."
     >
-      <rect width={width} height={height} fill="#140818" />
       {rings.map((ring) => (
         <ellipse
           key={`${ring.rx}-${ring.ry}`}
@@ -94,7 +93,7 @@ function Diagram({
           fill="none"
           stroke={ring.gold ? "#e4c36a" : "#8a63c4"}
           strokeWidth={ring.gold ? 1.25 : 1}
-          opacity={ring.gold ? 0.7 : 0.45}
+          opacity={ring.gold ? 0.9 : 0.7}
         />
       ))}
       {nodes.map((node) => {
@@ -110,7 +109,7 @@ function Diagram({
             y2={node.y}
             stroke="#e4c36a"
             strokeWidth="1"
-            opacity="0.55"
+            opacity="0.9"
           />
         );
       })}
@@ -130,7 +129,7 @@ function Diagram({
           x={node.tx}
           y={node.ty}
           textAnchor={node.anchor}
-          fill="#f4efe6"
+          fill="#161513"
           fontSize={width > 800 ? 20 : 12}
           fontWeight="600"
           letterSpacing={width > 800 ? "0.12em" : "0.04em"}
@@ -146,7 +145,7 @@ function Diagram({
         x={width / 2}
         y={statementY}
         textAnchor="middle"
-        fill="#e4c36a"
+        fill="#161513"
         fontSize={width > 800 ? 18 : 13}
         fontWeight="600"
         letterSpacing={width > 800 ? "0.28em" : "0.16em"}
@@ -193,14 +192,14 @@ export function BrandEcosystem() {
         cx={800}
         cy={390}
         rings={[
-          { rx: 210, ry: 100 },
-          { rx: 340, ry: 165, gold: true },
+          { rx: 250, ry: 145 },
+          { rx: 360, ry: 190, gold: true },
           { rx: 500, ry: 235 },
         ]}
         nodes={desktop}
-        logo={{ x: 650, y: 292, width: 300, height: 204 }}
+        logo={{ x: 650, y: 288, width: 300, height: 204 }}
         statementY={848}
-        inner={150}
+        inner={210}
       />
       <Diagram
         className={styles.ecosystemMobile}
@@ -209,13 +208,13 @@ export function BrandEcosystem() {
         cx={250}
         cy={320}
         rings={[
-          { rx: 72, ry: 86 },
-          { rx: 132, ry: 202, gold: true },
+          { rx: 108, ry: 78 },
+          { rx: 150, ry: 210, gold: true },
         ]}
         nodes={mobile}
-        logo={{ x: 172, y: 268, width: 156, height: 106 }}
+        logo={{ x: 175, y: 269, width: 150, height: 102 }}
         statementY={710}
-        inner={78}
+        inner={108}
       />
     </div>
   );

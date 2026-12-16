@@ -80,9 +80,9 @@ export default function HomePage() {
         <div className={home.intro}>
           <p>
             Tarus D. Stills is a multidisciplinary creative director and creative
-            technologist working at the intersection of design, technology, and
-            storytelling. His work spans entertainment, sports, brand development,
-            interactive experiences, and original intellectual property.
+            technologist working at the intersection of brand strategy, storytelling
+            and product innovation. Building brands, launching experiences and
+            creating new opportunities for growth.
           </p>
           <a className={home.explore} href="#selected-projects">
             Explore selected work ↓

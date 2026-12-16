@@ -322,6 +322,49 @@ export function CaidenWorldClose() {
           decoding="async"
         />
       </figure>
+      <section className={styles.strategySection} aria-labelledby="caiden-architecture-heading">
+        <p className={styles.kicker}>Brand Strategy &amp; GTM</p>
+        <h2 id="caiden-architecture-heading" className={styles.chapterTitle}>
+          One world. Multiple expressions.
+        </h2>
+        <p className={styles.projectIntro}>
+          A unified brand architecture connecting storytelling, education and
+          consumer products through a shared mission, characters and visual identity.
+        </p>
+        <dl className={styles.editorialColumns}>
+          <div>
+            <dt>Publishing</dt>
+            <dd>Every adventure begins with one brave step.</dd>
+          </div>
+          <div>
+            <dt>Education</dt>
+            <dd>Focus is your flame.</dd>
+          </div>
+          <div>
+            <dt>Lifestyle</dt>
+            <dd>Wear your courage.</dd>
+          </div>
+        </dl>
+        <div className={styles.brandArchitecture}>
+          <p className={styles.archCompany}>The Focus Engine, LLC</p>
+          <span className={styles.archStem} aria-hidden="true" />
+          <p className={styles.archMaster}>Caiden&apos;s Courage — Master Brand</p>
+          <ol className={styles.archBranches}>
+            <li>
+              <strong>Publishing</strong>
+              <span>Graphic novels, companion books and storytelling</span>
+            </li>
+            <li>
+              <strong>Focus Flame Academy</strong>
+              <span>Interactive learning, curriculum and school partnerships</span>
+            </li>
+            <li>
+              <strong>Lifestyle &amp; Consumer Products</strong>
+              <span>Apparel, collectibles and branded merchandise</span>
+            </li>
+          </ol>
+        </div>
+      </section>
       <section className={styles.packSection} aria-labelledby="caiden-campaign-preview">
         <p className={styles.b4Kicker}>Campaigns</p>
         <h2 id="caiden-campaign-preview" className={styles.srOnly}>

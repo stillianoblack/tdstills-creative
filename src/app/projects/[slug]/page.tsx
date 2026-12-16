@@ -115,18 +115,8 @@ export default async function ProjectPage({ params }: PageProps) {
         <B4Showcase />
       ) : isCaiden ? (
         <header className={styles.brandOpening}>
-          <p className={styles.kicker}>Brand Development · Creative Direction · Original Entertainment IP</p>
+          <p className={styles.kicker}>Product Marketing · Creative Direction · Brand Development</p>
           <h1 className={styles.caidenTitle}>{project.title}</h1>
-          <p className={styles.projectIntro}>
-            Creating an original children&apos;s entertainment property that celebrates
-            different minds through character development, visual storytelling, publishing,
-            interactive technology, and immersive brand experiences.
-          </p>
-          <p className={styles.disciplineLine}>
-            Creative Director, Author &amp; Illustrator
-            <br />
-            Brand Strategy · Art Direction · Visual Identity · Character Development · Visual Storytelling · Consumer Experiences
-          </p>
           <div className={`${styles.brandHeroFrame} ${styles.tightHero}`}>
             <img
               src={project.image}
@@ -136,6 +126,33 @@ export default async function ProjectPage({ params }: PageProps) {
               fetchPriority="high"
             />
           </div>
+          <section className={styles.brandPositioning} aria-labelledby="caiden-positioning">
+            <p className={styles.kicker}>Brand Positioning</p>
+            <h2 id="caiden-positioning" className={styles.chapterTitle}>
+              Different Minds. Extraordinary Power.
+            </h2>
+            <p className={styles.projectIntro}>
+              A story-led children&apos;s brand that celebrates individuality and
+              builds confidence through imagination.
+            </p>
+            <dl className={styles.editorialColumns}>
+              <div>
+                <dt>Target Audience</dt>
+                <dd>Children ages 8–12, families and educators.</dd>
+              </div>
+              <div>
+                <dt>Brand Promise</dt>
+                <dd>Help children discover their strengths and embrace who they are.</dd>
+              </div>
+              <div>
+                <dt>Differentiation</dt>
+                <dd>
+                  Original characters, storytelling, learning experiences and
+                  lifestyle products within one connected world.
+                </dd>
+              </div>
+            </dl>
+          </section>
           <figure className={styles.emblemBanner}>
             <img
               src="/images/caidens-courage/brand-system/heritage_c_threaded.webp"

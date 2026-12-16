@@ -28,6 +28,15 @@ const collaborations = [
   { name: "State Farm" },
 ] as const;
 
+const leadershipCapabilities = [
+  "Creative Strategy",
+  "Brand Evolution",
+  "Agency Partnerships",
+  "Creative Operations",
+  "Team Leadership",
+  "Budget & Resource Management",
+] as const;
+
 const capabilities = [
   "Creative Direction",
   "Brand Strategy & Identity",
@@ -106,6 +115,38 @@ export default function AboutPage() {
               Worlds.
             </h1>
             <p>Design. Technology. Storytelling.</p>
+          </div>
+        </section>
+
+        <section className={about.philosophy} aria-labelledby="leadership-heading">
+          <div>
+            <p className={about.label}>Creative &amp; Business Leadership</p>
+            <h2 id="leadership-heading">From creative vision to business impact.</h2>
+          </div>
+          <div className={about.copy}>
+            <p>
+              My experience spans agency and in-house creative leadership,
+              entertainment, streaming technology, brand development, and consumer
+              products. I have led multidisciplinary creative initiatives, managed
+              multimillion-dollar budgets, and partnered with internal teams and
+              external agencies to deliver work that connects creative ambition with
+              business objectives.
+            </p>
+            <div className={`${styles.hbcuMetrics} ${styles.hbcuMetricsStack}`}>
+              <article>
+                <p className={styles.hbcuMetricValue}>$7.5M</p>
+                <p>Budget managed at HBCU GO</p>
+              </article>
+              <article>
+                <p className={styles.hbcuMetricValue}>$3M</p>
+                <p>Budget managed at Primal Screen</p>
+              </article>
+            </div>
+            <ul className={about.capabilities}>
+              {leadershipCapabilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
         </section>
 

@@ -130,6 +130,31 @@ export function CartoonNetworkStudy() {
         </div>
       </section>
 
+      <section className={styles.hbcuSection} aria-labelledby="primal-heading">
+        <p className={styles.kicker}>Agency</p>
+        <h2 id="primal-heading" className={styles.chapterTitle}>
+          Primal Screen
+        </h2>
+        <p className={styles.hbcuSubhead}>
+          Creative Production, Agency Operations &amp; Budget Management
+        </p>
+        <div className={styles.eraCopy}>
+          <p>
+            My agency experience at Primal Screen included creative production and
+            budget management within an entertainment-focused environment, bringing
+            creative work from development through delivery.
+          </p>
+          <p>
+            The $3M figure is the budget managed across that broader agency
+            experience. It is not the budget of this Cartoon Network campaign.
+          </p>
+        </div>
+        <div className={styles.hbcuMetricSolo}>
+          <p className={styles.hbcuMetricValue}>$3M</p>
+          <p className={styles.projectIntro}>Budget managed at Primal Screen.</p>
+        </div>
+      </section>
+
       <section className={styles.hbcuCredits} aria-label="Creative credits">
         <p className={styles.kicker}>Creative credits</p>
         <p>

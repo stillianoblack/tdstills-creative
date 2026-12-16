@@ -5,6 +5,33 @@ import { SocialStorytelling } from "./SocialStorytelling";
 import { caidenBrandTraction } from "@/data/caiden-traction";
 import styles from "./creative.module.css";
 
+function CampaignBrief({
+  insight,
+  strategy,
+  objective,
+}: {
+  insight: string;
+  strategy: string;
+  objective: string;
+}) {
+  return (
+    <dl className={styles.campaignBrief}>
+      <div>
+        <dt>Audience Insight</dt>
+        <dd>{insight}</dd>
+      </div>
+      <div>
+        <dt>Creative Strategy</dt>
+        <dd>{strategy}</dd>
+      </div>
+      <div>
+        <dt>Campaign Objective</dt>
+        <dd>{objective}</dd>
+      </div>
+    </dl>
+  );
+}
+
 export function CaidenCampaigns() {
   return (
     <>
@@ -29,6 +56,11 @@ export function CaidenCampaigns() {
         <div className={styles.eraCopy}>
           <p>Focus becomes a symbol of confidence: the flame a child already has.</p>
         </div>
+        <CampaignBrief
+          insight="Children are often asked to focus without being taught how to recognize and develop their own strengths."
+          strategy="Reframe focus as a personal superpower through character storytelling, apparel, digital experiences, and social content."
+          objective="Build brand awareness and encourage engagement with Focus Flame Academy."
+        />
         <div className={styles.hbcuStack}>
           <figure className={styles.campaignStill}>
             <MastheadFilm />
@@ -92,6 +124,11 @@ export function CaidenCampaigns() {
             animation, and out-of-home concepts.
           </p>
         </div>
+        <CampaignBrief
+          insight="Children deserve to see their differences reflected as strengths in the stories they experience."
+          strategy="Celebrate neurodiversity through empowering messaging, character-driven storytelling, and culturally relevant creative."
+          objective="Build an emotional connection with children, families, and educators."
+        />
         <div className={styles.hbcuStack}>
           <img
             src="/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign%20copy.webp"
@@ -160,6 +197,11 @@ export function CaidenCampaigns() {
             to be yourself.
           </p>
         </div>
+        <CampaignBrief
+          insight="Families seek meaningful gifts that create lasting memories and inspire children beyond the holiday season."
+          strategy="Position Caiden’s Courage as a premium holiday gifting experience through nostalgic storytelling, editorial photography, curated products, and branded packaging."
+          objective="Drive seasonal sales, product discovery, and brand affinity."
+        />
         <div className={styles.hbcuStack}>
           <img
             src="/images/caidens-courage/b4/campaigns/Seasonofcourage.webp"

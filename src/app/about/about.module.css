@@ -259,6 +259,12 @@
   gap: 1.9rem 2.25rem;
 }
 
+.copy .capabilities {
+  margin-top: 0.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem 1.5rem;
+}
+
 .capabilities li {
   color: #161513;
   font-family: var(--font-instrument-serif), Georgia, serif;
@@ -368,7 +374,8 @@
     max-width: none;
   }
 
-  .capabilities {
+  .capabilities,
+  .copy .capabilities {
     grid-template-columns: 1fr;
   }
 

@@ -145,16 +145,17 @@ export function HbcugoRelaunch() {
         </div>
       </section>
 
-      <section className={styles.hbcuSection} aria-labelledby="hbcu-era-heading">
-        <p className={styles.kicker}>Brand Evolution</p>
-        <h2 id="hbcu-era-heading" className={styles.chapterTitle}>
-          A New Era for HBCU GO.
+      <section className={styles.hbcuSection} aria-labelledby="hbcu-leadership-heading">
+        <p className={styles.kicker}>Creative Leadership &amp; Brand Evolution</p>
+        <h2 id="hbcu-leadership-heading" className={styles.chapterTitle}>
+          Leading a new era for HBCUgo.
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            The opportunity was to evolve HBCU GO into a cohesive sports and
-            entertainment experience that celebrates HBCU culture while connecting
-            audiences across broadcast, streaming, and digital platforms.
+            As Head of Product &amp; Design, I led creative partnerships, brand
+            evolution, and digital product development to expand HBCUgo&apos;s
+            sports and entertainment experience across broadcast, web, mobile, and
+            connected television.
           </p>
         </div>
       </section>
@@ -166,9 +167,8 @@ export function HbcugoRelaunch() {
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            An established cultural platform with an opportunity to evolve its
-            visual identity, content discovery, and digital entertainment
-            experience.
+            An established media brand with an opportunity to modernize its
+            identity, expand its audience, and evolve its digital experience.
           </p>
         </div>
         <div className={styles.hbcuStack}>
@@ -182,17 +182,37 @@ export function HbcugoRelaunch() {
       </section>
 
       <section className={styles.hbcuSection} aria-labelledby="transformation-heading">
-        <p className={styles.kicker}>The Transformation</p>
+        <p className={styles.kicker}>Brand Strategy &amp; Audience Growth</p>
         <h2 id="transformation-heading" className={styles.chapterTitle}>
-          A new vision for HBCU GO.
+          Built for the culture. Designed for growth.
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            Reimagining the digital experience through a unified visual language,
-            immersive content presentation, and a connected approach to sports and
-            entertainment.
+            Evolving HBCUgo into a connected sports and entertainment experience
+            that expands the reach of HBCU culture across broadcast and digital
+            platforms.
           </p>
         </div>
+        <dl className={styles.campaignBrief}>
+          <div>
+            <dt>Brand Opportunity</dt>
+            <dd>Modernize the brand while preserving its cultural identity.</dd>
+          </div>
+          <div>
+            <dt>Audience Strategy</dt>
+            <dd>
+              Connect students, alumni, and sports fans through relevant content
+              and accessible streaming experiences.
+            </dd>
+          </div>
+          <div>
+            <dt>Growth Strategy</dt>
+            <dd>
+              Expand reach through digital distribution, live sports, and
+              commercial partnerships.
+            </dd>
+          </div>
+        </dl>
         <div className={styles.hbcuStack}>
           <Still
             src="/images/Selected%20Works/HBCUgo/CulturalRelevance.webp"
@@ -373,6 +393,10 @@ export function HbcugoRelaunch() {
         </h2>
         <div className={styles.hbcuMetrics}>
           <article>
+            <p className={styles.hbcuMetricValue}>$7.5M</p>
+            <p>Budget managed across creative resources, production, and partnerships.</p>
+          </article>
+          <article>
             <p className={styles.hbcuMetricValue}>4×</p>
             <p>
               Monthly audience growth from 50K to 200K+ monthly active users during
@@ -390,6 +414,13 @@ export function HbcugoRelaunch() {
           <article>
             <p className={styles.hbcuMetricValue}>30+</p>
             <p>Cross-functional collaborators across product, design, engineering, content, and broadcast.</p>
+          </article>
+          <article>
+            <p className={styles.hbcuMetricValue}>29%</p>
+            <p>
+              Year-over-year growth attributed to The Culture Rebuild. Separate from
+              the 50K to 200K+ monthly active user range.
+            </p>
           </article>
         </div>
       </section>

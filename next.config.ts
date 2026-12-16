@@ -50,6 +50,9 @@ if (process.env.NODE_ENV === "production") {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The preview is opened at 127.0.0.1. Next treats that as a different host
+  // from localhost and will not start the client runtime, so videos never play.
+  allowedDevOrigins: ["127.0.0.1"],
   async headers() {
     return [
       {

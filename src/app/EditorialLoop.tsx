@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
 import styles from "./creative.module.css";
-import { playMuted, playWithSound, stopPreview, useHoverPlayback } from "./playback";
+import { useViewportFilm } from "./playback";
 
 type EditorialLoopProps = {
   src: string;
@@ -19,38 +18,11 @@ export function EditorialLoop({
   width,
   height,
 }: EditorialLoopProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const hovering = useRef(false);
-  const engaged = useRef(false);
-  const hoverOk = useHoverPlayback();
-  const [playing, setPlaying] = useState(false);
-
-  const endHover = () => {
-    hovering.current = false;
-    if (engaged.current) return;
-    const video = videoRef.current;
-    if (video) stopPreview(video);
-    setPlaying(false);
-  };
+  const { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual } =
+    useViewportFilm(src);
 
   return (
-    <div
-      className={styles.loopFrame}
-      onMouseOver={(event) => {
-        if (!hoverOk || engaged.current) return;
-        const from = event.relatedTarget;
-        if (from instanceof Node && event.currentTarget.contains(from)) return;
-        const video = videoRef.current;
-        if (!video) return;
-        hovering.current = true;
-        playMuted(video, src);
-      }}
-      onMouseOut={(event) => {
-        const next = event.relatedTarget;
-        if (next instanceof Node && event.currentTarget.contains(next)) return;
-        endHover();
-      }}
-    >
+    <div ref={rootRef} className={styles.loopFrame}>
       <div className={styles.stillFilm}>
         <img
           src={poster}
@@ -72,7 +44,7 @@ export function EditorialLoop({
           height={height}
           aria-hidden
           onPlay={(event) => {
-            if (!hovering.current && !engaged.current) {
+            if (!leader.current && !manual.current) {
               event.currentTarget.pause();
               return;
             }
@@ -84,24 +56,11 @@ export function EditorialLoop({
       <button
         type="button"
         className={styles.loopControl}
-        aria-label={playing && engaged.current ? `Pause ${label}` : `Play ${label}`}
-        aria-pressed={playing && engaged.current}
-        onClick={() => {
-          const video = videoRef.current;
-          if (!video) return;
-          if (playing && engaged.current) {
-            engaged.current = false;
-            hovering.current = false;
-            video.pause();
-            setPlaying(false);
-            return;
-          }
-          engaged.current = true;
-          hovering.current = false;
-          playWithSound(video, src);
-        }}
+        aria-label={playing ? `Pause ${label}` : `Play ${label}`}
+        aria-pressed={playing}
+        onClick={() => togglePlay(false)}
       >
-        {playing && engaged.current ? "Pause" : "Play"}
+        {playing ? "Pause" : "Play"}
       </button>
     </div>
   );

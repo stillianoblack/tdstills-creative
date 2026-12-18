@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import styles from "./creative.module.css";
-import { playMuted, stopPreview, useHoverPlayback } from "./playback";
+import { useMarqueeFilm, useReducedMotion } from "./playback";
 
 const SLIDER = "/images/caidens-courage/photoslider/NewSlider";
 const slideSrc = (file: string) => `${SLIDER}/${file.replace(/\.webp$/, "-1280.webp")}`;
@@ -137,36 +137,12 @@ function ShowcaseVideo({
   width: number;
   height: number;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const hovering = useRef(false);
-  const allowHover = useHoverPlayback();
+  const reduce = useReducedMotion();
+  const { rootRef, videoRef, active } = useMarqueeFilm(src, !reduce);
   const [playing, setPlaying] = useState(false);
 
-  const stop = () => {
-    hovering.current = false;
-    const video = videoRef.current;
-    if (video) stopPreview(video);
-    setPlaying(false);
-  };
-
   return (
-    <span
-      className={styles.showcaseMedia}
-      onMouseOver={(event) => {
-        if (!allowHover) return;
-        const from = event.relatedTarget;
-        if (from instanceof Node && event.currentTarget.contains(from)) return;
-        const video = videoRef.current;
-        if (!video) return;
-        hovering.current = true;
-        playMuted(video, src);
-      }}
-      onMouseOut={(event) => {
-        const next = event.relatedTarget;
-        if (next instanceof Node && event.currentTarget.contains(next)) return;
-        stop();
-      }}
-    >
+    <span ref={rootRef} className={styles.showcaseMedia}>
       <img
         src={poster}
         alt={label}
@@ -186,7 +162,7 @@ function ShowcaseVideo({
         height={height}
         aria-hidden
         onPlay={(event) => {
-          if (!hovering.current) {
+          if (!active.current) {
             event.currentTarget.pause();
             return;
           }

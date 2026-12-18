@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
 import styles from "./creative.module.css";
-import { playMuted, playWithSound, stopPreview, useHoverPlayback } from "./playback";
+import { useViewportFilm } from "./playback";
 
 type InlineFilmProps = {
   src: string;
@@ -10,43 +9,14 @@ type InlineFilmProps = {
   width: number;
   height: number;
   label: string;
-  /** Muted hover for the lightweight masthead. Larger reels stay click-to-play. */
-  allowHover?: boolean;
 };
 
-function InlineFilm({ src, poster, width, height, label, allowHover = false }: InlineFilmProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const hovering = useRef(false);
-  const engaged = useRef(false);
-  const hoverOk = useHoverPlayback();
-  const [playing, setPlaying] = useState(false);
-
-  const endHover = () => {
-    hovering.current = false;
-    if (engaged.current) return;
-    const video = videoRef.current;
-    if (video) stopPreview(video);
-    setPlaying(false);
-  };
+function InlineFilm({ src, poster, width, height, label }: InlineFilmProps) {
+  const { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual } =
+    useViewportFilm(src);
 
   return (
-    <div
-      className={styles.flameFilm}
-      onMouseOver={(event) => {
-        if (!allowHover || !hoverOk || engaged.current) return;
-        const from = event.relatedTarget;
-        if (from instanceof Node && event.currentTarget.contains(from)) return;
-        const video = videoRef.current;
-        if (!video) return;
-        hovering.current = true;
-        playMuted(video, src);
-      }}
-      onMouseOut={(event) => {
-        const next = event.relatedTarget;
-        if (next instanceof Node && event.currentTarget.contains(next)) return;
-        endHover();
-      }}
-    >
+    <div ref={rootRef} className={styles.flameFilm}>
       <div className={styles.flameMedia}>
         <div className={styles.stillFilm}>
           <img src={poster} alt="" width={width} height={height} decoding="async" />
@@ -62,7 +32,7 @@ function InlineFilm({ src, poster, width, height, label, allowHover = false }: I
             height={height}
             aria-label={label}
             onPlay={(event) => {
-              if (!hovering.current && !engaged.current) {
+              if (!leader.current && !manual.current) {
                 event.currentTarget.pause();
                 return;
               }
@@ -77,20 +47,7 @@ function InlineFilm({ src, poster, width, height, label, allowHover = false }: I
         className={styles.flameControl}
         aria-label={playing ? `Pause ${label}` : `Play ${label}`}
         aria-pressed={playing}
-        onClick={() => {
-          const video = videoRef.current;
-          if (!video) return;
-          if (playing && engaged.current) {
-            engaged.current = false;
-            hovering.current = false;
-            video.pause();
-            setPlaying(false);
-            return;
-          }
-          engaged.current = true;
-          hovering.current = false;
-          playWithSound(video, src);
-        }}
+        onClick={() => togglePlay(false)}
       >
         {playing ? "Pause" : "Play"}
       </button>
@@ -106,7 +63,6 @@ export function MastheadFilm() {
       width={1400}
       height={320}
       label="YouTube masthead for Caiden Vale and the Focus Flame, with the channel page and supporting thumbnails"
-      allowHover
     />
   );
 }

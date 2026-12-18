@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
 import styles from "./creative.module.css";
-import { playWithSound, posterFor } from "./playback";
+import { posterFor, useViewportFilm } from "./playback";
 
 const slides = [
   {
@@ -33,13 +32,12 @@ const slides = [
 ] as const;
 
 function StoryVideo({ src, label }: { src: string; label: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const engaged = useRef(false);
-  const [playing, setPlaying] = useState(false);
   const poster = posterFor(src);
+  const { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual } =
+    useViewportFilm(src);
 
   return (
-    <div className={styles.stillFilm}>
+    <div ref={rootRef} className={styles.stillFilm}>
       <img src={poster} alt={label} width={1080} height={1350} decoding="async" />
       <video
         ref={videoRef}
@@ -47,11 +45,18 @@ function StoryVideo({ src, label }: { src: string; label: string }) {
         poster={poster}
         playsInline
         loop
+        muted
         preload="none"
         width={1080}
         height={1350}
         aria-hidden
-        onPlay={() => setPlaying(true)}
+        onPlay={(event) => {
+          if (!leader.current && !manual.current) {
+            event.currentTarget.pause();
+            return;
+          }
+          setPlaying(true);
+        }}
         onPause={() => setPlaying(false)}
       />
       <button
@@ -59,18 +64,7 @@ function StoryVideo({ src, label }: { src: string; label: string }) {
         className={styles.loopControl}
         aria-label={playing ? `Pause ${label}` : `Play ${label}`}
         aria-pressed={playing}
-        onClick={() => {
-          const video = videoRef.current;
-          if (!video) return;
-          if (playing && engaged.current) {
-            engaged.current = false;
-            video.pause();
-            setPlaying(false);
-            return;
-          }
-          engaged.current = true;
-          playWithSound(video, src);
-        }}
+        onClick={() => togglePlay(false)}
       >
         {playing ? "Pause" : "Play"}
       </button>

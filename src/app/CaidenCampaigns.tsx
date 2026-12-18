@@ -1,6 +1,7 @@
 import { CaidenRelated } from "./CaidenRelated";
 import { CampaignExplore } from "./CampaignExplore";
 import { FlameSocial, MastheadFilm } from "./FocusFlameMotion";
+import { TrustedByVideo } from "./TrustedByVideo";
 import { SocialStorytelling } from "./SocialStorytelling";
 import { caidenBrandTraction } from "@/data/caiden-traction";
 import styles from "./creative.module.css";
@@ -158,17 +159,12 @@ export function CaidenCampaigns() {
           </figure>
         </div>
         <figure className={styles.campReel}>
-          <video
-            controls
-            playsInline
-            preload="none"
+          <TrustedByVideo
+            src="/videos/Caiden_Camp_Reel.mp4"
             poster="/images/caidens-courage/b4/Caiden_Camp_Reel_poster.jpg"
-            width={1920}
-            height={1080}
-            aria-label="Animated campaign film of Caiden and B-4 at camp."
-          >
-            <source src="/videos/Caiden_Camp_Reel.mp4" type="video/mp4" />
-          </video>
+            ariaLabel="Animated campaign film of Caiden and B-4 at camp."
+            frameRatio="16 / 9"
+          />
           <figcaption className={styles.filmCaption}>
             <span>Different Doesn&apos;t Mean Alone.</span>
             An animated awareness campaign celebrating different minds.

@@ -844,6 +844,14 @@
     aspect-ratio: 16 / 8;
   }
 
+  .uniform.grid .card:first-child {
+    grid-column: auto;
+  }
+
+  .uniform.grid .card:first-child .cardMedia {
+    aspect-ratio: 16 / 10;
+  }
+
   .disciplines {
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem 3rem;

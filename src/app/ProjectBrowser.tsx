@@ -28,11 +28,14 @@ export function ProjectBrowser({
   projects,
   syncHash = false,
   fullSlug = "caidens-courage",
+  uniform = false,
 }: {
   projects: readonly CreativeProject[];
   syncHash?: boolean;
   /** Slug that uses the full-bleed card treatment. Null keeps every card regular. */
   fullSlug?: string | null;
+  /** Projects index only. Every card shares one grid cell and one media ratio. */
+  uniform?: boolean;
 }) {
   const [filter, setFilter] = useState<ProjectFilter>("All Work");
   const visible = projectsForFilter(projects, filter);
@@ -112,7 +115,7 @@ export function ProjectBrowser({
         id="project-filter-grid"
         role="tabpanel"
         aria-labelledby={`project-filter-${projectFilters.indexOf(filter)}`}
-        className={styles.grid}
+        className={uniform ? `${styles.grid} ${styles.uniform}` : styles.grid}
         key={filter}
       >
         {visible.map((project) => (

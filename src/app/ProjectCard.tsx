@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./creative.module.css";
-import { playMuted, stopPreview, useHoverPlayback } from "./playback";
+import { lockAutoplay, playMuted, stopPreview, unlockAutoplay, useHoverPlayback } from "./playback";
 
 type ProjectCardProps = {
   href: string;
@@ -37,6 +37,7 @@ export function ProjectCard({
   film = false,
   restricted = false,
 }: ProjectCardProps) {
+  const lockId = useId();
   const videoRef = useRef<HTMLVideoElement>(null);
   const hovering = useRef(false);
   const allowHover = useHoverPlayback();
@@ -45,19 +46,22 @@ export function ProjectCard({
 
   useEffect(() => {
     return () => {
+      unlockAutoplay(lockId);
       const video = videoRef.current;
       if (video) stopPreview(video);
     };
-  }, []);
+  }, [lockId]);
 
   const start = () => {
     const video = videoRef.current;
     if (!video || !preview || !hovering.current || !allowHover) return;
+    lockAutoplay(lockId);
     playMuted(video, preview);
   };
 
   const stop = () => {
     hovering.current = false;
+    unlockAutoplay(lockId);
     const video = videoRef.current;
     if (video) stopPreview(video);
     setMotionOn(false);

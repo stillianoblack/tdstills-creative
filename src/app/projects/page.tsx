@@ -19,7 +19,7 @@ export default function ProjectsPage() {
           <p className={styles.kicker}>Projects</p>
           <h1>Selected work</h1>
         </header>
-        <ProjectBrowser projects={listedProjects()} />
+        <ProjectBrowser projects={listedProjects()} fullSlug={null} uniform />
       </div>
     </div>
   );

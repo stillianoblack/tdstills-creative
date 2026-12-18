@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import styles from "./page.module.css";
-import { playWithSound, posterFor } from "./playback";
+import { posterFor, useViewportFilm } from "./playback";
 
 type TrustedByVideoProps = {
   src: string;
@@ -10,7 +10,9 @@ type TrustedByVideoProps = {
   ariaLabel?: string;
   /** CSS aspect-ratio, used to reserve space before the file has metadata. */
   frameRatio?: string;
-  /** Kept so existing call sites stay stable. Playback is always click-to-play. */
+  /** Muted viewport playback. Case studies and the demo reel use this. */
+  autoplay?: boolean;
+  /** Kept so existing call sites stay stable. Reduced motion is always honored. */
   honorReducedMotion?: boolean;
 };
 
@@ -97,38 +99,12 @@ export function TrustedByVideo({
   poster,
   ariaLabel = "Product and experience demo reel",
   frameRatio,
+  autoplay = true,
 }: TrustedByVideoProps) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
+  const { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual } =
+    useViewportFilm(src, autoplay);
+  const [muted, setMuted] = useState(true);
   const posterSrc = poster ?? posterFor(src);
-
-  useEffect(() => {
-    const node = rootRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) videoRef.current?.pause();
-      },
-      { threshold: 0 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  const togglePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (video.getAttribute("src") && !video.paused) {
-      video.pause();
-      setPlaying(false);
-      return;
-    }
-
-    playWithSound(video, src, muted);
-  };
 
   const toggleFullscreen = () => {
     const node = rootRef.current;
@@ -166,14 +142,20 @@ export function TrustedByVideo({
         playsInline
         preload="none"
         aria-label={ariaLabel}
-        onPlay={() => setPlaying(true)}
+        onPlay={(event) => {
+          if (!leader.current && !manual.current) {
+            event.currentTarget.pause();
+            return;
+          }
+          setPlaying(true);
+        }}
         onPause={() => setPlaying(false)}
       />
       <div className={styles.trustedVideoControls}>
         <button
           type="button"
           className={styles.trustedVideoControl}
-          onClick={togglePlay}
+          onClick={() => togglePlay(muted)}
           aria-label={playing ? "Pause video" : "Play video"}
           aria-pressed={playing}
         >

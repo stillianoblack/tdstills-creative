@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import styles from "./creative.module.css";
+import { playMuted, playWithSound, stopPreview, useHoverPlayback } from "./playback";
 
 type EditorialLoopProps = {
   src: string;
@@ -17,74 +19,39 @@ export function EditorialLoop({
   width,
   height,
 }: EditorialLoopProps) {
-  const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [reduce, setReduce] = useState(false);
-  const [load, setLoad] = useState(false);
-  const [inView, setInView] = useState(false);
+  const hovering = useRef(false);
+  const engaged = useRef(false);
+  const hoverOk = useHoverPlayback();
+  const [playing, setPlaying] = useState(false);
 
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setReduce(media.matches);
-    apply();
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
-  }, []);
-
-  useEffect(() => {
-    const node = rootRef.current;
-    if (!node || reduce) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setLoad(true);
-        setInView(entry.isIntersecting);
-      },
-      { rootMargin: "240px 0px", threshold: 0.3 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [reduce]);
-
-  useEffect(() => {
+  const endHover = () => {
+    hovering.current = false;
+    if (engaged.current) return;
     const video = videoRef.current;
-    if (!video || !load || reduce) return;
-    if (inView) {
-      void video.play().catch(() => undefined);
-      return;
-    }
-    video.pause();
-  }, [inView, load, reduce]);
-
-  if (reduce) {
-    return (
-      <img
-        src={poster}
-        alt={label}
-        width={width}
-        height={height}
-        loading="lazy"
-        decoding="async"
-      />
-    );
-  }
+    if (video) stopPreview(video);
+    setPlaying(false);
+  };
 
   return (
-    <div ref={rootRef}>
-      {load ? (
-        <video
-          ref={videoRef}
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster={poster}
-          width={width}
-          height={height}
-          aria-label={label}
-        >
-          <source src={src} type="video/mp4" />
-        </video>
-      ) : (
+    <div
+      className={styles.loopFrame}
+      onMouseOver={(event) => {
+        if (!hoverOk || engaged.current) return;
+        const from = event.relatedTarget;
+        if (from instanceof Node && event.currentTarget.contains(from)) return;
+        const video = videoRef.current;
+        if (!video) return;
+        hovering.current = true;
+        playMuted(video, src);
+      }}
+      onMouseOut={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && event.currentTarget.contains(next)) return;
+        endHover();
+      }}
+    >
+      <div className={styles.stillFilm}>
         <img
           src={poster}
           alt={label}
@@ -93,7 +60,49 @@ export function EditorialLoop({
           loading="lazy"
           decoding="async"
         />
-      )}
+        <video
+          ref={videoRef}
+          className={playing ? styles.stillOn : undefined}
+          poster={poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          width={width}
+          height={height}
+          aria-hidden
+          onPlay={(event) => {
+            if (!hovering.current && !engaged.current) {
+              event.currentTarget.pause();
+              return;
+            }
+            setPlaying(true);
+          }}
+          onPause={() => setPlaying(false)}
+        />
+      </div>
+      <button
+        type="button"
+        className={styles.loopControl}
+        aria-label={playing && engaged.current ? `Pause ${label}` : `Play ${label}`}
+        aria-pressed={playing && engaged.current}
+        onClick={() => {
+          const video = videoRef.current;
+          if (!video) return;
+          if (playing && engaged.current) {
+            engaged.current = false;
+            hovering.current = false;
+            video.pause();
+            setPlaying(false);
+            return;
+          }
+          engaged.current = true;
+          hovering.current = false;
+          playWithSound(video, src);
+        }}
+      >
+        {playing && engaged.current ? "Pause" : "Play"}
+      </button>
     </div>
   );
 }

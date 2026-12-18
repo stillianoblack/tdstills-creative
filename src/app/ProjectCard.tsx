@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./creative.module.css";
+import { playMuted, stopPreview, useHoverPlayback } from "./playback";
 
 type ProjectCardProps = {
   href: string;
@@ -10,9 +11,9 @@ type ProjectCardProps = {
   imageAlt: string;
   title: string;
   label: string;
-  /** Short muted loop. Only the most visible card plays. */
+  /** Short muted loop. Played on hover when no separate preview exists. */
   loopSrc?: string;
-  /** Existing hover preview. Loaded only while the pointer is over the card. */
+  /** Existing hover preview. Loaded only while the pointer is over the image. */
   hoverSrc?: string;
   full?: boolean;
   /** Fit the whole preview inside the card. Used for Montage. */
@@ -22,24 +23,6 @@ type ProjectCardProps = {
   /** Restricted case study. Shows a lock and does not open a password prompt. */
   restricted?: boolean;
 };
-
-type Entry = { ratio: number; top: number };
-
-const entries = new Map<string, Entry>();
-const hoverOwners = new Set<string>();
-const subscribers = new Set<() => void>();
-const playing = new Set<string>();
-
-function publish() {
-  const ranked = [...entries.entries()]
-    .filter(([, entry]) => entry.ratio >= 0.45)
-    .sort((a, b) => a[1].top - b[1].top)
-    .slice(0, 2)
-    .map(([id]) => id);
-  playing.clear();
-  for (const id of ranked) playing.add(id);
-  subscribers.forEach((notify) => notify());
-}
 
 export function ProjectCard({
   href,
@@ -54,111 +37,38 @@ export function ProjectCard({
   film = false,
   restricted = false,
 }: ProjectCardProps) {
-  const id = useId();
-  const mediaRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [reduce, setReduce] = useState(true);
-  const [allowHover, setAllowHover] = useState(false);
-  const [inView, setInView] = useState(false);
-  const [hovering, setHovering] = useState(false);
+  const hovering = useRef(false);
+  const allowHover = useHoverPlayback();
   const [motionOn, setMotionOn] = useState(false);
-  const [hoverBlocked, setHoverBlocked] = useState(false);
+  const preview = hoverSrc || loopSrc;
 
   useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const update = () => {
-      setReduce(motion.matches);
-      setAllowHover(!motion.matches && fine.matches);
-    };
-    update();
-    motion.addEventListener("change", update);
-    fine.addEventListener("change", update);
     return () => {
-      motion.removeEventListener("change", update);
-      fine.removeEventListener("change", update);
+      const video = videoRef.current;
+      if (video) stopPreview(video);
     };
   }, []);
 
-  useEffect(() => {
-    const sync = () => {
-      setInView(playing.has(id));
-      setHoverBlocked(hoverOwners.size > 0);
-    };
-    subscribers.add(sync);
-    sync();
-    return () => {
-      subscribers.delete(sync);
-      entries.delete(id);
-      hoverOwners.delete(id);
-      publish();
-    };
-  }, [id]);
-
-  useEffect(() => {
-    if (reduce || !loopSrc) return;
-    const node = mediaRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        entries.set(id, {
-          ratio: entry.intersectionRatio,
-          top: entry.boundingClientRect.top,
-        });
-        publish();
-      },
-      { threshold: [0, 0.25, 0.6, 0.9] },
-    );
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      entries.delete(id);
-      publish();
-    };
-  }, [id, loopSrc, reduce]);
-
-  const hoverActive = hovering && allowHover && Boolean(hoverSrc);
-  const loopActive = Boolean(loopSrc) && inView && !hoverBlocked && !reduce;
-  const motionSrc = hoverActive ? hoverSrc : loopActive ? loopSrc : undefined;
-
-  useEffect(() => {
-    if (hoverActive) hoverOwners.add(id);
-    else hoverOwners.delete(id);
-    publish();
-    return () => {
-      hoverOwners.delete(id);
-    };
-  }, [hoverActive, id]);
-
-  useEffect(() => {
+  const start = () => {
     const video = videoRef.current;
-    if (!video) return;
-    if (!motionSrc) {
-      video.pause();
-      if (video.getAttribute("src")) {
-        video.removeAttribute("src");
-        video.load();
-      }
-      return;
-    }
-    if (video.getAttribute("src") !== motionSrc) {
-      video.src = motionSrc;
-    }
-    video.muted = true;
-    video.defaultMuted = true;
-    video.loop = true;
-    void video.play().catch(() => undefined);
-  }, [motionSrc]);
+    if (!video || !preview || !hovering.current || !allowHover) return;
+    playMuted(video, preview);
+  };
+
+  const stop = () => {
+    hovering.current = false;
+    const video = videoRef.current;
+    if (video) stopPreview(video);
+    setMotionOn(false);
+  };
 
   return (
     <Link
       href={href}
-      className={`${styles.card} ${loopSrc || hoverSrc ? styles.cardMotion : ""}`}
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
+      className={`${styles.card} ${preview ? styles.cardMotion : ""}`}
     >
       <div
-        ref={mediaRef}
         className={[
           styles.cardMedia,
           full ? styles.cardMediaFull : "",
@@ -167,17 +77,36 @@ export function ProjectCard({
         ]
           .filter(Boolean)
           .join(" ")}
+        onMouseOver={(event) => {
+          if (!allowHover) return;
+          const from = event.relatedTarget;
+          if (from instanceof Node && event.currentTarget.contains(from)) return;
+          hovering.current = true;
+          start();
+        }}
+        onMouseOut={(event) => {
+          const next = event.relatedTarget;
+          if (next instanceof Node && event.currentTarget.contains(next)) return;
+          stop();
+        }}
       >
         <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
-        {loopSrc || hoverSrc ? (
+        {preview ? (
           <video
             ref={videoRef}
             className={motionOn ? styles.motionOn : undefined}
             muted
             playsInline
+            loop
             preload="none"
             aria-hidden
-            onPlay={() => setMotionOn(true)}
+            onPlay={(event) => {
+              if (!hovering.current) {
+                event.currentTarget.pause();
+                return;
+              }
+              setMotionOn(true);
+            }}
             onPause={() => setMotionOn(false)}
             onEmptied={() => setMotionOn(false)}
           />

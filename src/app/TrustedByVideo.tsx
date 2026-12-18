@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./page.module.css";
+import { playWithSound, posterFor } from "./playback";
 
 type TrustedByVideoProps = {
   src: string;
@@ -9,7 +10,7 @@ type TrustedByVideoProps = {
   ariaLabel?: string;
   /** CSS aspect-ratio, used to reserve space before the file has metadata. */
   frameRatio?: string;
-  /** Skip autoplay when the visitor prefers reduced motion. Manual play still works. */
+  /** Kept so existing call sites stay stable. Playback is always click-to-play. */
   honorReducedMotion?: boolean;
 };
 
@@ -91,89 +92,42 @@ function IconUnmuted() {
   );
 }
 
-function prefersReducedMotion(enabled: boolean) {
-  return (
-    enabled && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
 export function TrustedByVideo({
   src,
   poster,
   ariaLabel = "Product and experience demo reel",
   frameRatio,
-  honorReducedMotion = false,
 }: TrustedByVideoProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
-  const [userPaused, setUserPaused] = useState(false);
-  const primedStill = useRef(false);
+  const [muted, setMuted] = useState(false);
+  const posterSrc = poster ?? posterFor(src);
 
   useEffect(() => {
     const node = rootRef.current;
-    if (!node) {
-      return;
-    }
-
+    if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-        }
-        setIsVisible(entry.isIntersecting);
+        if (!entry.isIntersecting) videoRef.current?.pause();
       },
-      { rootMargin: "240px 0px", threshold: 0.12 },
+      { threshold: 0 },
     );
-
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !shouldLoad) {
-      return;
-    }
-
-    if (prefersReducedMotion(honorReducedMotion)) {
-      if (!primedStill.current) {
-        primedStill.current = true;
-        video.preload = "auto";
-        video.load();
-      }
-      if (!isVisible) {
-        video.pause();
-      }
-      return;
-    }
-
-    if (isVisible && !userPaused) {
-      void video.play().catch(() => setPlaying(false));
-      return;
-    }
-
-    video.pause();
-  }, [honorReducedMotion, isVisible, shouldLoad, userPaused]);
-
   const togglePlay = () => {
     const video = videoRef.current;
-    if (!video) {
+    if (!video) return;
+
+    if (video.getAttribute("src") && !video.paused) {
+      video.pause();
+      setPlaying(false);
       return;
     }
 
-    if (video.paused) {
-      setUserPaused(false);
-      void video.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-      return;
-    }
-
-    video.pause();
-    setUserPaused(true);
-    setPlaying(false);
+    playWithSound(video, src, muted);
   };
 
   const toggleFullscreen = () => {
@@ -196,71 +150,53 @@ export function TrustedByVideo({
 
   return (
     <div ref={rootRef} className={styles.trustedVideoPlayer}>
-      {shouldLoad ? (
-        <video
-          ref={videoRef}
-          className={styles.trustedVideoMedia}
-          style={frameRatio ? { aspectRatio: frameRatio } : undefined}
-          poster={poster}
-          loop
-          muted={muted}
-          playsInline
-          preload="none"
-          aria-label={ariaLabel}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
+      <img
+        className={styles.trustedVideoMedia}
+        src={posterSrc}
+        alt=""
+        style={frameRatio ? { aspectRatio: frameRatio } : undefined}
+        decoding="async"
+      />
+      <video
+        ref={videoRef}
+        className={`${styles.trustedVideoMedia} ${playing ? styles.trustedVideoOn : ""}`}
+        poster={posterSrc}
+        loop
+        muted={muted}
+        playsInline
+        preload="none"
+        aria-label={ariaLabel}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <div className={styles.trustedVideoControls}>
+        <button
+          type="button"
+          className={styles.trustedVideoControl}
+          onClick={togglePlay}
+          aria-label={playing ? "Pause video" : "Play video"}
+          aria-pressed={playing}
         >
-          <source
-            src={src}
-            type={src.split("?")[0].toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4"}
-          />
-        </video>
-      ) : (
-        <div
-          className={styles.trustedVideoPlaceholder}
-          style={{
-            ...(frameRatio ? { aspectRatio: frameRatio } : {}),
-            ...(poster
-              ? {
-                  backgroundImage: `url(${poster})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }
-              : {}),
-          }}
-          aria-hidden
-        />
-      )}
-      {shouldLoad ? (
-        <div className={styles.trustedVideoControls}>
-          <button
-            type="button"
-            className={styles.trustedVideoControl}
-            onClick={togglePlay}
-            aria-label={playing ? "Pause video" : "Play video"}
-            aria-pressed={playing}
-          >
-            {playing ? <IconPause /> : <IconPlay />}
-          </button>
-          <button
-            type="button"
-            className={styles.trustedVideoControl}
-            onClick={toggleMute}
-            aria-label={muted ? "Unmute video" : "Mute video"}
-            aria-pressed={!muted}
-          >
-            {muted ? <IconMuted /> : <IconUnmuted />}
-          </button>
-          <button
-            type="button"
-            className={styles.trustedVideoControl}
-            onClick={toggleFullscreen}
-            aria-label="View fullscreen"
-          >
-            <IconFullscreen />
-          </button>
-        </div>
-      ) : null}
+          {playing ? <IconPause /> : <IconPlay />}
+        </button>
+        <button
+          type="button"
+          className={styles.trustedVideoControl}
+          onClick={toggleMute}
+          aria-label={muted ? "Unmute video" : "Mute video"}
+          aria-pressed={!muted}
+        >
+          {muted ? <IconMuted /> : <IconUnmuted />}
+        </button>
+        <button
+          type="button"
+          className={styles.trustedVideoControl}
+          onClick={toggleFullscreen}
+          aria-label="View fullscreen"
+        >
+          <IconFullscreen />
+        </button>
+      </div>
     </div>
   );
 }

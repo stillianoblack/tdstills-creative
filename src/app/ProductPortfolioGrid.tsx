@@ -73,10 +73,11 @@ function ProjectMediaCard({
       src={item.video}
       poster={item.poster}
       style={hasMediaStyle ? mediaStyle : undefined}
-      autoPlay
       loop
       muted
       playsInline
+      preload="none"
+      controls
       aria-label={item.label}
     >
       {item.video.endsWith(".mov") ? (

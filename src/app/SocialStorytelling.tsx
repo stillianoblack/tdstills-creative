@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./creative.module.css";
+import { playWithSound, posterFor } from "./playback";
 
 const slides = [
   {
@@ -31,55 +32,53 @@ const slides = [
   },
 ] as const;
 
-function StoryVideo({
-  src,
-  label,
-  reduceMotion,
-}: {
-  src: string;
-  label: string;
-  reduceMotion: boolean;
-}) {
+function StoryVideo({ src, label }: { src: string; label: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (reduceMotion) {
-      video.pause();
-      return;
-    }
-    void video.play().catch(() => {});
-  }, [reduceMotion]);
+  const engaged = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  const poster = posterFor(src);
 
   return (
-    <video
-      ref={videoRef}
-      src={src}
-      muted
-      playsInline
-      loop={!reduceMotion}
-      autoPlay={!reduceMotion}
-      controls={reduceMotion}
-      preload="metadata"
-      width={1080}
-      height={1350}
-      aria-label={label}
-    />
+    <div className={styles.stillFilm}>
+      <img src={poster} alt={label} width={1080} height={1350} decoding="async" />
+      <video
+        ref={videoRef}
+        className={playing ? styles.stillOn : undefined}
+        poster={poster}
+        playsInline
+        loop
+        preload="none"
+        width={1080}
+        height={1350}
+        aria-hidden
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <button
+        type="button"
+        className={styles.loopControl}
+        aria-label={playing ? `Pause ${label}` : `Play ${label}`}
+        aria-pressed={playing}
+        onClick={() => {
+          const video = videoRef.current;
+          if (!video) return;
+          if (playing && engaged.current) {
+            engaged.current = false;
+            video.pause();
+            setPlaying(false);
+            return;
+          }
+          engaged.current = true;
+          playWithSound(video, src);
+        }}
+      >
+        {playing ? "Pause" : "Play"}
+      </button>
+    </div>
   );
 }
 
 export function SocialStorytelling() {
-  const [reduceMotion, setReduceMotion] = useState(true);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setReduceMotion(media.matches);
-    apply();
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
-  }, []);
-
   return (
     <div className={styles.storyBlock}>
       <p className={styles.kicker}>Social Storytelling</p>
@@ -87,7 +86,7 @@ export function SocialStorytelling() {
       <div className={styles.storyGrid} role="list">
         {slides.map((slide) => (
           <figure key={slide.src} className={styles.storyCard} role="listitem">
-            <StoryVideo src={slide.src} label={slide.label} reduceMotion={reduceMotion} />
+            <StoryVideo src={slide.src} label={slide.label} />
             <figcaption>{slide.caption}</figcaption>
           </figure>
         ))}

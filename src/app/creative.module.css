@@ -1165,6 +1165,27 @@
   background: transparent;
 }
 
+.showcaseMedia {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+
+.showcaseLink .showcaseMedia video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.showcaseLink .showcaseMedia video.showcaseVideoOn {
+  opacity: 1;
+}
+
 .showcaseLink:focus-visible {
   outline: 2px solid #161513;
   outline-offset: -4px;
@@ -1207,6 +1228,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .showcaseLink .showcaseMedia video,
+  .stillFilm > video {
+    transition: none;
+  }
+
   .showcase:not([data-playing="true"]) .showcaseTrack {
     animation: none;
   }
@@ -1853,6 +1879,34 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.stillFilm {
+  position: relative;
+}
+
+.hbcuStack .stillFilm > video,
+.flameMedia .stillFilm > video,
+.storyCard .stillFilm > video,
+.loopFrame .stillFilm > video,
+.stillFilm > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.stillFilm > video.stillOn {
+  opacity: 1;
+}
+
+.flameReel .flameMedia .stillFilm > video {
+  object-fit: cover;
+  transform: scale(1.045);
 }
 
 .hbcuSection {
@@ -4246,6 +4300,19 @@
   aspect-ratio: 1400 / 320;
   object-fit: contain;
   background: #0c0c0c;
+}
+
+.campaignStill .flameMedia .stillFilm > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.campaignStill .flameMedia .stillFilm > video.stillOn {
+  opacity: 1;
 }
 
 .flameControl {

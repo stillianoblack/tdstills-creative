@@ -31,6 +31,14 @@ export function MediaGuard() {
       if (isMedia(event.target)) event.preventDefault();
     };
 
+    const onPlay = (event: Event) => {
+      const current = event.target;
+      if (!(current instanceof HTMLVideoElement)) return;
+      document.querySelectorAll("video").forEach((video) => {
+        if (video !== current && !video.paused) video.pause();
+      });
+    };
+
     protect(document.body);
     const observer = new MutationObserver((records) => {
       for (const record of records) {
@@ -42,11 +50,13 @@ export function MediaGuard() {
     observer.observe(document.body, { childList: true, subtree: true });
     document.addEventListener("contextmenu", onContextMenu);
     document.addEventListener("dragstart", onDragStart);
+    document.addEventListener("play", onPlay, true);
 
     return () => {
       observer.disconnect();
       document.removeEventListener("contextmenu", onContextMenu);
       document.removeEventListener("dragstart", onDragStart);
+      document.removeEventListener("play", onPlay, true);
     };
   }, []);
 

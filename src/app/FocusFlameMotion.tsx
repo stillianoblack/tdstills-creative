@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./creative.module.css";
+import { playMuted, playWithSound, stopPreview, useHoverPlayback } from "./playback";
 
 type InlineFilmProps = {
   src: string;
@@ -9,91 +10,86 @@ type InlineFilmProps = {
   width: number;
   height: number;
   label: string;
+  /** Muted hover for the lightweight masthead. Larger reels stay click-to-play. */
+  allowHover?: boolean;
 };
 
-function InlineFilm({ src, poster, width, height, label }: InlineFilmProps) {
-  const rootRef = useRef<HTMLDivElement>(null);
+function InlineFilm({ src, poster, width, height, label, allowHover = false }: InlineFilmProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const userPaused = useRef(false);
-  const userStarted = useRef(false);
-  const [inView, setInView] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(true);
+  const hovering = useRef(false);
+  const engaged = useRef(false);
+  const hoverOk = useHoverPlayback();
   const [playing, setPlaying] = useState(false);
 
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setReduceMotion(media.matches);
-    apply();
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
-  }, []);
-
-  useEffect(() => {
-    const node = rootRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.35 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
+  const endHover = () => {
+    hovering.current = false;
+    if (engaged.current) return;
     const video = videoRef.current;
-    if (!video || !inView) {
-      video?.pause();
-      return;
-    }
-    const shouldPlay = !userPaused.current && (!reduceMotion || userStarted.current);
-    if (!shouldPlay) {
-      video.pause();
-      return;
-    }
-    video.muted = true;
-    void video.play().catch(() => setPlaying(false));
-  }, [inView, reduceMotion]);
-
-  const media = inView ? (
-    <video
-      ref={videoRef}
-      src={src}
-      poster={poster}
-      muted
-      playsInline
-      loop={!reduceMotion}
-      preload="metadata"
-      width={width}
-      height={height}
-      aria-label={label}
-      onPlay={() => setPlaying(true)}
-      onPause={() => setPlaying(false)}
-    />
-  ) : (
-    <img src={poster} alt="" width={width} height={height} decoding="async" />
-  );
+    if (video) stopPreview(video);
+    setPlaying(false);
+  };
 
   return (
-    <div ref={rootRef} className={styles.flameFilm}>
-      <div className={styles.flameMedia}>{media}</div>
+    <div
+      className={styles.flameFilm}
+      onMouseOver={(event) => {
+        if (!allowHover || !hoverOk || engaged.current) return;
+        const from = event.relatedTarget;
+        if (from instanceof Node && event.currentTarget.contains(from)) return;
+        const video = videoRef.current;
+        if (!video) return;
+        hovering.current = true;
+        playMuted(video, src);
+      }}
+      onMouseOut={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && event.currentTarget.contains(next)) return;
+        endHover();
+      }}
+    >
+      <div className={styles.flameMedia}>
+        <div className={styles.stillFilm}>
+          <img src={poster} alt="" width={width} height={height} decoding="async" />
+          <video
+            ref={videoRef}
+            className={playing ? styles.stillOn : undefined}
+            poster={poster}
+            muted
+            playsInline
+            loop
+            preload="none"
+            width={width}
+            height={height}
+            aria-label={label}
+            onPlay={(event) => {
+              if (!hovering.current && !engaged.current) {
+                event.currentTarget.pause();
+                return;
+              }
+              setPlaying(true);
+            }}
+            onPause={() => setPlaying(false)}
+          />
+        </div>
+      </div>
       <button
         type="button"
         className={styles.flameControl}
         aria-label={playing ? `Pause ${label}` : `Play ${label}`}
         aria-pressed={playing}
         onClick={() => {
-          if (playing) {
-            userPaused.current = true;
-            userStarted.current = false;
-            videoRef.current?.pause();
-            return;
-          }
-          userPaused.current = false;
-          userStarted.current = true;
           const video = videoRef.current;
           if (!video) return;
-          video.muted = true;
-          void video.play().catch(() => setPlaying(false));
+          if (playing && engaged.current) {
+            engaged.current = false;
+            hovering.current = false;
+            video.pause();
+            setPlaying(false);
+            return;
+          }
+          engaged.current = true;
+          hovering.current = false;
+          playWithSound(video, src);
         }}
       >
         {playing ? "Pause" : "Play"}
@@ -110,6 +106,7 @@ export function MastheadFilm() {
       width={1400}
       height={320}
       label="YouTube masthead for Caiden Vale and the Focus Flame, with the channel page and supporting thumbnails"
+      allowHover
     />
   );
 }

@@ -184,7 +184,7 @@ export default async function ProjectPage({ params }: PageProps) {
             </h2>
             <figure className={styles.graphicPlate}>
               <img
-                src="/images/caidens-courage/brand-system/Caiden_brandsystem_cards.webp"
+                src="/images/caidens-courage/brand-system/Caiden_brandsystem_cards-display.webp"
                 alt="Eight-panel Caiden's Courage brand system, with classroom photographs, student artwork, and graphic language."
                 width={2880}
                 height={2035}
@@ -209,7 +209,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <div className={styles.sketchStack}>
               <figure>
                 <img
-                  src="/images/caidens-courage/sketches/Courage_Caiden.webp"
+                  src="/images/caidens-courage/sketches/Courage_Caiden-display.webp"
                   alt="Caiden character sketches and turnaround, with oversized courage lettering."
                   width={4048}
                   height={2276}
@@ -220,7 +220,7 @@ export default async function ProjectPage({ params }: PageProps) {
               </figure>
               <figure>
                 <img
-                  src="/images/caidens-courage/sketches/curiosity_Miranda.webp"
+                  src="/images/caidens-courage/sketches/curiosity_Miranda-display.webp"
                   alt="Miranda character sketches and turnaround, with oversized curiosity lettering."
                   width={4048}
                   height={2276}
@@ -245,7 +245,7 @@ export default async function ProjectPage({ params }: PageProps) {
         </header>
       ) : (
         <header className={styles.projectHero}>
-          <p className={styles.kicker}>{project.label}</p>
+          <p className={styles.kicker}>{project.eyebrow ?? project.label}</p>
           <h1>{project.title}</h1>
           {project.disciplines ? (
             <p className={styles.disciplineLine}>{project.disciplines.join(" · ")}</p>
@@ -324,7 +324,32 @@ export default async function ProjectPage({ params }: PageProps) {
           )}
         </header>
       )}
-        {isHbcu || isCartoon || isMontage || isGenius || isFox || isCaidenCampaigns || isCaidenInteractive ? null : <div className={styles.projectBody}>
+        {project.boards ? (
+          <div className={styles.projectBody}>
+            <div className={styles.galleryStacked}>
+              {project.gallery.map((image, index) => (
+                <div key={image.src} className={styles.frame}>
+                  <img
+                    src={image.src}
+                    srcSet={image.srcSet}
+                    sizes={image.sizes}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : undefined}
+                    decoding="async"
+                  />
+                </div>
+              ))}
+            </div>
+            <p>
+              <Link className={styles.textLink} href="/projects">
+                All projects
+              </Link>
+            </p>
+          </div>
+        ) : isHbcu || isCartoon || isMontage || isGenius || isFox || isCaidenCampaigns || isCaidenInteractive ? null : <div className={styles.projectBody}>
           {isAmira ? <AmiraPlay /> : null}
           {isCaiden && showOriginSketches ? (
             <section className={styles.originSection} aria-labelledby="origin-heading">

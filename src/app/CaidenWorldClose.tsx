@@ -95,7 +95,7 @@ export function CaidenWorldClose() {
             decoding="async"
           />
           <img
-            src="/images/caidens-courage/digital/PhoneScreens_CC.webp"
+            src="/images/caidens-courage/digital/PhoneScreens_CC-display.webp"
             alt="Four Caiden's Courage phone screens: kids' characters, a feelings question, this week's challenge, and the Courage portal."
             width={5414}
             height={3044}
@@ -103,7 +103,7 @@ export function CaidenWorldClose() {
             decoding="async"
           />
           <img
-            src="/images/caidens-courage/digital/desktopScreens_CC.jpg"
+            src="/images/caidens-courage/digital/desktopScreens_CC-display.webp"
             alt="The Caiden's Courage desktop adventure map, Finding Your Voice, shown in a browser window."
             width={5414}
             height={3044}
@@ -157,6 +157,24 @@ export function CaidenWorldClose() {
           />
           <figcaption>COURAGE Lifestyle — Apparel Collection, 2026.</figcaption>
         </figure>
+        <figure className={styles.fashionStack}>
+          <img
+            className={styles.conceptStill}
+            src="/images/cour-heritage/coursneakers_signature.webp"
+            srcSet="/images/cour-heritage/coursneakers_signature-800.webp 800w, /images/cour-heritage/coursneakers_signature.webp 1354w, /images/cour-heritage/coursneakers_signature-2432.webp 2432w"
+            sizes="(min-width: 800px) 1216px, calc(100vw - 32px)"
+            alt="COUR Heritage 01 signature edition in powder blue."
+            width={2432}
+            height={1367}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <p>
+          <Link className={styles.textLink} href="/projects/cour-heritage-01">
+            Explore COUR Heritage 01 →
+          </Link>
+        </p>
       </section>
       <section className={styles.packSection} aria-labelledby="retail-heading">
         <p className={styles.b4Kicker}>Retail Strategy &amp; Visual Merchandising</p>

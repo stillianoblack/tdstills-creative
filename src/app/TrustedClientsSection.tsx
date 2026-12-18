@@ -47,7 +47,10 @@ export function TrustedClientsSection({
         <div className={styles.trustedSplit} aria-label="Demo reel and clients">
           <div className={styles.trustedSplitLeft}>
             <div className={styles.trustedVideo}>
-              <TrustedByVideo src="/videos/demo_2026_1.mp4" />
+              <TrustedByVideo
+                src="/videos/demo_2026_1-web.mp4"
+                poster="/videos/demo_2026_1-poster.jpg"
+              />
             </div>
           </div>
           <div className={styles.trustedSplitRight} aria-label="Client list">

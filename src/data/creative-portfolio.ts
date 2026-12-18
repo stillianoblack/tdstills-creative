@@ -12,6 +12,7 @@ export const projectFilters = [
   "Brand Strategy & GTM",
   "Campaigns & Storytelling",
   "Interactive & Product Design",
+  "Apparel",
 ] as const;
 
 export type ProjectFilter = (typeof projectFilters)[number];
@@ -24,6 +25,7 @@ export const projectFilterHash: Record<ProjectFilter, string> = {
   "Campaigns & Storytelling": "campaigns-storytelling",
   "Interactive & Product Design": "interactive-product-design",
   "Kids & Family Entertainment": "kids-family-entertainment",
+  Apparel: "apparel",
 };
 
 const kidsFamilyOrder = [
@@ -64,7 +66,14 @@ export type CreativeProject = {
   approach: string;
   execution: string;
   recognition?: string;
-  gallery: Array<{ src: string; alt: string }>;
+  gallery: Array<{
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+    srcSet?: string;
+    sizes?: string;
+  }>;
   /**
    * Hidden from the homepage and projects index.
    * Unpublished projects also redirect their public URL to the portfolio listing.
@@ -87,6 +96,10 @@ export type CreativeProject = {
   credit?: string;
   /** Short editorial line under the project header. */
   lead?: string;
+  /** Case-study eyebrow when it differs from the homepage card descriptor. */
+  eyebrow?: string;
+  /** Presentation boards carry the copy. Skip the narrative sections. */
+  boards?: boolean;
   intro?: readonly string[];
   chapters?: readonly {
     video: string;
@@ -142,13 +155,26 @@ export const creativeCapabilities = [
   },
 ] as const;
 
+const COUR_BOARD_SIZES = "(min-width: 800px) 1216px, calc(100vw - 32px)";
+
+function courBoard(file: string, alt: string) {
+  return {
+    src: `/images/cour-heritage/${file}.webp`,
+    srcSet: `/images/cour-heritage/${file}-800.webp 800w, /images/cour-heritage/${file}.webp 1354w, /images/cour-heritage/${file}-2432.webp 2432w`,
+    sizes: COUR_BOARD_SIZES,
+    width: 2432,
+    height: 1367,
+    alt,
+  };
+}
+
 export const creativeProjects: CreativeProject[] = [
   {
     slug: "genius-sports",
     title: "Genius Sports",
     categories: ["Creative Direction", "Interactive & Product Design"],
     label: "Fan Engagement + Genius IQ",
-    previewVideo: "/videos/2025_augmentation_showcase_reel_v1%20(1080p).mp4",
+    previewVideo: "/videos/genius-hover-preview.mp4",
     cardLoop: "/videos/GIQ-Machine-Learning.webm",
     discipline: "Motion & Interaction",
     image: "/images/genius-sports/GIQ-Machine-Learning-poster.jpg",
@@ -390,7 +416,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage",
     title: "Caiden's Courage",
-    categories: ["Creative Direction", "Brand Strategy & GTM", "Kids & Family Entertainment"],
+    categories: ["Creative Direction", "Brand Strategy & GTM", "Kids & Family Entertainment", "Apparel"],
     label: "Product Marketing · Creative Direction · Brand Development · World-Building",
     discipline: "Original IP",
     image: "/images/caidens-courage/hero/Courage_Brand_Hero%20copy.webp",
@@ -430,7 +456,7 @@ export const creativeProjects: CreativeProject[] = [
     ],
     label: "Creative Direction · Integrated Campaigns · Brand Storytelling",
     discipline: "Creative Direction",
-    cardLoop: "/videos/Caiden_Camp_Reel.mp4",
+    cardLoop: "/videos/Caiden_Camp_Reel-card.mp4",
     image: "/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign%20copy.webp",
     imageAlt: "Different Minds. Extraordinary Power. campaign composition.",
     overview:
@@ -453,7 +479,7 @@ export const creativeProjects: CreativeProject[] = [
     ],
     label: "Creative Technology · Interactive Design · EdTech",
     discipline: "Creative Technology",
-    cardLoop: "/videos/FocusFlamecadmey_1.mp4",
+    cardLoop: "/videos/FocusFlamecadmey_1-card.mp4",
     image: "/images/caidens-courage/b4/action/B_4_interact_in_action.webp",
     imageAlt: "B-4 interactive guide inside the learning experience.",
     overview:
@@ -491,7 +517,7 @@ export const creativeProjects: CreativeProject[] = [
     categories: ["Creative Direction", "Interactive & Product Design"],
     label: "Creative Technology",
     discipline: "Creative Technology",
-    cardLoop: "/videos/montage-creator-epg.mp4",
+    cardLoop: "/videos/montage-creator-epg-card.mp4",
     image: "/images/Selected%20Works/MontageCMS/4MontageCMS_header.webp",
     imageAlt: "Montage creator platform",
     overview:
@@ -603,6 +629,49 @@ export const creativeProjects: CreativeProject[] = [
     execution: "",
     gallery: [],
   },
+  {
+    slug: "cour-heritage-01",
+    title: "COUR Heritage 01",
+    categories: ["Apparel"],
+    label: "Footwear Design · Apparel · Creative Direction",
+    eyebrow: "Footwear Design · Apparel · Brand Development",
+    discipline: "Creative Direction",
+    boards: true,
+    showHeaderStill: false,
+    image: "/images/cour-heritage/coursneakers_breath_of_life.webp",
+    imageAlt: "COUR Heritage 01 Breath of Life mixed-textile edition.",
+    overview: "COUR Heritage 01 footwear collection.",
+    challenge: "",
+    role: "",
+    approach: "",
+    execution: "",
+    gallery: [
+      courBoard(
+        "coursneakers_signature",
+        "COUR Heritage 01 signature edition in powder blue.",
+      ),
+      courBoard(
+        "coursneakers_sketch",
+        "Hand-drawn COUR Heritage 01 sketches.",
+      ),
+      courBoard(
+        "coursneakers_breath_of_life",
+        "COUR Heritage 01 Breath of Life mixed-textile edition.",
+      ),
+      courBoard(
+        "coursneakers_craftsmanship",
+        "COUR Heritage 01 material and construction details.",
+      ),
+      courBoard(
+        "coursneakers_fabric_perspective",
+        "COUR Heritage 01 Breath of Life, shown from multiple perspectives.",
+      ),
+      courBoard(
+        "coursneakers_ember_forrest",
+        "COUR Heritage 01 Ember Forest textile edition.",
+      ),
+    ],
+  },
 ];
 
 export const creativeDisciplineOrder: CreativeDiscipline[] = [
@@ -624,6 +693,7 @@ const creativeListingOrder = [
   "streaming-experience",
   "film",
   "montage",
+  "cour-heritage-01",
 ] as const;
 
 export function listedProjects() {

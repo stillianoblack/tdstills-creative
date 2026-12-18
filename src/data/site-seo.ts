@@ -70,6 +70,7 @@ export const SITEMAP_PATHS = [
   "/projects/caidens-courage-interactive",
   "/projects/montage",
   "/projects/film",
+  "/projects/cour-heritage-01",
   "/projects/hbcu-go",
   "/projects/hbcu-go-football",
   "/about",

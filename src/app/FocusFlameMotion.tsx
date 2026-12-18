@@ -105,7 +105,7 @@ function InlineFilm({ src, poster, width, height, label }: InlineFilmProps) {
 export function MastheadFilm() {
   return (
     <InlineFilm
-      src="/videos/caidens-courage/Caidenvale_youtube.mp4"
+      src="/videos/caidens-courage/Caidenvale_youtube-web.mp4"
       poster="/videos/caidens-courage/Caidenvale_youtube-poster.jpg"
       width={1400}
       height={320}

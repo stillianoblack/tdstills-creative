@@ -5,6 +5,7 @@ import styles from "./page.module.css";
 
 type TrustedByVideoProps = {
   src: string;
+  poster?: string;
   ariaLabel?: string;
   /** CSS aspect-ratio, used to reserve space before the file has metadata. */
   frameRatio?: string;
@@ -98,6 +99,7 @@ function prefersReducedMotion(enabled: boolean) {
 
 export function TrustedByVideo({
   src,
+  poster,
   ariaLabel = "Product and experience demo reel",
   frameRatio,
   honorReducedMotion = false,
@@ -199,6 +201,7 @@ export function TrustedByVideo({
           ref={videoRef}
           className={styles.trustedVideoMedia}
           style={frameRatio ? { aspectRatio: frameRatio } : undefined}
+          poster={poster}
           loop
           muted={muted}
           playsInline
@@ -215,7 +218,16 @@ export function TrustedByVideo({
       ) : (
         <div
           className={styles.trustedVideoPlaceholder}
-          style={frameRatio ? { aspectRatio: frameRatio } : undefined}
+          style={{
+            ...(frameRatio ? { aspectRatio: frameRatio } : {}),
+            ...(poster
+              ? {
+                  backgroundImage: `url(${poster})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }
+              : {}),
+          }}
           aria-hidden
         />
       )}

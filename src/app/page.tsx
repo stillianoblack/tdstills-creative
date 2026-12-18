@@ -94,7 +94,11 @@ export default function HomePage() {
 
       <section className={`${styles.reel} ${styles.wrap}`} aria-label="Demo reel">
         <div className={styles.reelFrame}>
-          <TrustedByVideo src="/videos/demo_2026_1.mp4" ariaLabel="Demo reel" />
+          <TrustedByVideo
+            src="/videos/demo_2026_1-web.mp4"
+            poster="/videos/demo_2026_1-poster.jpg"
+            ariaLabel="Demo reel"
+          />
         </div>
         <p className={home.caption}>
           A selection of work across entertainment, sports, technology, and original

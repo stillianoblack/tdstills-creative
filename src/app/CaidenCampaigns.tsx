@@ -67,7 +67,7 @@ export function CaidenCampaigns() {
             <figcaption>YouTube Masthead · Motion Advertising</figcaption>
           </figure>
           <img
-            src="/images/caidens-courage/b4/campaigns/focusisyourflame_campaign.webp"
+            src="/images/caidens-courage/b4/campaigns/focusisyourflame_campaign-display.webp"
             alt="Focus Is Your Flame integrated campaign on a cinematic ground, with the desktop experience, mobile experience, and email marketing."
             width={5184}
             height={3612}

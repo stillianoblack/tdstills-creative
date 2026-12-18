@@ -10,7 +10,7 @@ const WORLD = "/projects/caidens-courage";
 const CAMPAIGNS = "/projects/caidens-courage-campaigns";
 const INTERACTIVE = "/projects/caidens-courage-interactive";
 
-const YOUTUBE = "/videos/caidens-courage/Caidenvale_youtube.mp4";
+const YOUTUBE = "/videos/caidens-courage/Caidenvale_youtube-web.mp4";
 const YOUTUBE_POSTER = "/videos/caidens-courage/Caidenvale_youtube-poster.jpg";
 
 const slides = [
@@ -130,6 +130,8 @@ function ShowcaseVideo({
   width,
   height,
   active,
+  stream,
+  onStream,
 }: {
   src: string;
   poster: string;
@@ -137,19 +139,21 @@ function ShowcaseVideo({
   width: number;
   height: number;
   active: boolean;
+  /** Painted from the primary video so the looping copy does not download or decode again. */
+  stream?: MediaStream | null;
+  onStream?: (stream: MediaStream) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-    if (!active) {
-      video.pause();
-      return;
-    }
+    if (!video || !active) return;
     video.muted = true;
+    if (stream && video.srcObject !== stream) {
+      video.srcObject = stream;
+    }
     void video.play().catch(() => {});
-  }, [active]);
+  }, [active, stream]);
 
   if (!active) {
     return (
@@ -167,21 +171,44 @@ function ShowcaseVideo({
   return (
     <video
       ref={videoRef}
-      src={src}
+      src={stream ? undefined : src}
       poster={poster}
       muted
       playsInline
-      loop
-      preload="metadata"
+      loop={!stream}
+      preload={stream ? "none" : "metadata"}
       width={width}
       height={height}
       aria-hidden={label ? undefined : true}
       aria-label={label || undefined}
+      onLoadedData={() => {
+        const video = videoRef.current;
+        if (!video || stream || !onStream) return;
+        const capture = (
+          video as HTMLVideoElement & { captureStream?: () => MediaStream }
+        ).captureStream;
+        if (!capture) return;
+        try {
+          onStream(capture.call(video));
+        } catch {
+          /* The duplicate copy keeps the poster when capture is unavailable. */
+        }
+      }}
     />
   );
 }
 
-function ShowcaseSet({ hidden, playVideo }: { hidden?: boolean; playVideo: boolean }) {
+function ShowcaseSet({
+  hidden,
+  playVideo,
+  stream,
+  onStream,
+}: {
+  hidden?: boolean;
+  playVideo: boolean;
+  stream?: MediaStream | null;
+  onStream?: (stream: MediaStream) => void;
+}) {
   return (
     <div className={styles.showcaseSet} aria-hidden={hidden || undefined} inert={hidden || undefined}>
       {slides.map((slide, index) => (
@@ -199,7 +226,9 @@ function ShowcaseSet({ hidden, playVideo }: { hidden?: boolean; playVideo: boole
               label=""
               width={slide.width}
               height={slide.height}
-              active={playVideo}
+              active={playVideo && (!hidden || Boolean(stream))}
+              stream={hidden ? stream : null}
+              onStream={hidden ? undefined : onStream}
             />
           ) : (
             <img
@@ -223,6 +252,7 @@ export function CreativeShowcase() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [userOverride, setUserOverride] = useState<null | "play" | "pause">(null);
   const [nearView, setNearView] = useState(false);
+  const [marqueeStream, setMarqueeStream] = useState<MediaStream | null>(null);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -246,6 +276,10 @@ export function CreativeShowcase() {
   const playing = userOverride === "play" || (userOverride === null && !reduceMotion);
   const playVideo = nearView && !reduceMotion;
 
+  useEffect(() => {
+    if (!playVideo) setMarqueeStream(null);
+  }, [playVideo]);
+
   return (
     <section ref={rootRef} className={styles.showcase} aria-label="Creative showcase" data-playing={playing ? "true" : "false"} data-paused={playing ? "false" : "true"}>
       <button
@@ -258,8 +292,8 @@ export function CreativeShowcase() {
       </button>
       <div className={styles.showcaseViewport}>
         <div className={styles.showcaseTrack}>
-          <ShowcaseSet playVideo={playVideo} />
-          <ShowcaseSet hidden playVideo={playVideo} />
+          <ShowcaseSet playVideo={playVideo} onStream={setMarqueeStream} />
+          <ShowcaseSet hidden playVideo={playVideo} stream={marqueeStream} />
         </div>
       </div>
     </section>

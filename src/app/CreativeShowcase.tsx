@@ -16,11 +16,11 @@ const YOUTUBE_POSTER = "/videos/caidens-courage/Caidenvale_youtube-poster.jpg";
 
 const slides = [
   {
-    src: slideSrc("Purpleplushies.webp"),
-    alt: "A child in a produced lilac Courage sweater holding a purple Caiden's Courage companion.",
-    href: WORLD,
-    width: 1920,
-    height: 1080,
+    src: "/images/cour-heritage/coursneakers_ember_forrest-2432.webp",
+    alt: "COUR Heritage 01 Ember Forest textile edition.",
+    href: "/projects/cour-heritage-01",
+    width: 2432,
+    height: 1367,
   },
   {
     src: YOUTUBE,

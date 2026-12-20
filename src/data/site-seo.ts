@@ -71,10 +71,11 @@ export const SITEMAP_PATHS = [
   "/projects/montage",
   "/projects/film",
   "/projects/cour-heritage-01",
+  "/fashion",
+  "/projects/moncler-adidas",
   "/projects/hbcu-go",
   "/projects/hbcu-go-football",
   "/about",
-  "/awards",
   "/contact",
 ] as const;
 

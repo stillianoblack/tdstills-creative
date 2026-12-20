@@ -814,10 +814,13 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2vw, 26px);
+  gap: clamp(1.35rem, 2.6vw, 2.35rem);
 }
 
 .nav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -837,6 +840,18 @@
 
 .siteHeaderElevated .nav a:not(.navCta):hover {
   color: var(--accent);
+}
+
+.nav a[aria-current="page"],
+.siteHeaderElevated .nav a[aria-current="page"] {
+  color: #0a0a0a;
+}
+
+.navArrow {
+  font-size: 0.78em;
+  letter-spacing: 0;
+  line-height: 1;
+  opacity: 0.72;
 }
 
 .navCta {
@@ -1002,6 +1017,7 @@
 .mobileNavCta {
   display: flex;
   align-items: center;
+  gap: 0.35em;
   min-height: 3rem;
   padding: 0.75rem 0.25rem;
   font-size: 1.05rem;
@@ -1017,6 +1033,11 @@
 .mobileNavLink:hover,
 .mobileNavCta:hover {
   color: var(--accent);
+}
+
+.mobileNavLink[aria-current="page"] {
+  color: #141413;
+  box-shadow: inset 0 -1px 0 #141413;
 }
 
 .mobileNavCta {
@@ -1037,13 +1058,19 @@
 }
 
 @media (max-width: 640px) {
-  .siteHeader {
-    top: 10px;
+  .siteHeader,
+  .siteHeaderHome {
+    top: 0;
   }
 
   .headerRow {
     height: 52px;
     padding: 0 12px;
+  }
+
+  .siteHeaderHome .headerRow {
+    height: 4.5rem;
+    padding: 0;
   }
 
   .nav {
@@ -2489,7 +2516,7 @@
 }
 
 .siteHeaderHome .nav {
-  gap: clamp(1.15rem, 2vw, 2.25rem);
+  gap: clamp(1.45rem, 2.4vw, 2.5rem);
 }
 
 .siteHeaderHome .nav a,
@@ -2505,6 +2532,11 @@
 .siteHeaderHome.siteHeaderElevated .nav a:not(.navCta):hover {
   color: #000;
   opacity: 0.55;
+}
+
+.siteHeaderHome .nav a[aria-current="page"],
+.siteHeaderHome.siteHeaderElevated .nav a[aria-current="page"] {
+  color: #000;
 }
 
 .siteHeaderHome .menuButton,

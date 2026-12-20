@@ -1,79 +1,40 @@
 "use client";
 
-import { useEffect, type KeyboardEvent, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { type KeyboardEvent } from "react";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./creative.module.css";
 import {
-  projectFilterHash,
   projectFilters,
+  projectsCategoryHref,
   projectsForFilter,
-  type CreativeProject,
+  type ListedProject,
   type ProjectFilter,
+  type ProjectSearchParams,
 } from "@/data/creative-portfolio";
-
-const filterFromHash = new Map<string, ProjectFilter>(
-  projectFilters.map((name) => [projectFilterHash[name], name]),
-);
-
-function readFilterHash(): ProjectFilter | null {
-  if (typeof window === "undefined") return null;
-  return filterFromHash.get(window.location.hash.replace(/^#/, "")) ?? null;
-}
-
-function scrollToSelectedProjects() {
-  document.getElementById("selected-projects")?.scrollIntoView({ block: "start" });
-}
 
 export function ProjectBrowser({
   projects,
-  syncHash = false,
+  filter = "All Work",
+  searchParams = {},
   fullSlug = "caidens-courage",
   uniform = false,
 }: {
-  projects: readonly CreativeProject[];
-  syncHash?: boolean;
+  projects: readonly ListedProject[];
+  /** Active collection, derived from the Work page URL. */
+  filter?: ProjectFilter;
+  /** Current query string, used to preserve unrelated parameters in category links. */
+  searchParams?: ProjectSearchParams;
   /** Slug that uses the full-bleed card treatment. Null keeps every card regular. */
   fullSlug?: string | null;
   /** Projects index only. Every card shares one grid cell and one media ratio. */
   uniform?: boolean;
 }) {
-  const [filter, setFilter] = useState<ProjectFilter>("All Work");
+  const router = useRouter();
   const visible = projectsForFilter(projects, filter);
 
-  useEffect(() => {
-    if (!syncHash) return;
-
-    const apply = (scroll: boolean) => {
-      const next = readFilterHash();
-      setFilter(next ?? "All Work");
-      if (scroll && next) {
-        requestAnimationFrame(scrollToSelectedProjects);
-      }
-    };
-
-    apply(true);
-
-    const onHistory = () => apply(true);
-    window.addEventListener("hashchange", onHistory);
-    window.addEventListener("popstate", onHistory);
-    window.addEventListener("load", onHistory);
-
-    return () => {
-      window.removeEventListener("hashchange", onHistory);
-      window.removeEventListener("popstate", onHistory);
-      window.removeEventListener("load", onHistory);
-    };
-  }, [syncHash]);
-
-  const selectFilter = (name: ProjectFilter) => {
-    setFilter(name);
-    if (!syncHash) return;
-    const hash = `#${projectFilterHash[name]}`;
-    if (window.location.hash === hash) return;
-    window.history.pushState(null, "", hash);
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+  const onKeyDown = (event: KeyboardEvent<HTMLAnchorElement>, index: number) => {
     const next: Record<string, number> = {
       ArrowRight: (index + 1) % projectFilters.length,
       ArrowLeft: (index - 1 + projectFilters.length) % projectFilters.length,
@@ -83,8 +44,11 @@ export function ProjectBrowser({
     const target = next[event.key];
     if (target === undefined) return;
     event.preventDefault();
-    selectFilter(projectFilters[target]);
-    const tabs = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    const nextFilter = projectFilters[target];
+    router.push(projectsCategoryHref(nextFilter, searchParams), { scroll: false });
+    const tabs = event.currentTarget.parentElement?.querySelectorAll<HTMLAnchorElement>(
+      '[role="tab"]',
+    );
     tabs?.[target]?.focus();
   };
 
@@ -94,20 +58,20 @@ export function ProjectBrowser({
         {projectFilters.map((name, index) => {
           const selected = filter === name;
           return (
-            <button
+            <Link
               key={name}
-              type="button"
+              href={projectsCategoryHref(name, searchParams)}
+              scroll={false}
               role="tab"
               id={`project-filter-${index}`}
               aria-selected={selected}
               aria-controls="project-filter-grid"
               tabIndex={selected ? 0 : -1}
               className={selected ? styles.filterActive : undefined}
-              onClick={() => selectFilter(name)}
               onKeyDown={(event) => onKeyDown(event, index)}
             >
               {name}
-            </button>
+            </Link>
           );
         })}
       </div>
@@ -120,18 +84,19 @@ export function ProjectBrowser({
       >
         {visible.map((project) => (
           <ProjectCard
-            key={project.slug}
-            href={`/projects/${project.slug}`}
+            key={`${filter}-${project.slug}`}
+            href={project.href}
             image={project.image}
             imageAlt={project.imageAlt}
             title={project.title}
             label={project.label}
             loopSrc={project.cardLoop}
             hoverSrc={project.previewVideo}
+            objectPosition={project.objectPosition}
             full={fullSlug != null && project.slug === fullSlug}
-            contain={project.slug === "montage"}
-            film={project.slug === "streaming-experience" || project.slug === "genius-sports"}
-            restricted={project.slug === "streaming-experience"}
+            contain={project.contain}
+            film={project.film}
+            restricted={project.restricted}
           />
         ))}
       </div>

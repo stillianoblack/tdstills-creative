@@ -334,7 +334,7 @@
 }
 
 .cardLabel {
-  margin: 0.3rem 0 0;
+  margin: 10px 0 0;
   color: #5e5a52;
   font-size: 0.95rem;
 }
@@ -415,6 +415,11 @@
   display: grid;
   gap: 1.5rem;
   padding-bottom: 2.5rem;
+}
+
+.workHero {
+  gap: 0;
+  padding: 0.35rem 0 2.15rem;
 }
 
 .projectHero h1 {
@@ -975,12 +980,13 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.6rem;
-  margin: 0 0 1.75rem;
+  gap: 0.35rem 1.7rem;
+  margin: 0 0 2.15rem;
   border-bottom: 1px solid rgba(22, 21, 19, 0.12);
 }
 
-.filters button {
+.filters button,
+.filters a {
   margin: 0;
   padding: 0.35rem 0 0.75rem;
   border: 0;
@@ -991,23 +997,44 @@
   font-size: 0.92rem;
   letter-spacing: 0.01em;
   line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   transition: color 180ms ease, border-color 180ms ease;
 }
 
 .filters button:hover,
-.filters button:focus-visible {
+.filters a:hover {
   color: #161513;
 }
 
-.filters button:focus-visible {
+.filters button:focus,
+.filters a:focus {
+  outline: none;
+}
+
+.filters button:focus-visible,
+.filters a:focus-visible {
+  color: #161513;
   outline: 2px solid #161513;
   outline-offset: 3px;
 }
 
-.filters button.filterActive {
+.filters button.filterActive,
+.filters a.filterActive {
   color: #161513;
   border-bottom-color: #161513;
+}
+
+@media (max-width: 860px) {
+  .filters {
+    flex-wrap: nowrap;
+    gap: 0.35rem 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
 }
 
 .grid {
@@ -1067,7 +1094,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .grid,
-  .filters button {
+  .filters button,
+  .filters a {
     animation: none;
     transition: none;
   }
@@ -4877,5 +4905,627 @@
   .ffaStageCurrent::before {
     top: 0.35rem;
     left: -4.5px;
+  }
+}
+
+.hbcuDeck {
+  margin: 0 0 1.5rem;
+  max-width: 18ch;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.hbcuFacts {
+  margin-top: 2.75rem;
+}
+
+.hbcuPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+  margin-top: 2.5rem;
+}
+
+.hbcuPair figure,
+.hbcuNative,
+.hbcuCloseStill,
+.hbcuMotion,
+.hbcuGallery {
+  margin: 0;
+  min-width: 0;
+}
+
+.hbcuPair figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.hbcuPair img,
+.hbcuNative img,
+.hbcuCloseStill img,
+.hbcuGallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hbcuPair img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+
+.hbcuPair .hbcuNative img,
+.hbcuPairContain img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
+  background: #e8e4db;
+}
+
+.hbcuPair .reelPlain,
+.hbcuPairContain .reelPlain {
+  margin: 0;
+  width: 100%;
+}
+
+.hbcuPair .reelPlain img,
+.hbcuPair .reelPlain video,
+.hbcuPairContain .reelPlain img,
+.hbcuPairContain .reelPlain video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #e8e4db;
+}
+
+.hbcuNative img,
+.hbcuGallery img {
+  object-fit: contain;
+  background: #111;
+}
+
+.hbcuJourney {
+  margin: 2.5rem 0 0;
+}
+
+.hbcuJourney img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #f2f2f2;
+}
+
+.hbcuUxVideo {
+  margin-top: 2.5rem;
+}
+
+.hbcuCaption {
+  margin: 0.85rem 0 0;
+  color: #5e5a52;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.hbcuMotion,
+.hbcuGallery,
+.hbcuCloseStill,
+.hbcuSection .hbcuNative {
+  margin-top: 2.5rem;
+}
+
+.hbcuGallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hbcuGallery img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.hbcuLeadMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+  align-items: end;
+  margin-top: 3.25rem;
+}
+
+.hbcuLeadSubhead {
+  margin: 3.25rem 0 0;
+  max-width: 42rem;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.hbcuLeadMetrics p {
+  margin: 0;
+  max-width: none;
+  color: #5e5a52;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.hbcuLeadMetrics span {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: #161513;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.4rem, 5.2vw, 4.8rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  white-space: nowrap;
+}
+
+.hbcuLeadMetricsWrap span {
+  white-space: normal;
+}
+
+.hbcuDuties {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.25rem;
+  margin-top: 3rem;
+}
+
+.hbcuLeadSubhead + .hbcuDuties {
+  margin-top: 1.75rem;
+}
+
+.hbcuDuties h3 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.hbcuDuties p,
+.hbcuCreditNote,
+.hbcuPlatforms {
+  margin: 0;
+  color: #2c2a26;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.hbcuCreditNote {
+  margin-top: 1.5rem;
+  max-width: 40rem;
+  color: #5e5a52;
+}
+
+.hbcuPlatforms {
+  margin-top: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.hbcuExplorations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.75rem 2.5rem;
+  margin-top: 3.75rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+.hbcuExplorations article {
+  min-width: 0;
+  padding-top: 0.15rem;
+}
+
+.hbcuExploreIndex {
+  margin: 0 0 1.15rem;
+  color: #161513;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.1rem, 3.6vw, 3.15rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.hbcuExplorations h3 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.hbcuExplorations p:not(.hbcuExploreIndex) {
+  margin: 0;
+  color: #2c2a26;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.hbcuCloseStill {
+  margin-top: 4.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.hbcuImpact {
+  width: 100vw;
+  max-width: 100vw;
+  margin-top: 112px;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: clamp(64px, 9vw, 132px) 0;
+  background: #151515;
+  color: #f5f3ed;
+  overflow-x: clip;
+}
+
+.hbcuImpactInner {
+  width: min(var(--max), 100%);
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+.hbcuImpactKicker {
+  margin: 0 0 16px;
+  color: #d7b36a;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hbcuImpactTitle {
+  margin: 0;
+  max-width: 14ch;
+  color: #f5f3ed;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.hbcuImpactCopy {
+  display: grid;
+  gap: 1rem;
+  max-width: 42rem;
+  margin-top: 1.5rem;
+}
+
+.hbcuImpactCopy p {
+  margin: 0;
+  color: #c8c5bd;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.hbcuImpactMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3.5rem;
+  align-items: end;
+  margin-top: clamp(56px, 6vw, 72px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid rgba(245, 243, 237, 0.16);
+}
+
+.hbcuImpactMetrics p {
+  margin: 0;
+  min-width: 0;
+  color: #c8c5bd;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.hbcuImpactMetrics > p > span {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #f5f3ed;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.15rem, 5.4vw, 5.2rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.hbcuImpactArrow {
+  color: #d7b36a;
+  font-weight: 500;
+}
+
+.hbcuImpact + .hbcuSection {
+  margin-top: 112px;
+}
+
+@media (max-width: 1024px) {
+  .hbcuImpact {
+    padding-top: clamp(80px, 10vw, 96px);
+    padding-bottom: clamp(80px, 10vw, 96px);
+  }
+}
+
+@media (max-width: 860px) {
+  .hbcuPair,
+  .hbcuGallery,
+  .hbcuDuties,
+  .hbcuExplorations {
+    grid-template-columns: 1fr;
+  }
+
+  .hbcuExplorations {
+    gap: 2.25rem;
+    margin-top: 2.75rem;
+  }
+
+  .hbcuImpact {
+    padding-top: clamp(64px, 16vw, 80px);
+    padding-bottom: clamp(64px, 16vw, 80px);
+  }
+
+  .hbcuImpactMetrics > p > span {
+    white-space: normal;
+  }
+
+  .hbcuPair img,
+  .hbcuPairContain img {
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: transparent;
+  }
+
+  .hbcuPair:not(.hbcuPairContain) img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #111;
+  }
+
+  .hbcuDeck {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hbcuLeadMetrics,
+  .hbcuImpactMetrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hbcuLeadMetricsTriple,
+.hbcuImpactMetricsTriple {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hbcuLeadMetricsTriple span,
+.hbcuImpactMetricsTriple > p > span {
+  white-space: normal;
+}
+
+.hbcuImpactContext {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 42rem;
+  margin-top: clamp(40px, 5vw, 56px);
+  padding-top: clamp(24px, 3vw, 32px);
+  border-top: 1px solid rgba(245, 243, 237, 0.16);
+}
+
+.hbcuImpactContext p {
+  margin: 0;
+  color: #c8c5bd;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.hbcuImpactLink {
+  color: #f5f3ed;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.hbcuLiveSite {
+  margin: 1.5rem 0 0;
+}
+
+.studyVerticals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.studyVerticals figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.studyRecognition {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 42rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.studyRecognition li {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.12);
+  color: #161513;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.hbcuPair figcaption,
+.studyVerticals figcaption {
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 860px) {
+  .hbcuLeadMetricsTriple,
+  .hbcuImpactMetricsTriple,
+  .studyVerticals {
+    grid-template-columns: 1fr;
+  }
+
+  .studyVerticals {
+    max-width: 22.5rem;
+  }
+}
+
+.cnHeader {
+  margin: 4rem 0 0;
+}
+
+.cnHeader h1 {
+  margin: 0 0 20px;
+  max-width: 14ch;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2.7rem, 5.4vw, 5.1rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.cnHeader .eraCopy {
+  margin-top: 0.35rem;
+}
+
+.cnHeader .reelPlain {
+  margin-top: 48px;
+}
+
+.cnLeadMetric {
+  grid-template-columns: minmax(0, 22rem);
+}
+
+.cnDuties,
+.cnWorkflow {
+  display: grid;
+  gap: 2rem 2.25rem;
+  margin-top: 3rem;
+}
+
+.cnDuties {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cnWorkflow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hbcuLeadSubhead + .cnDuties {
+  margin-top: 1.75rem;
+}
+
+.cnDuties h3,
+.cnWorkflow h3 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.cnDuties p,
+.cnWorkflow p {
+  margin: 0;
+  color: #2c2a26;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.cnPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+  margin-top: 2.5rem;
+}
+
+.cnPair figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+}
+
+.cnPair img,
+.cnPair video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  background: #111;
+}
+
+.cnPair video {
+  object-fit: contain;
+}
+
+.cnPair .reelPlain {
+  margin: 0;
+}
+
+.cnImpactKicker {
+  color: #8ec8e0;
+}
+
+.cnImpactMetrics {
+  grid-template-columns: minmax(0, 22rem);
+}
+
+.hbcuSection .hbcuSubhead {
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 1024px) {
+  .cnWorkflow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .cnHeader {
+    margin-top: 2.75rem;
+  }
+
+  .cnHeader h1 {
+    max-width: none;
+  }
+
+  .cnHeader .reelPlain {
+    margin-top: 32px;
+  }
+
+  .cnPair,
+  .cnDuties,
+  .cnWorkflow {
+    grid-template-columns: 1fr;
   }
 }

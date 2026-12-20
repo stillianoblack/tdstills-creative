@@ -15,6 +15,7 @@ type ProjectCardProps = {
   loopSrc?: string;
   /** Existing hover preview. Loaded only while the pointer is over the image. */
   hoverSrc?: string;
+  objectPosition?: string;
   full?: boolean;
   /** Fit the whole preview inside the card. Used for Montage. */
   contain?: boolean;
@@ -32,6 +33,7 @@ export function ProjectCard({
   label,
   loopSrc,
   hoverSrc,
+  objectPosition,
   full = false,
   contain = false,
   film = false,
@@ -43,14 +45,6 @@ export function ProjectCard({
   const allowHover = useHoverPlayback();
   const [motionOn, setMotionOn] = useState(false);
   const preview = hoverSrc || loopSrc;
-
-  useEffect(() => {
-    return () => {
-      unlockAutoplay(lockId);
-      const video = videoRef.current;
-      if (video) stopPreview(video);
-    };
-  }, [lockId]);
 
   const start = () => {
     const video = videoRef.current;
@@ -67,10 +61,36 @@ export function ProjectCard({
     setMotionOn(false);
   };
 
+  useEffect(() => {
+    return () => {
+      unlockAutoplay(lockId);
+      const video = videoRef.current;
+      if (video) stopPreview(video);
+    };
+  }, [lockId]);
+
+  useEffect(() => {
+    if (!allowHover || !preview) return;
+    const video = videoRef.current;
+    const link = video?.closest("a");
+    if (hovering.current || link?.matches(":focus-visible") || link?.matches(":hover")) {
+      hovering.current = true;
+      if (!video) return;
+      lockAutoplay(lockId);
+      playMuted(video, preview);
+    }
+  }, [allowHover, lockId, preview]);
+
   return (
     <Link
       href={href}
       className={`${styles.card} ${preview ? styles.cardMotion : ""}`}
+      onFocus={() => {
+        if (!allowHover || !preview) return;
+        hovering.current = true;
+        start();
+      }}
+      onBlur={stop}
     >
       <div
         className={[
@@ -94,7 +114,13 @@ export function ProjectCard({
           stop();
         }}
       >
-        <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
+        <img
+          src={image}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+          style={objectPosition ? { objectPosition } : undefined}
+        />
         {preview ? (
           <video
             ref={videoRef}
@@ -104,6 +130,7 @@ export function ProjectCard({
             loop
             preload="none"
             aria-hidden
+            style={objectPosition ? { objectPosition } : undefined}
             onPlay={(event) => {
               if (!hovering.current) {
                 event.currentTarget.pause();

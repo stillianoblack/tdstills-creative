@@ -6,30 +6,28 @@ import { usePathname } from "next/navigation";
 import styles from "./page.module.css";
 import { TdMark } from "./TdMark";
 
-const navLinks: Array<{ href: string; label: string; cta?: boolean }> = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
+const navLinks: Array<{ href: string; label: string; arrow?: boolean }> = [
+  { href: "/projects", label: "Work" },
   { href: "/about", label: "About" },
-  { href: "/awards", label: "Awards" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact", arrow: true },
 ];
+
+function isWorkPath(pathname: string) {
+  return (
+    pathname === "/projects" ||
+    pathname.startsWith("/projects/") ||
+    pathname === "/fashion" ||
+    pathname.startsWith("/fashion/")
+  );
+}
+
+function isActivePath(pathname: string, href: string) {
+  if (href === "/projects") return isWorkPath(pathname);
+  return pathname === href;
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
-  /* Light pages need dark idle nav (default idle styles assume a dark hero). */
-  const isLightHeaderPage =
-    pathname === "/" ||
-    pathname === "/not-work" ||
-    pathname === "/product" ||
-    pathname === "/content-strategy" ||
-    pathname === "/books-and-products" ||
-    pathname === "/about" ||
-    pathname === "/projects" ||
-    pathname.startsWith("/projects/") ||
-    pathname === "/awards" ||
-    pathname === "/contact" ||
-    pathname.startsWith("/work/");
-  const [navElevated, setNavElevated] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuPath, setMenuPath] = useState(pathname);
 
@@ -37,15 +35,6 @@ export function SiteHeader() {
     setMenuPath(pathname);
     setMenuOpen(false);
   }
-
-  useEffect(() => {
-    const onScroll = () => {
-      setNavElevated(window.scrollY > 12);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -64,13 +53,8 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const showElevated = isLightHeaderPage || navElevated || menuOpen;
-  const isHome = pathname === "/";
-
   return (
-    <header
-      className={`${styles.siteHeader} ${showElevated ? styles.siteHeaderElevated : ""} ${isHome ? styles.siteHeaderHome : ""}`}
-    >
+    <header className={`${styles.siteHeader} ${styles.siteHeaderHome}`}>
       <div className={styles.siteHeaderShell}>
         <div className={styles.siteHeaderBar}>
           <div className={styles.headerRow}>
@@ -82,17 +66,23 @@ export function SiteHeader() {
             </Link>
 
             <nav className={styles.nav} aria-label="Primary">
-              {navLinks.map((link) =>
-                link.cta ? (
-                  <a key={link.href} className={styles.navCta} href={link.href}>
+              {navLinks.map((link) => {
+                const active = isActivePath(pathname, link.href);
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                  >
                     {link.label}
+                    {link.arrow ? (
+                      <span className={styles.navArrow} aria-hidden="true">
+                        ↗
+                      </span>
+                    ) : null}
                   </a>
-                ) : (
-                  <a key={link.href} href={link.href}>
-                    {link.label}
-                  </a>
-                ),
-              )}
+                );
+              })}
             </nav>
 
             <button
@@ -127,22 +117,31 @@ export function SiteHeader() {
         />
         <nav className={styles.mobileNav} aria-label="Mobile">
           <ul className={styles.mobileNavList}>
-            {navLinks.map((link, index) => (
-              <li
-                key={link.href}
-                className={styles.mobileNavItem}
-                style={{ transitionDelay: menuOpen ? `${index * 45}ms` : "0ms" }}
-              >
-                <a
-                  href={link.href}
-                  className={link.cta ? styles.mobileNavCta : styles.mobileNavLink}
-                  tabIndex={menuOpen ? 0 : -1}
-                  onClick={() => setMenuOpen(false)}
+            {navLinks.map((link, index) => {
+              const active = isActivePath(pathname, link.href);
+              return (
+                <li
+                  key={link.href}
+                  className={styles.mobileNavItem}
+                  style={{ transitionDelay: menuOpen ? `${index * 45}ms` : "0ms" }}
                 >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+                  <a
+                    href={link.href}
+                    className={styles.mobileNavLink}
+                    aria-current={active ? "page" : undefined}
+                    tabIndex={menuOpen ? 0 : -1}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {link.label}
+                    {link.arrow ? (
+                      <span className={styles.navArrow} aria-hidden="true">
+                        ↗
+                      </span>
+                    ) : null}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </div>

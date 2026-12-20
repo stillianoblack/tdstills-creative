@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { AmiraPlay } from "../../AmiraPlay";
+import { AmiraLearningStudy } from "../../AmiraLearningStudy";
 import { B4Showcase } from "../../B4Showcase";
 import { BrandGuidelines } from "../../BrandGuidelines";
 import { FoxOneStudy } from "../../FoxOneStudy";
@@ -19,7 +19,7 @@ import {
   creativeProjects,
   projectBySlug,
 } from "@/data/creative-portfolio";
-import { buildPageMetadata } from "@/data/site-seo";
+import { absoluteUrl, buildPageMetadata, SITE_NAME } from "@/data/site-seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -51,6 +51,75 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       path: `/projects/${project.slug}`,
       robots: { index: false, follow: true },
     });
+  }
+  if (project.slug === "hbcu-go") {
+    const title = "HBCU GO — Creative Leadership & Brand Development | TD Stills";
+    const description =
+      "Explore how Tarus D. Stills helped build HBCU GO through creative leadership, brand development, streaming experiences, and branded entertainment.";
+    const ogTitle = "HBCU GO — Building a Digital Home for HBCU Culture";
+    const image = "/images/hbcu-go/hbcu-go-og.jpg";
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical: "/projects/hbcu-go" },
+      openGraph: {
+        title: ogTitle,
+        description,
+        url: absoluteUrl("/projects/hbcu-go"),
+        siteName: SITE_NAME,
+        type: "website",
+        images: [
+          {
+            url: image,
+            width: 1200,
+            height: 675,
+            type: "image/jpeg",
+            alt: "HBCU GO Sports identity in a basketball arena.",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: ogTitle,
+        description,
+        images: [image],
+      },
+    };
+  }
+  if (project.slug === "cartoon-network") {
+    const title =
+      "Cartoon Network — Creative Direction & Character Brand Management | TD Stills";
+    const description =
+      "How Tarus D. Stills managed creative production, character brand stewardship, and integrated entertainment campaigns for Cartoon Network across animation, broadcast, and digital promotion.";
+    const ogTitle = "Cartoon Network — Bringing iconic characters into new worlds.";
+    const image = "/images/cartoon-network/cartoon-network-og.jpg";
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical: "/projects/cartoon-network" },
+      openGraph: {
+        title: ogTitle,
+        description,
+        url: absoluteUrl("/projects/cartoon-network"),
+        siteName: SITE_NAME,
+        type: "website",
+        images: [
+          {
+            url: image,
+            width: 1200,
+            height: 675,
+            type: "image/jpeg",
+            alt: "Cartoon Network NBA All-Star Slam Dunk Contest with Teen Titans GO! characters.",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: ogTitle,
+        description,
+        images: [image],
+      },
+    };
   }
   return buildPageMetadata({
     title: project.title,
@@ -107,6 +176,8 @@ export default async function ProjectPage({ params }: PageProps) {
         <MontageStudy />
       ) : isGenius ? (
         <GeniusSportsStudy />
+      ) : isAmira ? (
+        <AmiraLearningStudy />
       ) : isFox ? (
         <FoxOneStudy />
       ) : isCaidenCampaigns ? (
@@ -349,8 +420,7 @@ export default async function ProjectPage({ params }: PageProps) {
               </Link>
             </p>
           </div>
-        ) : isHbcu || isCartoon || isMontage || isGenius || isFox || isCaidenCampaigns || isCaidenInteractive ? null : <div className={styles.projectBody}>
-          {isAmira ? <AmiraPlay /> : null}
+        ) : isHbcu || isCartoon || isMontage || isGenius || isAmira || isFox || isCaidenCampaigns || isCaidenInteractive ? null : <div className={styles.projectBody}>
           {isCaiden && showOriginSketches ? (
             <section className={styles.originSection} aria-labelledby="origin-heading">
               <p className={styles.b4Kicker}>Visual Development / Storytelling</p>

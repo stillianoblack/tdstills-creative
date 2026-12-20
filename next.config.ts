@@ -142,6 +142,11 @@ const nextConfig: NextConfig = {
         destination: "/about",
         permanent: true,
       },
+      {
+        source: "/awards",
+        destination: "/about#awards",
+        permanent: true,
+      },
     ];
   },
 };

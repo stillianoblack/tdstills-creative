@@ -1,0 +1,411 @@
+.page {
+  --fashion-gap: 16px;
+  background: #f6f4ef;
+  color: #161513;
+  padding: 7.5rem 0 0;
+  overflow-x: clip;
+}
+
+.wrap {
+  width: min(1360px, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 2.4rem 0 1.6rem;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(3.2rem, 9.2vw, 7.6rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+}
+
+.heroTitleLine {
+  white-space: nowrap;
+}
+
+.heroLead {
+  margin: 1.35rem 0 0;
+  max-width: 28rem;
+  color: #3c3934;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.heroFilm {
+  padding: 0 0 2.4rem;
+}
+
+.campaign {
+  padding: 4.5rem 0 0;
+}
+
+.campaignFollow {
+  padding-top: 7.5rem;
+}
+
+.index {
+  margin: 0 0 0.85rem;
+  color: #5e5a52;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  color: #5e5a52;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.campaignTitle,
+.sectionTitle,
+.closeTitle {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.campaignTitle {
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+}
+
+.sectionTitle {
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+}
+
+.subhead {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.credit,
+.category,
+.copy {
+  margin: 0.85rem 0 0;
+  color: #3c3934;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.credit {
+  color: #161513;
+}
+
+.copy {
+  max-width: 38rem;
+}
+
+.mediaBlock {
+  margin-top: 2rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--fashion-gap);
+  align-items: stretch;
+  margin-top: var(--fashion-gap);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+  height: 100%;
+}
+
+.figure figcaption {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.7rem 0 0;
+  color: #5e5a52;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.photoFrame,
+.boardFrame,
+.film {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #111;
+}
+
+.photoFrame,
+.film {
+  aspect-ratio: 16 / 9;
+}
+
+.boardFrame {
+  aspect-ratio: 1354 / 761;
+  background: #efeae1;
+}
+
+.photoFrame img,
+.boardFrame img,
+.enlarge img,
+.film img,
+.film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.contain {
+  object-fit: contain;
+}
+
+.film img,
+.film video {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  background: #111;
+}
+
+.film video {
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 280ms ease;
+}
+
+.film video.filmOn {
+  opacity: 1;
+}
+
+.filmFigure {
+  margin: 0;
+}
+
+.lookbookFilm {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111;
+}
+
+.lookbookFilm video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #111;
+}
+
+.pair .photoFrame {
+  border-radius: 0;
+}
+
+.filmControls {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.35rem;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.film:hover .filmControls,
+.film:focus-within .filmControls {
+  opacity: 1;
+}
+
+.filmControls button,
+.filmManual,
+.enlarge,
+.lightboxClose {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.filmControls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+.filmManual {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 2;
+  color: #fff;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .filmControls {
+    opacity: 1;
+  }
+}
+
+.enlarge {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.filmControls button:focus-visible,
+.filmManual:focus-visible,
+.enlarge:focus-visible,
+.closeLink:focus-visible,
+.lightboxClose:focus-visible {
+  outline: 2px solid #161513;
+  outline-offset: 4px;
+}
+
+.apparel {
+  padding: 5.5rem 0 0;
+}
+
+.close {
+  margin-top: 6.5rem;
+  padding: 4.5rem 0 6.5rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.14);
+}
+
+.closeTitle {
+  max-width: 16ch;
+  font-size: clamp(3rem, 7.4vw, 6.2rem);
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+.closeTitleLine {
+  white-space: nowrap;
+}
+
+.closeMeta {
+  margin: 2rem 0 0;
+  color: #3c3934;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.closeMeta strong {
+  display: block;
+  color: #161513;
+  font-weight: 560;
+}
+
+.closeLink {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding-bottom: 0.12rem;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.32);
+  color: #161513;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 4.5rem 1.25rem 1.25rem;
+  background: rgba(22, 21, 19, 0.88);
+}
+
+.lightbox img {
+  display: block;
+  max-width: min(1200px, 100%);
+  max-height: calc(100vh - 6rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  color: #f6f4ef;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .filmControls {
+    opacity: 1;
+  }
+
+  .page {
+    padding-top: 6.25rem;
+  }
+
+  .wrap {
+    width: min(1360px, calc(100% - 1.5rem));
+  }
+
+  .heroTitle {
+    font-size: clamp(2.15rem, 10.4vw, 3.3rem);
+  }
+
+  .closeTitle {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+
+  .closeTitleLine {
+    white-space: normal;
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+  }
+
+  .campaignFollow {
+    padding-top: 5rem;
+  }
+
+  .close {
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film video {
+    transition: none;
+  }
+}

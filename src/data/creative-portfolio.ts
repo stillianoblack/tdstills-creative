@@ -7,12 +7,11 @@ export type CreativeDiscipline =
 
 export const projectFilters = [
   "All Work",
-  "Kids & Family Entertainment",
-  "Creative Direction",
-  "Brand Strategy & GTM",
-  "Campaigns & Storytelling",
-  "Interactive & Product Design",
-  "Apparel",
+  "Entertainment & IP",
+  "Branding",
+  "Campaigns & Film",
+  "Interactive",
+  "Fashion",
 ] as const;
 
 export type ProjectFilter = (typeof projectFilters)[number];
@@ -20,32 +19,122 @@ export type ProjectCategory = Exclude<ProjectFilter, "All Work">;
 
 export const projectFilterHash: Record<ProjectFilter, string> = {
   "All Work": "all-work",
-  "Creative Direction": "creative-direction",
-  "Brand Strategy & GTM": "brand-strategy-gtm",
-  "Campaigns & Storytelling": "campaigns-storytelling",
-  "Interactive & Product Design": "interactive-product-design",
-  "Kids & Family Entertainment": "kids-family-entertainment",
-  Apparel: "apparel",
+  "Entertainment & IP": "entertainment-ip",
+  Branding: "branding",
+  "Campaigns & Film": "campaigns-film",
+  Interactive: "interactive",
+  Fashion: "fashion",
 };
 
-const kidsFamilyOrder = [
-  "caidens-courage",
-  "caidens-courage-campaigns",
-  "cartoon-network",
-  "caidens-courage-interactive",
-  "amira-learning",
-] as const;
+/** Previous hash fragments continue to resolve after the filter rename. */
+export const projectFilterHashAliases: Record<string, ProjectFilter> = {
+  "creative-direction": "All Work",
+  "brand-strategy-gtm": "Branding",
+  "brand-identity": "Branding",
+  "campaigns-storytelling": "Campaigns & Film",
+  "interactive-product-design": "Interactive",
+  "kids-family-entertainment": "Entertainment & IP",
+  apparel: "Fashion",
+  "fashion-apparel": "Fashion",
+};
 
-export function projectsForFilter(
-  projects: readonly CreativeProject[],
-  filter: ProjectFilter,
-) {
-  if (filter === "All Work") return projects;
-  const matched = projects.filter((project) => project.categories?.includes(filter));
-  if (filter !== "Kids & Family Entertainment") return matched;
-  const rank = new Map<string, number>(kidsFamilyOrder.map((slug, index) => [slug, index]));
-  return matched.slice().sort((a, b) => (rank.get(a.slug) ?? 99) - (rank.get(b.slug) ?? 99));
+/** Query values for shareable Work page category URLs. All Work omits the parameter. */
+export const projectFilterQuery: Record<ProjectFilter, string | null> = {
+  "All Work": null,
+  "Entertainment & IP": "entertainment",
+  Branding: "branding",
+  "Campaigns & Film": "campaigns",
+  Interactive: "interactive",
+  Fashion: "fashion",
+};
+
+const projectFilterByQuery = new Map<string, ProjectFilter>(
+  projectFilters.flatMap((name) => {
+    const query = projectFilterQuery[name];
+    return query ? [[query, name] as const] : [];
+  }),
+);
+
+export type ProjectSearchParams = {
+  [key: string]: string | string[] | undefined;
+};
+
+export function firstSearchParam(
+  value: string | string[] | undefined,
+): string | undefined {
+  if (Array.isArray(value)) return value[0];
+  return value;
 }
+
+/** Missing or unknown category values resolve to All Work. */
+export function projectFilterFromCategoryParam(
+  value: string | string[] | undefined,
+): ProjectFilter {
+  const raw = firstSearchParam(value)?.trim().toLowerCase();
+  if (!raw) return "All Work";
+  return projectFilterByQuery.get(raw) ?? "All Work";
+}
+
+export function hasWorkCategoryParam(
+  value: string | string[] | undefined,
+): boolean {
+  return Boolean(firstSearchParam(value)?.trim());
+}
+
+/** Build a /projects href that sets or clears category and keeps other query params. */
+export function projectsCategoryHref(
+  filter: ProjectFilter,
+  current: ProjectSearchParams = {},
+): string {
+  const params = new URLSearchParams();
+
+  for (const [key, value] of Object.entries(current)) {
+    if (key === "category" || value == null) continue;
+    if (Array.isArray(value)) {
+      for (const item of value) params.append(key, item);
+    } else {
+      params.append(key, value);
+    }
+  }
+
+  const category = projectFilterQuery[filter];
+  if (category) params.set("category", category);
+
+  const query = params.toString();
+  return query ? `/projects?${query}` : "/projects";
+}
+
+export type ProjectPresentation = {
+  title?: string;
+  label?: string;
+  href?: string;
+  image?: string;
+  imageAlt?: string;
+  /** Set false to keep a category card still, even when the project has hover media. */
+  cardLoop?: string | false;
+  previewVideo?: string | false;
+  objectPosition?: string;
+};
+
+export type ListedProject = {
+  slug: string;
+  title: string;
+  label: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+  cardLoop?: string;
+  previewVideo?: string;
+  objectPosition?: string;
+  contain?: boolean;
+  film?: boolean;
+  restricted?: boolean;
+};
+
+type CollectionEntry = {
+  slug: string;
+  presentation?: ProjectPresentation;
+};
 
 export const caidenLeadership = {
   liveUrl: "https://caidenscourage.com/",
@@ -172,7 +261,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "genius-sports",
     title: "Genius Sports",
-    categories: ["Creative Direction", "Interactive & Product Design"],
+    categories: ["Interactive"],
     label: "Fan Engagement + Genius IQ",
     previewVideo: "/videos/genius-ml-hover.mp4",
     cardLoop: "/videos/genius-ml-hover.mp4",
@@ -225,7 +314,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "cartoon-network",
     title: "Cartoon Network",
-    categories: ["Creative Direction", "Campaigns & Storytelling", "Kids & Family Entertainment"],
+    categories: ["Entertainment & IP", "Campaigns & Film"],
     label: "NBA All-Star Slam Dunk Contest",
     discipline: "Creative Direction",
     image:
@@ -367,7 +456,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "amira-learning",
     title: "Amira Learning",
-    categories: ["Creative Direction", "Interactive & Product Design", "Kids & Family Entertainment"],
+    categories: ["Entertainment & IP", "Interactive"],
     label: "AI & Interactive Storytelling",
     discipline: "Creative Technology",
     image: "/images/Heros/Amira_Hero_2.webp",
@@ -416,7 +505,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage",
     title: "Caiden's Courage",
-    categories: ["Creative Direction", "Brand Strategy & GTM", "Kids & Family Entertainment", "Apparel"],
+    categories: ["Entertainment & IP", "Branding", "Fashion"],
     label: "Product Marketing · Creative Direction · Brand Development · World-Building",
     discipline: "Original IP",
     image: "/images/caidens-courage/hero/Courage_Brand_Hero%20copy.webp",
@@ -448,12 +537,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage-campaigns",
     title: "Caiden's Courage: Campaigns",
-    categories: [
-      "Creative Direction",
-      "Brand Strategy & GTM",
-      "Campaigns & Storytelling",
-      "Kids & Family Entertainment",
-    ],
+    categories: ["Campaigns & Film"],
     label: "Creative Direction · Integrated Campaigns · Brand Storytelling",
     discipline: "Creative Direction",
     cardLoop: "/videos/Caiden_Camp_Reel-card.mp4",
@@ -471,12 +555,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "caidens-courage-interactive",
     title: "Focus Flame Academy",
-    categories: [
-      "Creative Direction",
-      "Brand Strategy & GTM",
-      "Interactive & Product Design",
-      "Kids & Family Entertainment",
-    ],
+    categories: ["Interactive"],
     label: "Creative Technology · Interactive Design · EdTech",
     discipline: "Creative Technology",
     cardLoop: "/videos/FocusFlamecadmey_1-card.mp4",
@@ -494,7 +573,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "streaming-experience",
     title: "FOX One / FOX Sports",
-    categories: ["Interactive & Product Design"],
+    categories: ["Interactive"],
     label: "Creative Technology · Interactive Experiences",
     discipline: "Creative Technology",
     image: "/images/fox-one/logo_intro03_FoxOne-poster.jpg",
@@ -514,7 +593,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "montage",
     title: "Montage",
-    categories: ["Creative Direction", "Interactive & Product Design"],
+    categories: ["Interactive"],
     label: "Creative Technology",
     discipline: "Creative Technology",
     cardLoop: "/videos/montage-creator-epg-card.mp4",
@@ -544,7 +623,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "film",
     title: "Film & Music Videos",
-    categories: ["Campaigns & Storytelling"],
+    categories: ["Campaigns & Film"],
     label: "Film Production & Visual Storytelling",
     discipline: "Film & Production",
     image: "/images/Selected%20Works/2x2selected_works/musicvideo_1.webp",
@@ -578,12 +657,13 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "hbcu-go",
     title: "HBCU GO",
-    categories: ["Creative Direction", "Brand Strategy & GTM", "Interactive & Product Design"],
+    categories: ["Branding", "Interactive"],
     label: "Brand Evolution · Creative Direction · Digital Entertainment",
     discipline: "Creative Direction",
     image: "/images/hbcu-go/HBCUGO_Sizzle_Update.webp",
     imageAlt: "HBCU GO Sports identity in a basketball arena.",
-    cardLoop: "/videos/hbcu-go/hbcugo-basketball-clip-02.mp4",
+    cardLoop: "/videos/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.mp4",
+    previewVideo: "/videos/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.mp4",
     overview:
       "Evolving a culturally significant media brand into a connected sports and entertainment ecosystem through broadcast identity, motion design, streaming products, and branded entertainment.",
     challenge:
@@ -615,7 +695,7 @@ export const creativeProjects: CreativeProject[] = [
     slug: "hbcu-go-football",
     title: "HBCUgo Football",
     showInGrid: false,
-    categories: ["Creative Direction", "Interactive & Product Design"],
+    categories: ["Interactive"],
     label: "Creative Direction & Streaming Innovation",
     discipline: "Creative Direction",
     image: "/images/hbcu-go/HBCUGO_Sizzle_logo-still.jpg",
@@ -632,7 +712,7 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "cour-heritage-01",
     title: "COUR Heritage 01",
-    categories: ["Apparel"],
+    categories: ["Branding", "Fashion"],
     label: "Footwear Design · Apparel · Creative Direction",
     eyebrow: "Footwear Design · Apparel · Brand Development",
     discipline: "Creative Direction",
@@ -682,28 +762,320 @@ export const creativeDisciplineOrder: CreativeDiscipline[] = [
   "Original IP",
 ];
 
-const creativeListingOrder = [
-  "caidens-courage",
-  "hbcu-go",
-  "cartoon-network",
-  "caidens-courage-campaigns",
-  "genius-sports",
-  "caidens-courage-interactive",
-  "amira-learning",
-  "streaming-experience",
-  "film",
-  "montage",
-  "cour-heritage-01",
-] as const;
+const listingExtras: ListedProject[] = [
+  {
+    slug: "moncler-adidas",
+    title: "Moncler × adidas",
+    label: "Art Direction · Fashion Campaign · Branded Film",
+    href: "/projects/moncler-adidas",
+    image: "/moncler-adidas/media/campaign-grid.jpg",
+    imageAlt:
+      "Moncler × adidas campaign stills: an orange adidas Trefoil graphic, a red editorial portrait, and a yellow jacket against deep blue.",
+    previewVideo: "/moncler-adidas/media/monclerxaddidas.mp4",
+    cardLoop: "/moncler-adidas/media/monclerxaddidas.mp4",
+  },
+  {
+    slug: "fashion",
+    title: "Fashion & Brand Direction",
+    label: "Fashion Editorial · Art Direction · Campaign Films",
+    href: "/fashion",
+    image: "/images/fashion/black-fairy-queen-red.jpg",
+    imageAlt:
+      "A model in a red dress with gold jewelry beside red flowers in the Black Fairy Queen fashion film.",
+    objectPosition: "78% 42%",
+    previewVideo: "/videos/home/fashion-preview.mp4",
+    cardLoop: "/videos/home/fashion-preview.mp4",
+  },
+];
 
-export function listedProjects() {
-  const rank = new Map<string, number>(
-    creativeListingOrder.map((slug, index) => [slug, index]),
-  );
-  return creativeProjects
+const campaignOnlyListings: ListedProject[] = [
+  {
+    slug: "ford-hbcu-go",
+    title: "Ford × HBCU GO",
+    label: "Branded Entertainment · Campaign Film",
+    href: "/projects/hbcu-go#ford-heading",
+    image: "/images/hbcu-go/ford-accelerating-brilliance-still.jpg",
+    imageAlt:
+      "Ford × HBCU GO Accelerating Brilliance campaign still with Hampton University apparel.",
+  },
+];
+
+const allWorkCollection: readonly CollectionEntry[] = [
+  { slug: "moncler-adidas" },
+  {
+    slug: "hbcu-go",
+    presentation: {
+      label: "Brand Development · Creative Direction · Streaming Media",
+      image: "/images/hbcu-go/HBCUGO_Sizzle_Update.webp",
+      imageAlt: "HBCU GO Sports identity in a basketball arena.",
+      cardLoop: "/videos/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.mp4",
+      previewVideo: "/videos/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.mp4",
+    },
+  },
+  {
+    slug: "cartoon-network",
+    presentation: {
+      label: "Character Entertainment · Creative Production",
+    },
+  },
+  {
+    slug: "caidens-courage",
+    presentation: {
+      label: "Original IP · Brand Development · World-Building",
+      image: "/images/caidens-courage/hero/Courage_Brand_Hero%20copy.webp",
+      imageAlt:
+        "Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences.",
+    },
+  },
+  { slug: "fashion" },
+  {
+    slug: "caidens-courage-campaigns",
+    presentation: {
+      title: "Different Minds. Extraordinary Power.",
+      label: "Creative Direction · Integrated Campaigns · Brand Storytelling",
+      image: "/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign%20copy.webp",
+      imageAlt: "Different Minds. Extraordinary Power. campaign composition.",
+    },
+  },
+  {
+    slug: "genius-sports",
+    presentation: {
+      label: "Creative Technology · Sports Entertainment · Fan Engagement",
+    },
+  },
+  {
+    slug: "cour-heritage-01",
+    presentation: {
+      label: "Footwear Design · Apparel · Brand Development",
+      image: "/images/cour-heritage/coursneakers_signature.webp",
+      imageAlt: "COUR Heritage 01 signature edition in powder blue and cream.",
+    },
+  },
+  {
+    slug: "film",
+    presentation: {
+      label: "Film Production · Cinematic Storytelling",
+      image: "/images/Selected%20Works/2x2selected_works/musicvideo_1.webp",
+      imageAlt:
+        "A car with illuminated headlights and atmospheric smoke on a wet road.",
+    },
+  },
+  {
+    slug: "amira-learning",
+    presentation: {
+      label: "Character Development · Interactive Storytelling",
+      image: "/images/home/amira-poster.jpg",
+      imageAlt:
+        "Dr. Backfire, a character from Amira Learning, standing in a workshop with a clock and flying robots.",
+      objectPosition: "50% 46%",
+    },
+  },
+  {
+    slug: "caidens-courage-interactive",
+    presentation: {
+      label: "Interactive Design · Educational Technology",
+    },
+  },
+  {
+    slug: "montage",
+    presentation: {
+      label: "Creative Technology · Digital Experiences",
+    },
+  },
+];
+
+const projectCollections: Record<ProjectCategory, readonly CollectionEntry[]> = {
+  "Entertainment & IP": [
+    { slug: "caidens-courage" },
+    { slug: "cartoon-network" },
+    {
+      slug: "amira-learning",
+      presentation: {
+        image: "/images/home/amira-poster.jpg",
+        imageAlt:
+          "Dr. Backfire, a character from Amira Learning, standing in a workshop with a clock and flying robots.",
+        objectPosition: "50% 46%",
+        label: "Character Development · Interactive Storytelling",
+      },
+    },
+  ],
+  Branding: [
+    {
+      slug: "hbcu-go",
+      presentation: {
+        label: "Brand Evolution · Visual Identity · Broadcast Design",
+        cardLoop: "/videos/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.mp4",
+        previewVideo: "/videos/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.mp4",
+      },
+    },
+    {
+      slug: "caidens-courage",
+      presentation: {
+        image: "/images/caidens-courage/brand-system/Caiden_brandsystem_cards-display.webp",
+        imageAlt:
+          "Eight-panel Caiden's Courage brand system, with classroom photographs, student artwork, and graphic language.",
+        label: "Brand Identity · Graphic Language · Brand Applications",
+      },
+    },
+    {
+      slug: "cour-heritage-01",
+      presentation: {
+        image: "/images/cour-heritage/coursneakers_signature.webp",
+        imageAlt: "COUR Heritage 01 signature edition in powder blue.",
+        label: "Footwear Design · Apparel · Brand Development",
+      },
+    },
+  ],
+  "Campaigns & Film": [
+    { slug: "moncler-adidas" },
+    { slug: "cartoon-network" },
+    {
+      slug: "caidens-courage-campaigns",
+      presentation: {
+        title: "Different Minds. Extraordinary Power.",
+      },
+    },
+    { slug: "fashion" },
+    { slug: "ford-hbcu-go" },
+    { slug: "film" },
+  ],
+  Interactive: [
+    { slug: "genius-sports" },
+    {
+      slug: "hbcu-go",
+      presentation: {
+        image: "/images/Selected%20Works/HBCUgo/mobile_3.webp",
+        imageAlt:
+          "HBCU GO mobile streaming experience showing onboarding, navigation, and live game day.",
+        label: "Streaming Experience · UX & Interaction Design",
+        cardLoop: "/videos/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.mp4",
+        previewVideo: "/videos/hbcu-go/hbcugo_basketball_clip_02_1080p_-min.mp4",
+      },
+    },
+    { slug: "caidens-courage-interactive" },
+    {
+      slug: "amira-learning",
+      presentation: {
+        image: "/images/Selected%20Works/Amira/Ipad_Amira_smallcard.webp",
+        imageAlt: "Amira Learning interactive reading experience on a tablet.",
+        label: "Interactive Storytelling · Product Design",
+      },
+    },
+    { slug: "montage" },
+  ],
+  Fashion: [
+    {
+      slug: "fashion",
+      presentation: {
+        label: "Fashion Editorial · Art Direction · Campaign Films",
+      },
+    },
+    {
+      slug: "cour-heritage-01",
+      presentation: {
+        label: "Footwear Design · Apparel · Brand Development",
+      },
+    },
+    {
+      slug: "caidens-courage",
+      presentation: {
+        image: "/images/caidens-courage/fashion/couragesweaters.webp",
+        imageAlt:
+          "Folded and laid Courage knit sweaters with embroidered chest marks, ribbed collars, and visible neck labels.",
+        label: "Apparel Design · Embroidery · Consumer Products",
+        href: "/projects/caidens-courage#products-heading",
+        cardLoop: false,
+        previewVideo: false,
+      },
+    },
+    {
+      slug: "moncler-adidas",
+      presentation: {
+        label: "Art Direction · Fashion Campaign · Branded Film",
+      },
+    },
+  ],
+};
+
+function toListedProject(project: CreativeProject): ListedProject {
+  return {
+    slug: project.slug,
+    title: project.title,
+    label: project.label,
+    href: `/projects/${project.slug}`,
+    image: project.image,
+    imageAlt: project.imageAlt,
+    cardLoop: project.cardLoop,
+    previewVideo: project.previewVideo,
+    contain: project.slug === "montage",
+    film: project.slug === "streaming-experience" || project.slug === "genius-sports",
+    restricted: project.slug === "streaming-experience",
+  };
+}
+
+function listingCatalog() {
+  const listed = creativeProjects
     .filter((project) => project.listed !== false && project.showInGrid !== false)
-    .slice()
-    .sort((a, b) => (rank.get(a.slug) ?? 99) - (rank.get(b.slug) ?? 99));
+    .map(toListedProject);
+  return [...listed, ...listingExtras, ...campaignOnlyListings];
+}
+
+function applyPresentation(
+  project: ListedProject,
+  presentation?: ProjectPresentation,
+): ListedProject {
+  if (!presentation) return project;
+  return {
+    ...project,
+    title: presentation.title ?? project.title,
+    label: presentation.label ?? project.label,
+    href: presentation.href ?? project.href,
+    image: presentation.image ?? project.image,
+    imageAlt: presentation.imageAlt ?? project.imageAlt,
+    objectPosition: presentation.objectPosition ?? project.objectPosition,
+    cardLoop:
+      presentation.cardLoop === false
+        ? undefined
+        : (presentation.cardLoop ?? project.cardLoop),
+    previewVideo:
+      presentation.previewVideo === false
+        ? undefined
+        : (presentation.previewVideo ?? project.previewVideo),
+  };
+}
+
+function listedFromCollection(
+  collection: readonly CollectionEntry[],
+  catalog: Map<string, ListedProject>,
+) {
+  return collection.flatMap((entry) => {
+    const project = catalog.get(entry.slug);
+    if (!project) return [];
+    return [applyPresentation(project, entry.presentation)];
+  });
+}
+
+export function listedProjects(): ListedProject[] {
+  const catalog = new Map(
+    listingCatalog()
+      .filter((project) => project.slug !== "ford-hbcu-go")
+      .map((project) => [project.slug, project]),
+  );
+  const curated = listedFromCollection(allWorkCollection, catalog);
+  const curatedSlugs = new Set(curated.map((project) => project.slug));
+  const extras = [...catalog.values()].filter(
+    (project) => !curatedSlugs.has(project.slug),
+  );
+  return [...curated, ...extras];
+}
+
+export function projectsForFilter(
+  projects: readonly ListedProject[],
+  filter: ProjectFilter,
+) {
+  if (filter === "All Work") return projects;
+  const catalog = new Map(listingCatalog().map((project) => [project.slug, project]));
+  return listedFromCollection(projectCollections[filter], catalog);
 }
 
 export function projectBySlug(slug: string) {

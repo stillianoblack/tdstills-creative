@@ -3,6 +3,8 @@ import { Barlow_Condensed } from "next/font/google";
 import Link from "next/link";
 import styles from "../creative.module.css";
 import about from "./about.module.css";
+import { AboutHashScroll } from "./AboutHashScroll";
+import { storiesRecognitionEntries } from "@/data/stories-slate-content";
 import { buildPageMetadata } from "@/data/site-seo";
 
 const condensed = Barlow_Condensed({
@@ -58,6 +60,7 @@ const worlds = [
 export default function AboutPage() {
   return (
     <div className={`${styles.page} ${about.canvas} ${condensed.variable}`}>
+      <AboutHashScroll />
       <div className={styles.wrap}>
         <section className={about.hero} aria-label="Tarus D. Stills">
           <div className={about.story}>
@@ -233,6 +236,29 @@ export default function AboutPage() {
           </ul>
         </section>
 
+        <section
+          id="awards"
+          className={about.awards}
+          aria-labelledby="awards-heading"
+        >
+          <h2 id="awards-heading">Awards &amp; Recognition.</h2>
+          <div className={about.awardList}>
+            {storiesRecognitionEntries.map((entry) => (
+              <article key={entry.id} className={about.awardItem}>
+                <h3>{entry.title}</h3>
+                <p>
+                  {entry.detail}
+                  {entry.category ? ` · ${entry.category}` : ""}
+                </p>
+              </article>
+            ))}
+          </div>
+          <p className={about.awardNote}>
+            Awards credited to a series or a production team, including the Emmy for
+            Ford x HBCU GO, belong to that larger collaboration.
+          </p>
+        </section>
+
         <section className={about.close} aria-labelledby="close-heading">
           <h2 id="close-heading">
             Great ideas
@@ -242,7 +268,7 @@ export default function AboutPage() {
           <div className={about.closeLinks}>
             <a href="mailto:tarusstills06@gmail.com">tarusstills06@gmail.com</a>
             <a href="https://tarusstills.com">Product &amp; Technology Portfolio</a>
-            <Link href="/awards">Awards</Link>
+            <Link href="/about#awards">Awards</Link>
             <Link href="/contact">Contact</Link>
           </div>
         </section>

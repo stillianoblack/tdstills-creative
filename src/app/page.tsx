@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed } from "next/font/google";
 import Link from "next/link";
-import { CreativeShowcase } from "./CreativeShowcase";
-import { ProjectBrowser } from "./ProjectBrowser";
-import { TrustedByVideo } from "./TrustedByVideo";
+import { HomeFeaturedWork } from "./HomeFeaturedWork";
+import { HomeHeroStills } from "./HomeHeroStills";
 import styles from "./creative.module.css";
 import home from "./home.module.css";
-import { listedProjects } from "@/data/creative-portfolio";
-import {
-  HOME_META_DESCRIPTION,
-  buildPageMetadata,
-  pageTitle,
-} from "@/data/site-seo";
 
 const condensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -19,16 +12,44 @@ const condensed = Barlow_Condensed({
   variable: "--font-condensed",
 });
 
-export const metadata: Metadata = buildPageMetadata({
-  title: pageTitle("Creative Director & Creative Technologist"),
-  description: HOME_META_DESCRIPTION,
-  path: "/",
-  absoluteTitle: true,
-});
+const HOME_TITLE = "TD Stills — Multidisciplinary Creative Director";
+const HOME_DESCRIPTION =
+  "Tarus D. Stills is a Los Angeles-based creative director working across brand development, character IP, film, consumer products, fashion, and interactive experiences.";
+const HOME_OG_TITLE = "TD Stills — Creative Direction, Brand & Entertainment";
+const HOME_OG_DESCRIPTION =
+  "Selected work spanning original intellectual property, brand campaigns, fashion, film, and interactive media.";
+const HOME_SHARE_IMAGE = "/images/home/caidens-courage-share.jpg";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  authors: [{ name: "Tarus D. Stills" }],
+  alternates: {
+    canonical: "https://tdstills.com",
+  },
+  openGraph: {
+    title: HOME_OG_TITLE,
+    description: HOME_OG_DESCRIPTION,
+    url: "https://tdstills.com",
+    type: "website",
+    images: [
+      {
+        url: HOME_SHARE_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Caiden and B-4 in a forest clearing from Caiden’s Courage.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_OG_TITLE,
+    description: HOME_OG_DESCRIPTION,
+    images: [HOME_SHARE_IMAGE],
+  },
+};
 
 export default function HomePage() {
-  const selectedProjects = listedProjects();
-
   return (
     <div className={`${styles.page} ${styles.home} ${home.canvas} ${condensed.variable}`}>
       <section className={`${styles.wrap} ${home.hero}`} aria-label="TD Stills">
@@ -39,22 +60,11 @@ export default function HomePage() {
             culture.
           </h1>
         </div>
-        <div className={home.triptych}>
-          <div className={home.still}>
-            <img
-              src="/images/caidens-courage/lifestyle/couragecompanion_lifestlye-800.webp"
-              srcSet="/images/caidens-courage/lifestyle/couragecompanion_lifestlye-480.webp 480w, /images/caidens-courage/lifestyle/couragecompanion_lifestlye-800.webp 800w"
-              sizes="(max-width: 720px) 48vw, 220px"
-              alt="An open Caiden's Courage activity workbook on a wooden desk with colored pencils."
-              width={1769}
-              height={2332}
-            />
-          </div>
+        <HomeHeroStills>
           <div className={home.portrait}>
             <p className={home.roles}>
-              <span>Designer</span>
-              <span>Founder</span>
               <span>Creative Director</span>
+              <span>& Founder</span>
             </p>
             <img
               src="/images/headshots-profiles/CD_TD_Headshot_copy-800.webp"
@@ -66,23 +76,13 @@ export default function HomePage() {
               height={5413}
             />
           </div>
-          <div className={home.still}>
-            <img
-              src="/images/caidens-courage/lifestyle/phoneapp_lifestlye-800.webp"
-              srcSet="/images/caidens-courage/lifestyle/phoneapp_lifestlye-480.webp 480w, /images/caidens-courage/lifestyle/phoneapp_lifestlye-800.webp 800w"
-              sizes="(max-width: 720px) 48vw, 220px"
-              alt="A phone showing the Caiden's Courage Focus Flight screen, set on a stack of books."
-              width={1769}
-              height={2332}
-            />
-          </div>
-        </div>
+        </HomeHeroStills>
         <div className={home.intro}>
           <p>
-            Tarus D. Stills is a multidisciplinary creative director and creative
-            technologist working at the intersection of brand strategy, storytelling
-            and product innovation. Building brands, launching experiences and
-            creating new opportunities for growth.
+            I&apos;m Tarus D. Stills, a multidisciplinary creative director and
+            founder. I build brands, create original worlds, and lead teams that
+            bring stories to life across entertainment, design, technology, and
+            culture.
           </p>
           <a className={home.explore} href="#selected-projects">
             Explore selected work ↓
@@ -90,40 +90,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CreativeShowcase />
-
-      <section className={`${styles.reel} ${styles.wrap}`} aria-label="Demo reel">
-        <div className={styles.reelFrame}>
-          <TrustedByVideo
-            src="/videos/demo_2026_1-web.mp4"
-            poster="/videos/demo_2026_1-poster.jpg"
-            ariaLabel="Demo reel"
-          />
-        </div>
-        <p className={home.caption}>
-          A selection of work across entertainment, sports, technology, and original
-          storytelling.
-        </p>
-      </section>
-
-      <div className={`${styles.wrap} ${home.transition}`}>
-        <span>Design. Technology. Storytelling.</span>
-        <span>Selected Work / 2026</span>
-      </div>
-
-      <section id="selected-projects" className={styles.section} aria-labelledby="selected-work-heading">
-        <div className={styles.wrap}>
-          <div className={styles.sectionHead}>
-            <h2 id="selected-work-heading" className={styles.sectionTitle}>
-              Selected Projects
-            </h2>
-            <Link className={styles.sectionLink} href="/projects">
-              All projects
-            </Link>
-          </div>
-          <ProjectBrowser projects={selectedProjects} fullSlug={null} syncHash />
-        </div>
-      </section>
+      <HomeFeaturedWork />
 
       <section className={`${styles.wrap} ${home.close}`} aria-labelledby="close-heading">
         <h2 id="close-heading">

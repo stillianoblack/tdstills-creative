@@ -63,6 +63,7 @@ export const SITEMAP_PATHS = [
   "/",
   "/projects",
   "/projects/genius-sports",
+  "/projects/state-farm",
   "/projects/cartoon-network",
   "/projects/amira-learning",
   "/projects/caidens-courage",

@@ -12,6 +12,7 @@ import { CartoonNetworkStudy } from "../../CartoonNetworkStudy";
 import { GeniusSportsStudy } from "../../GeniusSportsStudy";
 import { HbcugoFootball, HbcugoRelaunch } from "../../HbcugoRelaunch";
 import { MontageStudy } from "../../MontageStudy";
+import { StateFarmBrandStudy } from "../../StateFarmBrandStudy";
 import { LoopFilm } from "../../LoopFilm";
 import { ResponsiveImg } from "../../ResponsiveImg";
 import { TrustedByVideo } from "../../TrustedByVideo";
@@ -46,12 +47,37 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
   if (project.slug === "state-farm") {
-    return buildPageMetadata({
-      title: project.title,
-      description: project.overview,
-      path: `/projects/${project.slug}`,
-      robots: { index: false, follow: true },
-    });
+    const title = "State Farm — Creative Direction, Digital Experiences & Motion Design | TD Stills";
+    const description =
+      "Creative direction, digital experiences, and motion design for State Farm, including customer journey strategy, interface design, and workplace display animation.";
+    const image = "/images/state-farm/state-farm-og.jpg";
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical: "/projects/state-farm" },
+      openGraph: {
+        title,
+        description,
+        url: absoluteUrl("/projects/state-farm"),
+        siteName: SITE_NAME,
+        type: "website",
+        images: [
+          {
+            url: image,
+            width: 1200,
+            height: 675,
+            type: "image/jpeg",
+            alt: "State Farm workplace display animation introducing Web Applications.",
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: [image],
+      },
+    };
   }
   if (project.slug === "hbcu-go") {
     const title = "HBCU GO — Creative Leadership & Brand Development | TD Stills";
@@ -143,6 +169,7 @@ export default async function ProjectPage({ params }: PageProps) {
   const isAmira = project.slug === "amira-learning";
   const isGenius = project.slug === "genius-sports";
   const isFox = project.slug === "streaming-experience";
+  const isStateFarm = project.slug === "state-farm";
   const isEditorial =
     isCaiden ||
     isCaidenCampaigns ||
@@ -152,7 +179,8 @@ export default async function ProjectPage({ params }: PageProps) {
     isMontage ||
     isAmira ||
     isGenius ||
-    isFox;
+    isFox ||
+    isStateFarm;
   const showOriginSketches = false;
 
   const sections = [
@@ -181,6 +209,8 @@ export default async function ProjectPage({ params }: PageProps) {
         <AmiraLearningStudy />
       ) : isFox ? (
         <FoxOneStudy />
+      ) : isStateFarm ? (
+        <StateFarmBrandStudy />
       ) : isCaidenCampaigns ? (
         <CaidenCampaigns />
       ) : isCaidenInteractive ? (
@@ -423,7 +453,7 @@ export default async function ProjectPage({ params }: PageProps) {
               </Link>
             </p>
           </div>
-        ) : isHbcu || isCartoon || isMontage || isGenius || isAmira || isFox || isCaidenCampaigns || isCaidenInteractive ? null : <div className={styles.projectBody}>
+        ) : isHbcu || isCartoon || isMontage || isGenius || isAmira || isFox || isStateFarm || isCaidenCampaigns || isCaidenInteractive ? null : <div className={styles.projectBody}>
           {isCaiden && showOriginSketches ? (
             <section className={styles.originSection} aria-labelledby="origin-heading">
               <p className={styles.b4Kicker}>Visual Development / Storytelling</p>

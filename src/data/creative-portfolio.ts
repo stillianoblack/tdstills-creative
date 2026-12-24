@@ -423,35 +423,26 @@ export const creativeProjects: CreativeProject[] = [
   {
     slug: "state-farm",
     title: "State Farm",
-    label: "Design Systems",
+    categories: ["Branding", "Interactive", "Campaigns & Film"],
+    label: "Creative Direction, Digital Experiences & Motion Design",
+    eyebrow: "Creative Direction / Motion Design / Digital Experiences",
     discipline: "Creative Direction",
-    listed: false,
-    image: "/images/Selected%20Works/StateFarm/state-farm-hero.webp",
-    imageAlt: "State Farm digital experience",
+    image: "/images/state-farm/state-farm-card-1280.webp",
+    imageAlt:
+      "State Farm workplace display animation introducing Web Applications.",
+    cardLoop: "/videos/home/state-farm-preview.mp4",
+    previewVideo: "/videos/home/state-farm-preview.mp4",
+    featuredVideo:
+      "/videos/state-farm-environmental-motion/WelcomeScreen-ISD-1080p.mp4",
+    showHeaderStill: false,
+    leadWithOverview: true,
     overview:
-      "Design-system and experience architecture work across State Farm products, including a claims journey organized around customer situations.",
-    challenge:
-      "Customers needed a clearer way to begin, understand their options, and take the next step without the experience mirroring internal structure.",
-    role:
-      "Principal UX Architect on strategic initiatives spanning product, design, engineering, research, and content.",
-    approach:
-      "Establish a shared architecture, then shape the claims experience around clarity, confidence, guidance, accessibility, and an obvious next action.",
-    execution:
-      "Global experience architecture, product hubs, and claims journeys designed to work across devices.",
-    gallery: [
-      {
-        src: "/images/Selected%20Works/StateFarm/state-farm-architecture-map.webp",
-        alt: "State Farm experience architecture",
-      },
-      {
-        src: "/images/Selected%20Works/StateFarm/state-farm-claims-hero.webp",
-        alt: "State Farm claims experience",
-      },
-      {
-        src: "/images/Selected%20Works/StateFarm/state-farm-product-hubs.webp",
-        alt: "State Farm product hubs",
-      },
-    ],
+      "My work at State Farm brought together customer journey strategy, digital design and motion graphics. I contributed to how the brand communicated across customer-facing digital experiences and internal technology environments.",
+    challenge: "",
+    role: "Principal User Experience Architect. Led a multidisciplinary team of three designers and two content strategists.",
+    approach: "",
+    execution: "",
+    gallery: [],
   },
   {
     slug: "amira-learning",
@@ -844,6 +835,17 @@ const allWorkCollection: readonly CollectionEntry[] = [
     },
   },
   {
+    slug: "state-farm",
+    presentation: {
+      label: "Creative Direction, Digital Experiences & Motion Design",
+      image: "/images/state-farm/state-farm-card-1280.webp",
+      imageAlt:
+        "State Farm workplace display animation introducing Web Applications.",
+      cardLoop: "/videos/home/state-farm-preview.mp4",
+      previewVideo: "/videos/home/state-farm-preview.mp4",
+    },
+  },
+  {
     slug: "cour-heritage-01",
     presentation: {
       label: "Footwear Design · Apparel · Brand Development",
@@ -925,6 +927,12 @@ const projectCollections: Record<ProjectCategory, readonly CollectionEntry[]> = 
         label: "Footwear Design · Apparel · Brand Development",
       },
     },
+    {
+      slug: "state-farm",
+      presentation: {
+        label: "Creative Direction · Digital Experiences · Motion Design",
+      },
+    },
   ],
   "Campaigns & Film": [
     { slug: "moncler-adidas" },
@@ -938,6 +946,12 @@ const projectCollections: Record<ProjectCategory, readonly CollectionEntry[]> = 
     { slug: "fashion" },
     { slug: "ford-hbcu-go" },
     { slug: "film" },
+    {
+      slug: "state-farm",
+      presentation: {
+        label: "Creative Direction · Motion Design · Digital Experiences",
+      },
+    },
   ],
   Interactive: [
     { slug: "genius-sports" },
@@ -962,6 +976,12 @@ const projectCollections: Record<ProjectCategory, readonly CollectionEntry[]> = 
       },
     },
     { slug: "montage" },
+    {
+      slug: "state-farm",
+      presentation: {
+        label: "Digital Experiences · Creative Direction · Motion Design",
+      },
+    },
   ],
   Fashion: [
     {
@@ -1081,3 +1101,4 @@ export function projectsForFilter(
 export function projectBySlug(slug: string) {
   return creativeProjects.find((project) => project.slug === slug);
 }
+

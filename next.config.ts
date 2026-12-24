@@ -63,13 +63,6 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/projects/state-farm",
-        headers: [
-          ...securityHeaders,
-          { key: "X-Robots-Tag", value: "noindex, follow" },
-        ],
-      },
-      {
         source: "/:path*",
         headers: securityHeaders,
       },
@@ -81,6 +74,11 @@ const nextConfig: NextConfig = {
         source: "/projects/fox-one",
         destination: "/projects",
         permanent: false,
+      },
+      {
+        source: "/projects/state-farm-environmental-motion",
+        destination: "/projects/state-farm",
+        permanent: true,
       },
       {
         source: "/projects/streaming-experience",

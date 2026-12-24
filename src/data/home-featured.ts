@@ -171,6 +171,21 @@ export const homeFeaturedProjects: HomeFeaturedProject[] = [
     fit: "cover",
   },
   {
+    id: "state-farm",
+    href: "/projects/state-farm",
+    title: "State Farm",
+    descriptor: "Creative Direction, Digital Experiences & Motion Design",
+    image: "/images/state-farm/state-farm-card-1280.webp",
+    imageAlt:
+      "State Farm workplace display animation introducing Web Applications.",
+    imageWidth: 1280,
+    imageHeight: 720,
+    preview: "/videos/home/state-farm-preview.mp4",
+    objectPosition: "50% 50%",
+    span: "half",
+    fit: "cover",
+  },
+  {
     id: "film",
     href: "/projects/film",
     title: "Film & Music Videos",

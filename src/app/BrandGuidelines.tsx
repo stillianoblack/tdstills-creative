@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./creative.module.css";
+import { ResponsiveImg } from "./ResponsiveImg";
 
 const GUIDES = [
   {
@@ -105,7 +106,7 @@ export function BrandGuidelines() {
               aria-label={`View ${guide.label} at full resolution`}
               onClick={() => setIndex(guideIndex)}
             >
-              <img
+              <ResponsiveImg
                 src={guide.src}
                 alt={guide.alt}
                 width={4061}

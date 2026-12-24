@@ -2,6 +2,8 @@
 
 import styles from "./creative.module.css";
 import { posterFor, useViewportFilm } from "./playback";
+import { ResponsiveImg } from "./ResponsiveImg";
+import { responsiveImage } from "@/data/caiden-responsive";
 
 const slides = [
   {
@@ -33,16 +35,28 @@ const slides = [
 
 function StoryVideo({ src, label }: { src: string; label: string }) {
   const poster = posterFor(src);
+  const posterSrc = responsiveImage(poster)?.src ?? poster;
   const { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual } =
     useViewportFilm(src);
 
   return (
-    <div ref={rootRef} className={styles.stillFilm}>
-      <img src={poster} alt={label} width={1080} height={1350} decoding="async" />
+    <div
+      ref={rootRef}
+      className={styles.stillFilm}
+      data-playing={playing ? "true" : "false"}
+    >
+      <ResponsiveImg
+        src={poster}
+        alt={label}
+        width={1080}
+        height={1350}
+        decoding="async"
+        loading="lazy"
+      />
       <video
         ref={videoRef}
         className={playing ? styles.stillOn : undefined}
-        poster={poster}
+        poster={posterSrc}
         playsInline
         loop
         muted

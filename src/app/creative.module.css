@@ -2571,11 +2571,28 @@
   grid-column: 4 / span 2;
 }
 
+.storyCard .stillFilm {
+  overflow: hidden;
+  background: #111;
+}
+
+.storyCard .stillFilm > img,
 .storyCard video {
   display: block;
   width: 100%;
   height: auto;
+  max-width: 100%;
   background: transparent;
+  object-fit: contain;
+}
+
+.storyCard .stillFilm > video {
+  height: 100%;
+  object-fit: contain;
+}
+
+.storyCard .stillFilm[data-playing="true"] > img {
+  opacity: 0;
 }
 
 .storyCard figcaption {
@@ -2918,12 +2935,6 @@
   .storyCard:nth-child(4),
   .storyCard:nth-child(5) {
     grid-column: auto;
-  }
-
-  .storyCard:nth-child(5) {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc(50% - clamp(0.5rem, 1.5vw, 0.875rem));
   }
 
   .related {
@@ -3315,9 +3326,15 @@
 }
 
 .guideSky {
-  background: url("/images/caidens-courage/b4/focusflame_game_background.webp") center / cover no-repeat;
+  background: url("/images/caidens-courage/b4/focusflame_game_background-828.webp") center / cover no-repeat;
   filter: blur(4px) saturate(0.82);
   transform: scale(1.08);
+}
+
+@media (min-width: 829px) {
+  .guideSky {
+    background-image: url("/images/caidens-courage/b4/focusflame_game_background-1280.webp");
+  }
 }
 
 .guideShade {

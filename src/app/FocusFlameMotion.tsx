@@ -2,6 +2,8 @@
 
 import styles from "./creative.module.css";
 import { useViewportFilm } from "./playback";
+import { ResponsiveImg } from "./ResponsiveImg";
+import { responsiveImage } from "@/data/caiden-responsive";
 
 type InlineFilmProps = {
   src: string;
@@ -12,6 +14,7 @@ type InlineFilmProps = {
 };
 
 function InlineFilm({ src, poster, width, height, label }: InlineFilmProps) {
+  const posterSrc = responsiveImage(poster)?.src ?? poster;
   const { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual } =
     useViewportFilm(src);
 
@@ -19,11 +22,11 @@ function InlineFilm({ src, poster, width, height, label }: InlineFilmProps) {
     <div ref={rootRef} className={styles.flameFilm}>
       <div className={styles.flameMedia}>
         <div className={styles.stillFilm}>
-          <img src={poster} alt="" width={width} height={height} decoding="async" />
+          <ResponsiveImg src={poster} alt="" width={width} height={height} decoding="async" />
           <video
             ref={videoRef}
             className={playing ? styles.stillOn : undefined}
-            poster={poster}
+            poster={posterSrc}
             muted
             playsInline
             loop

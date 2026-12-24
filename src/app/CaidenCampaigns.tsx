@@ -5,6 +5,7 @@ import { TrustedByVideo } from "./TrustedByVideo";
 import { SocialStorytelling } from "./SocialStorytelling";
 import { caidenBrandTraction } from "@/data/caiden-traction";
 import styles from "./creative.module.css";
+import { ResponsiveImg } from "./ResponsiveImg";
 
 function CampaignBrief({
   insight,
@@ -67,7 +68,7 @@ export function CaidenCampaigns() {
             <MastheadFilm />
             <figcaption>YouTube Masthead · Motion Advertising</figcaption>
           </figure>
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/b4/campaigns/focusisyourflame_campaign-display.webp"
             alt="Focus Is Your Flame integrated campaign on a cinematic ground, with the desktop experience, mobile experience, and email marketing."
             width={5184}
@@ -75,7 +76,7 @@ export function CaidenCampaigns() {
             loading="lazy"
             decoding="async"
           />
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/b4/campaigns/bannermockup_focusflame.webp"
             alt="Focus Is Your Flame advertisement presented in a bus-shelter display."
             width={1500}
@@ -131,13 +132,13 @@ export function CaidenCampaigns() {
           objective="Build an emotional connection with children, families, and educators."
         />
         <div className={styles.hbcuStack}>
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign%20copy.webp"
             alt="Different Minds. Extraordinary Power. campaign composition with character illustrations, photography, and brand typography."
             width={1728}
             height={1117}
           />
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign_2.webp?v=2"
             alt="Different Minds. Extraordinary Power. campaign prints, including a camp progress card, a counselor quote, and Join the Brave Mind Club."
             width={1728}
@@ -146,7 +147,7 @@ export function CaidenCampaigns() {
             decoding="async"
           />
           <figure className={styles.campaignStill}>
-            <img
+            <ResponsiveImg
               className={styles.conceptStill}
               src="/images/caidens-courage/b4/campaigns/outdoorad_campaign.webp"
               alt="Bus-shelter billboard concept for Different Minds. Extraordinary Power."
@@ -171,7 +172,7 @@ export function CaidenCampaigns() {
           </figcaption>
         </figure>
         <figure className={styles.socialBanner}>
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/b4/campaigns/socialmedia_campaign%20copy.webp"
             alt="Six Facebook advertisements for Caiden's Courage, shown together as one campaign presentation."
             width={1728}
@@ -199,7 +200,7 @@ export function CaidenCampaigns() {
           objective="Drive seasonal sales, product discovery, and brand affinity."
         />
         <div className={styles.hbcuStack}>
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/b4/campaigns/Seasonofcourage.webp"
             alt="The Season of Courage holiday campaign board, with the gift bundle, holiday card, graphic novel, workbook, and character stickers."
             width={1728}
@@ -207,7 +208,7 @@ export function CaidenCampaigns() {
             loading="lazy"
             decoding="async"
           />
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/b4/campaigns/seasonofcourage_holidaycard.webp"
             alt="Season of Courage holiday card, with the illustrated cover beside an open card that reads Stay Golden."
             width={1728}
@@ -215,7 +216,7 @@ export function CaidenCampaigns() {
             loading="lazy"
             decoding="async"
           />
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/b4/campaigns/seasonofcourage_phone.webp"
             alt="A hand holding a phone showing a Season of Courage social advertisement."
             width={1500}
@@ -223,7 +224,7 @@ export function CaidenCampaigns() {
             loading="lazy"
             decoding="async"
           />
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/b4/campaigns/seasonofcourage_campaign.webp"
             alt="Season of Courage integrated campaign on a navy ground, with the desktop landing page, mobile experience, and email marketing."
             width={1728}

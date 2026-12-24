@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import styles from "./creative.module.css";
+import { ResponsiveImg } from "./ResponsiveImg";
 
 export function CaidenLetters() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -54,7 +55,7 @@ export function CaidenLetters() {
   return (
     <section ref={sectionRef} className={styles.letters} aria-label="Recommendations">
       <figure className={styles.letterAmber} data-letter="amber">
-        <img
+        <ResponsiveImg
           src="/images/caidens-courage/testimonials/Amber_rec.webp"
           alt="Amber's recommendation of Caiden's Courage as a classroom read-aloud."
           width={2067}
@@ -64,7 +65,7 @@ export function CaidenLetters() {
         />
       </figure>
       <figure className={styles.letterEj} data-letter="ej">
-        <img
+        <ResponsiveImg
           src="/images/caidens-courage/testimonials/ej_rec.webp"
           alt="EJ's recommendation of Caiden's Courage."
           width={2067}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import styles from "./page.module.css";
 import { posterFor, useViewportFilm } from "./playback";
+import { responsiveImage } from "@/data/caiden-responsive";
 
 type TrustedByVideoProps = {
   src: string;
@@ -104,7 +105,8 @@ export function TrustedByVideo({
   const { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual } =
     useViewportFilm(src, autoplay);
   const [muted, setMuted] = useState(true);
-  const posterSrc = poster ?? posterFor(src);
+  const rawPoster = poster ?? posterFor(src);
+  const posterSrc = responsiveImage(rawPoster)?.src ?? rawPoster;
 
   const toggleFullscreen = () => {
     const node = rootRef.current;

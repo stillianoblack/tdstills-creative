@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./creative.module.css";
+import { ResponsiveImg } from "./ResponsiveImg";
 
 const frames = [
   {
@@ -157,7 +158,7 @@ export function RetailReel() {
 
   const slides = (hidden: boolean) =>
     frames.map((frame) => (
-      <img
+      <ResponsiveImg
         key={`${frame.src}-${hidden ? "b" : "a"}`}
         src={frame.src}
         alt={hidden ? "" : frame.alt}

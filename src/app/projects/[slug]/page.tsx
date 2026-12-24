@@ -13,6 +13,7 @@ import { GeniusSportsStudy } from "../../GeniusSportsStudy";
 import { HbcugoFootball, HbcugoRelaunch } from "../../HbcugoRelaunch";
 import { MontageStudy } from "../../MontageStudy";
 import { LoopFilm } from "../../LoopFilm";
+import { ResponsiveImg } from "../../ResponsiveImg";
 import { TrustedByVideo } from "../../TrustedByVideo";
 import styles from "../../creative.module.css";
 import {
@@ -189,8 +190,9 @@ export default async function ProjectPage({ params }: PageProps) {
           <p className={styles.kicker}>Product Marketing · Creative Direction · Brand Development</p>
           <h1 className={styles.caidenTitle}>{project.title}</h1>
           <div className={`${styles.brandHeroFrame} ${styles.tightHero}`}>
-            <img
+            <ResponsiveImg
               src={project.image}
+              sizes="100vw"
               alt={project.imageAlt}
               width={1728}
               height={1117}
@@ -225,8 +227,9 @@ export default async function ProjectPage({ params }: PageProps) {
             </dl>
           </section>
           <figure className={styles.emblemBanner}>
-            <img
+            <ResponsiveImg
               src="/images/caidens-courage/brand-system/heritage_c_threaded.webp"
+              sizes="100vw"
               alt="Embroidered Courage emblem on navy cloth."
               width={8640}
               height={2055}
@@ -254,7 +257,7 @@ export default async function ProjectPage({ params }: PageProps) {
               A brand brought to life.
             </h2>
             <figure className={styles.graphicPlate}>
-              <img
+              <ResponsiveImg
                 src="/images/caidens-courage/brand-system/Caiden_brandsystem_cards-display.webp"
                 alt="Eight-panel Caiden's Courage brand system, with classroom photographs, student artwork, and graphic language."
                 width={2880}
@@ -279,7 +282,7 @@ export default async function ProjectPage({ params }: PageProps) {
             </div>
             <div className={styles.sketchStack}>
               <figure>
-                <img
+                <ResponsiveImg
                   src="/images/caidens-courage/sketches/Courage_Caiden-display.webp"
                   alt="Caiden character sketches and turnaround, with oversized courage lettering."
                   width={4048}
@@ -290,7 +293,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 <figcaption>Caiden</figcaption>
               </figure>
               <figure>
-                <img
+                <ResponsiveImg
                   src="/images/caidens-courage/sketches/curiosity_Miranda-display.webp"
                   alt="Miranda character sketches and turnaround, with oversized curiosity lettering."
                   width={4048}
@@ -301,7 +304,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 <figcaption>Miranda</figcaption>
               </figure>
               <figure>
-                <img
+                <ResponsiveImg
                   src="/images/caidens-courage/photoslider/NewSlider/caiden_brand_sweater_1.webp"
                   alt="Caiden character poses on navy Courage knitwear, with the line Different Minds. Extraordinary Power."
                   width={1920}

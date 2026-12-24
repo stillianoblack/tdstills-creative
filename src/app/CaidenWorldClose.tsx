@@ -3,6 +3,7 @@ import { CaidenRelated } from "./CaidenRelated";
 import { RetailReel } from "./RetailReel";
 import { caidenBrandTraction } from "@/data/caiden-traction";
 import styles from "./creative.module.css";
+import { ResponsiveImg } from "./ResponsiveImg";
 
 export function CaidenWorldClose() {
   return (
@@ -19,7 +20,7 @@ export function CaidenWorldClose() {
           </p>
         </div>
         <div className={styles.worldHero}>
-          <img
+          <ResponsiveImg
             className={styles.conceptStill}
             src="/images/caidens-courage/world/bookonchair_2.webp"
             alt="An open Caiden's Courage graphic novel resting on a cognac leather ottoman."
@@ -31,7 +32,7 @@ export function CaidenWorldClose() {
         </div>
         <div className={styles.worldPair}>
           <div>
-            <img
+            <ResponsiveImg
               className={styles.conceptStill}
               src="/images/caidens-courage/world/Kidbook_1.webp"
               alt="A child in a burgundy cable-knit cardigan holding the Caiden Vale and the Focus Flame graphic novel."
@@ -42,7 +43,7 @@ export function CaidenWorldClose() {
             />
           </div>
           <div>
-            <img
+            <ResponsiveImg
               className={styles.conceptStill}
               src="/images/caidens-courage/world/Kidbook_2.webp"
               alt="A child in an ivory cable-knit sweater and navy trousers holding the Caiden Vale and the Focus Flame graphic novel."
@@ -54,7 +55,7 @@ export function CaidenWorldClose() {
           </div>
         </div>
         <div className={styles.worldHero}>
-          <img
+          <ResponsiveImg
             className={styles.conceptStill}
             src="/images/caidens-courage/photoslider/NewSlider/stickers.webp?v=2"
             alt="Caiden's Courage character stickers on a wooden table with colored pencils and an open gift box."
@@ -67,9 +68,8 @@ export function CaidenWorldClose() {
       </section>
       <section className={styles.digitalBand} aria-label="Website landing page">
         <div className={styles.digitalFrame}>
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/digital/websample_landing.webp?v=3"
-            srcSet="/images/caidens-courage/digital/websample_landing.webp?v=3 2416w"
             sizes="(max-width: 800px) 92vw, 75vw"
             alt="Caiden's Courage website in a browser window, open to the landing page."
             width={2416}
@@ -86,7 +86,7 @@ export function CaidenWorldClose() {
           <span>We built a children&apos;s universe.</span>
         </h2>
         <div className={styles.digitalWorks}>
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/mobile/mobile_courage_mockup_hand.webp"
             alt="A hand holding a phone open to the Caiden's Courage weekly adventures screen."
             width={2250}
@@ -94,7 +94,7 @@ export function CaidenWorldClose() {
             loading="lazy"
             decoding="async"
           />
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/digital/PhoneScreens_CC-display.webp"
             alt="Four Caiden's Courage phone screens: kids' characters, a feelings question, this week's challenge, and the Courage portal."
             width={5414}
@@ -102,7 +102,7 @@ export function CaidenWorldClose() {
             loading="lazy"
             decoding="async"
           />
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/digital/desktopScreens_CC-display.webp"
             alt="The Caiden's Courage desktop adventure map, Finding Your Voice, shown in a browser window."
             width={5414}
@@ -137,7 +137,7 @@ export function CaidenWorldClose() {
           </p>
         </div>
         <figure className={styles.fashionStack}>
-          <img
+          <ResponsiveImg
             className={styles.conceptStill}
             src="/images/caidens-courage/photoslider/NewSlider/caiden_brand_sweater_3.webp"
             alt="Produced Courage sweaters: folded knitwear, an embroidered C, a Caiden's Courage neck label, and a character embroidered on navy."
@@ -146,7 +146,7 @@ export function CaidenWorldClose() {
             loading="lazy"
             decoding="async"
           />
-          <img
+          <ResponsiveImg
             className={styles.conceptStill}
             src="/images/caidens-courage/fashion/fashion_slider_2.webp"
             alt="Produced Courage sweaters in cream and burgundy, with the embroidered Caiden's Courage mark and neck label."
@@ -158,10 +158,9 @@ export function CaidenWorldClose() {
           <figcaption>COURAGE Lifestyle — Apparel Collection, 2026.</figcaption>
         </figure>
         <figure className={styles.fashionStack}>
-          <img
+          <ResponsiveImg
             className={styles.conceptStill}
             src="/images/cour-heritage/coursneakers_signature.webp"
-            srcSet="/images/cour-heritage/coursneakers_signature-800.webp 800w, /images/cour-heritage/coursneakers_signature.webp 1354w, /images/cour-heritage/coursneakers_signature-2432.webp 2432w"
             sizes="(min-width: 800px) 1216px, calc(100vw - 32px)"
             alt="COUR Heritage 01 signature edition in powder blue."
             width={2432}
@@ -190,10 +189,9 @@ export function CaidenWorldClose() {
         </div>
         <figure className={styles.retailSet}>
           <div>
-            <img
+            <ResponsiveImg
               className={styles.conceptStill}
               src="/images/caidens-courage/retail/caidenscourage_retail-2400.webp"
-              srcSet="/images/caidens-courage/retail/caidenscourage_retail-1280.webp 1280w, /images/caidens-courage/retail/caidenscourage_retail-2400.webp 2400w"
               sizes="(min-width: 800px) 1216px, 100vw"
               alt="Concept storefront for Caiden's Courage, with apparel, books, and character displays in the windows."
               width={2400}
@@ -216,10 +214,9 @@ export function CaidenWorldClose() {
           <p>The graphic novel and companion workbook are published books.</p>
         </div>
         <div className={styles.packHeroFrame}>
-          <img
+          <ResponsiveImg
             className={`${styles.packHero} ${styles.conceptStill}`}
             src="/images/caidens-courage/b4/packaging/packaging_hero-2400.webp"
-            srcSet="/images/caidens-courage/b4/packaging/packaging_hero-1280.webp 1280w, /images/caidens-courage/b4/packaging/packaging_hero-2400.webp 2400w"
             sizes="(min-width: 800px) 1216px, 100vw"
             alt="Caiden's Courage packaging with boxes, tape, and a mailer"
             width={2400}
@@ -228,7 +225,7 @@ export function CaidenWorldClose() {
         </div>
         <figure className={styles.packQuad}>
           <div>
-            <img
+            <ResponsiveImg
               className={styles.conceptStill}
               src="/images/caidens-courage/b4/packaging/packaging_image_2.webp"
               alt="Focus Is Your Flame packaging tape roll."
@@ -239,7 +236,7 @@ export function CaidenWorldClose() {
             />
           </div>
           <div>
-            <img
+            <ResponsiveImg
               className={styles.conceptStill}
               src="/images/caidens-courage/b4/packaging/packaging_image_3.webp"
               alt="Focus Is Your Flame tape on a mailer."
@@ -250,7 +247,7 @@ export function CaidenWorldClose() {
             />
           </div>
           <div>
-            <img
+            <ResponsiveImg
               className={styles.conceptStill}
               src="/images/caidens-courage/b4/packaging/packaging_image_4.webp"
               alt="Focus Is Your Flame tape artwork."
@@ -261,7 +258,7 @@ export function CaidenWorldClose() {
             />
           </div>
           <div>
-            <img
+            <ResponsiveImg
               className={styles.conceptStill}
               src="/images/caidens-courage/b4/packaging/packaging_image_1.webp"
               alt="Stacked boxes wrapped in Focus Is Your Flame tape."
@@ -274,7 +271,7 @@ export function CaidenWorldClose() {
           <figcaption>Packaging</figcaption>
         </figure>
         <figure className={styles.fulfillment}>
-          <img
+          <ResponsiveImg
             src="/images/caidens-courage/b4/packaging/courageboxes.webp"
             alt="Customers receiving Caiden's Courage, including a delivered box, an unboxing, and orders packed for fulfillment."
             width={1728}
@@ -296,7 +293,7 @@ export function CaidenWorldClose() {
             Angeles Comic Con.
           </p>
         </div>
-        <img
+        <ResponsiveImg
           className={styles.conImage}
           src="/images/caidens-courage/b4/realworld/ComicCon_grid.webp"
           alt="Readers and families holding Caiden's Courage graphic novels and workbooks at Los Angeles Comic Con."
@@ -331,7 +328,7 @@ export function CaidenWorldClose() {
         </div>
       </section>
       <figure className={styles.brandBleed}>
-        <img
+        <ResponsiveImg
           src="/images/caidens-courage/b4/campaigns/Caiden_brandsystem.webp"
           alt="Caiden's Courage brand system, covering logo, color, typography, character identity, digital interfaces, and campaign applications."
           width={2880}
@@ -391,7 +388,7 @@ export function CaidenWorldClose() {
         <div className={styles.campaignPreview}>
           <Link href="/projects/caidens-courage-campaigns#focus-flame">
             <span className={styles.campaignThumb}>
-              <img
+              <ResponsiveImg
                 src="/images/caidens-courage/b4/packaging/packaging_hero.webp"
                 alt="Focus Is Your Flame packaging, with branded boxes, a mailer, and a roll of campaign tape."
                 width={3174}
@@ -404,7 +401,7 @@ export function CaidenWorldClose() {
           </Link>
           <Link href="/projects/caidens-courage-campaigns#different-minds">
             <span className={styles.campaignThumb}>
-              <img
+              <ResponsiveImg
                 src="/images/caidens-courage/b4/campaigns/DifferentMinds_Campaign%20copy.webp"
                 alt="Different Minds. Extraordinary Power. campaign composition."
                 width={1728}
@@ -417,7 +414,7 @@ export function CaidenWorldClose() {
           </Link>
           <Link href="/projects/caidens-courage-campaigns#season-of-courage">
             <span className={styles.campaignThumb}>
-              <img
+              <ResponsiveImg
                 src="/images/caidens-courage/b4/campaigns/Seasonofcourage.webp"
                 alt="The Season of Courage holiday campaign board."
                 width={1728}

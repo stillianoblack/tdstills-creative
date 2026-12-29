@@ -9,7 +9,7 @@ export function Lookbook() {
       className={`${styles.wrap} ${styles.campaign} ${styles.campaignFollow}`}
       aria-labelledby="lookbook-title"
     >
-      <p className={styles.index}>04 / 05</p>
+      <p className={styles.index}>04 / 06</p>
       <p className={styles.eyebrow}>Fashion Film / Collection Lookbook</p>
       <h2 id="lookbook-title" className={styles.campaignTitle}>
         Eveningwear in Motion.

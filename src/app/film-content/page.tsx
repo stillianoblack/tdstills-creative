@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-/** Legacy route — Film now lives under Content Strategy. */
-export default function FilmContentPage() {
-  redirect("/content-strategy#film");
+/** Legacy Films route — Film now lives on the Work page Campaigns & Film tab. */
+export default function FilmContentRedirectPage() {
+  redirect("/projects?category=campaigns");
 }

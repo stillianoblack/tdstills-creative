@@ -46,12 +46,14 @@ const frames = [
     alt: "A child in a produced cream Courage sweater holding a blue companion.",
     width: 1800,
     height: 1016,
+    supporting: true,
   },
   {
     src: "/images/caidens-courage/retail/retail_kids_3.webp",
     alt: "A child in a produced lilac Courage sweater holding a purple companion.",
     width: 1800,
     height: 1016,
+    supporting: true,
   },
 ] as const;
 
@@ -160,6 +162,7 @@ export function RetailReel() {
     frames.map((frame) => (
       <ResponsiveImg
         key={`${frame.src}-${hidden ? "b" : "a"}`}
+        className={"supporting" in frame && frame.supporting ? styles.retailSupport : undefined}
         src={frame.src}
         alt={hidden ? "" : frame.alt}
         width={frame.width}

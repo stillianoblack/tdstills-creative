@@ -97,8 +97,20 @@ const jsonLd = {
       creator: { "@type": "Person", name: "Tarus D. Stills" },
       creditText: "Creative & Art Direction — Tarus D. Stills",
     },
+    {
+      "@type": "CreativeWork",
+      name: "Focus Is Your Flame.",
+      creator: { "@type": "Person", name: "Tarus D. Stills" },
+      creditText: "Creative Direction · Illustration · Apparel Design · Product Development",
+    },
   ],
 };
+
+const APPAREL_SIZES = "(min-width: 800px) 1360px, calc(100vw - 24px)";
+
+function apparelSrcSet(file: string) {
+  return `/images/caidens-courage/apparel/${file}-828.webp 828w, /images/caidens-courage/apparel/${file}-1280.webp 1280w, /images/caidens-courage/apparel/${file}.webp 1354w`;
+}
 
 export default function FashionPage() {
   return (
@@ -129,7 +141,7 @@ export default function FashionPage() {
       </section>
 
       <section className={`${styles.wrap} ${styles.campaign}`} aria-labelledby="black-fairy-queen">
-        <p className={styles.index}>01 / 05</p>
+        <p className={styles.index}>01 / 06</p>
         <h2 id="black-fairy-queen" className={styles.campaignTitle}>
           Black Fairy Queen
         </h2>
@@ -168,7 +180,7 @@ export default function FashionPage() {
         className={`${styles.wrap} ${styles.campaign} ${styles.campaignFollow}`}
         aria-labelledby="moncler-adidas"
       >
-        <p className={styles.index}>02 / 05</p>
+        <p className={styles.index}>02 / 06</p>
         <FashionFeature />
       </section>
 
@@ -176,7 +188,7 @@ export default function FashionPage() {
         className={`${styles.wrap} ${styles.campaign} ${styles.campaignFollow}`}
         aria-labelledby="sea-me"
       >
-        <p className={styles.index}>03 / 05</p>
+        <p className={styles.index}>03 / 06</p>
         <h2 id="sea-me" className={styles.campaignTitle}>
           Sea Me
         </h2>
@@ -216,7 +228,7 @@ export default function FashionPage() {
         className={`${styles.wrap} ${styles.campaign} ${styles.campaignFollow}`}
         aria-labelledby="cour"
       >
-        <p className={styles.index}>05 / 05</p>
+        <p className={styles.index}>05 / 06</p>
         <h2 id="cour" className={styles.campaignTitle}>
           Cour.
         </h2>
@@ -285,6 +297,73 @@ export default function FashionPage() {
             caption="Construction details"
           />
         </div>
+      </section>
+
+      <section
+        id="focus-is-your-flame"
+        className={`${styles.wrap} ${styles.campaign} ${styles.campaignFollow} ${styles.apparelCollection}`}
+        aria-labelledby="focus-is-your-flame-title"
+      >
+        <p className={styles.index}>06 / 06</p>
+        <p className={styles.eyebrow}>Character IP &amp; Consumer Products</p>
+        <h2 id="focus-is-your-flame-title" className={styles.campaignTitle}>
+          Focus Is Your Flame.
+        </h2>
+        <p className={styles.copy}>
+          An extension of the Caiden&apos;s Courage universe into everyday apparel.
+          Original character illustrations and expressive typography bring the story
+          beyond the page, creating wearable pieces for a generation of extraordinary
+          minds.
+        </p>
+        <p className={styles.credit}>
+          Creative Direction · Illustration · Apparel Design · Product Development
+        </p>
+        <div className={styles.apparelStack}>
+          <FashionMedia
+            src="/images/caidens-courage/apparel/tshirt_lifestyle_image_1.webp"
+            srcSet={apparelSrcSet("tshirt_lifestyle_image_1")}
+            sizes={APPAREL_SIZES}
+            alt="Lifestyle campaign for the Focus Is Your Flame T-shirt, with the headline Made for minds that wander and a child wearing the navy graphic shirt."
+            width={1354}
+            height={761}
+            fit="contain"
+            enlarge
+          />
+          <FashionMedia
+            src="/images/caidens-courage/apparel/tshirt_specs_image_2.webp"
+            srcSet={apparelSrcSet("tshirt_specs_image_2")}
+            sizes={APPAREL_SIZES}
+            alt="Technical specification board for the Focus Is Your Flame graphic T-shirt, with front and back garment illustrations, color swatches, and measurements."
+            width={1354}
+            height={761}
+            fit="contain"
+            enlarge
+          />
+          <FashionMedia
+            src="/images/caidens-courage/apparel/tshirt_grid_image_3.webp"
+            srcSet={apparelSrcSet("tshirt_grid_image_3")}
+            sizes={APPAREL_SIZES}
+            alt="Four-panel marketing grid of the Focus Is Your Flame T-shirt on a walnut ground, showing the graphic, fabric, and worn details."
+            width={1354}
+            height={761}
+            fit="contain"
+            enlarge
+          />
+          <FashionMedia
+            src="/images/caidens-courage/apparel/tshirt_comiccon_image_4.webp"
+            srcSet={apparelSrcSet("tshirt_comiccon_image_4")}
+            sizes={APPAREL_SIZES}
+            alt="Los Angeles Comic Con board for Caiden's Courage apparel, with photographs of the produced Focus Is Your Flame T-shirt and the line From the page to the people."
+            width={1354}
+            height={761}
+            fit="contain"
+            enlarge
+          />
+        </div>
+        <p className={styles.apparelCredit}>
+          Lifestyle and product visualizations created with AI-assisted art direction.
+          Original apparel production and LA Comic Con photography documented separately.
+        </p>
       </section>
 
       <section className={`${styles.wrap} ${styles.close}`} aria-labelledby="fashion-close">

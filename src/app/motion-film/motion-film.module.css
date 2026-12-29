@@ -1,0 +1,63 @@
+.hero {
+  gap: 1.15rem;
+  padding: 0.35rem 0 2.4rem;
+}
+
+.hero h1 {
+  max-width: 14ch;
+}
+
+.lead {
+  margin: 0;
+  max-width: 34rem;
+  color: #3c3934;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.reelSection {
+  padding: 0 0 3.5rem;
+}
+
+.sectionTitle {
+  margin: 0 0 1.35rem;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.reel {
+  padding-bottom: 0;
+}
+
+.reel video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  object-fit: contain;
+}
+
+.projects {
+  padding: 0 0 4.5rem;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-bottom: 1.8rem;
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+
+  .reelSection {
+    padding-bottom: 2.6rem;
+  }
+
+  .projects {
+    padding-bottom: 3.25rem;
+  }
+}

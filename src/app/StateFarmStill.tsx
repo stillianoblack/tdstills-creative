@@ -11,6 +11,7 @@ type StateFarmStillProps = {
   caption: string;
   width: number;
   height: number;
+  enlargeSrc?: string;
 };
 
 export function StateFarmStill({
@@ -21,6 +22,7 @@ export function StateFarmStill({
   caption,
   width,
   height,
+  enlargeSrc,
 }: StateFarmStillProps) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -82,7 +84,7 @@ export function StateFarmStill({
           >
             Close
           </button>
-          <img id={titleId} src={src} alt={alt} />
+          <img id={titleId} src={enlargeSrc ?? src} alt={alt} />
         </div>
       ) : null}
     </figure>

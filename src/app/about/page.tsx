@@ -27,16 +27,38 @@ const collaborations = [
   { name: "Cartoon Network", href: "/projects/cartoon-network" },
   { name: "HBCU GO", href: "/projects/hbcu-go" },
   { name: "Amira Learning", href: "/projects/amira-learning" },
-  { name: "State Farm" },
+  { name: "State Farm", href: "/projects/state-farm" },
 ] as const;
 
 const leadershipCapabilities = [
   "Creative Strategy",
-  "Brand Evolution",
+  "Brand Stewardship",
   "Agency Partnerships",
   "Creative Operations",
-  "Team Leadership",
+  "Team Development",
   "Budget & Resource Management",
+] as const;
+
+const leadershipMetrics = [
+  { value: "15+", label: "Years of multidisciplinary creative experience" },
+  { value: "$7.5M", label: "Budget managed at HBCU GO" },
+  { value: "$3M", label: "Budget managed at Primal Screen" },
+  { value: "30+", label: "Cross-functional team members led at HBCU GO" },
+] as const;
+
+const recognitionGroups = [
+  {
+    title: "Awards & Recognition",
+    ids: ["emmy-ford-hbcugo", "telly-cannes", "la-film-festival"],
+  },
+  {
+    title: "Professional Memberships",
+    ids: ["television-academy"],
+  },
+  {
+    title: "Selected Production Credits",
+    ids: ["feature-14-day", "lil-baby-video"],
+  },
 ] as const;
 
 const capabilities = [
@@ -100,14 +122,14 @@ export default function AboutPage() {
             </div>
             <div className={about.bio}>
               <p>
-                Tarus D. Stills is a multidisciplinary creative director, designer, and
-                creative technologist working at the intersection of design, technology,
-                and storytelling.
+                Tarus D. Stills is a multidisciplinary creative director, designer and
+                creative technologist working across entertainment, sports, fashion,
+                education and digital experiences.
               </p>
               <p>
-                With over 15 years of experience across entertainment, sports, education,
-                and technology, his work spans brand development, visual storytelling,
-                motion, interactive experiences, and original intellectual property.
+                With more than 15 years of experience, his work spans brand development,
+                integrated campaigns, visual storytelling, interactive experiences and
+                original intellectual property.
               </p>
             </div>
           </div>
@@ -129,27 +151,32 @@ export default function AboutPage() {
           <div className={about.copy}>
             <p>
               My experience spans agency and in-house creative leadership,
-              entertainment, streaming technology, brand development, and consumer
-              products. I have led multidisciplinary creative initiatives, managed
-              multimillion-dollar budgets, and partnered with internal teams and
-              external agencies to deliver work that connects creative ambition with
-              business objectives.
+              entertainment, streaming technology, enterprise design and consumer
+              products. I&apos;ve led multidisciplinary teams, managed
+              multimillion-dollar budgets and partnered with executives, creative
+              agencies and production teams to bring ideas from concept to launch.
             </p>
-            <div className={`${styles.hbcuMetrics} ${styles.hbcuMetricsStack}`}>
-              <article>
-                <p className={styles.hbcuMetricValue}>$7.5M</p>
-                <p>Budget managed at HBCU GO</p>
-              </article>
-              <article>
-                <p className={styles.hbcuMetricValue}>$3M</p>
-                <p>Budget managed at Primal Screen</p>
-              </article>
-            </div>
+            <p>
+              My responsibilities have included creative strategy, team development,
+              staffing and resource planning, vendor negotiations, client presentations
+              and production oversight.
+            </p>
             <ul className={about.capabilities}>
               {leadershipCapabilities.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className={about.metricsBand} aria-label="Leadership metrics">
+          <div className={about.metricsGrid}>
+            {leadershipMetrics.map((metric) => (
+              <article key={metric.label}>
+                <p className={about.metricValue}>{metric.value}</p>
+                <p>{metric.label}</p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -181,11 +208,7 @@ export default function AboutPage() {
           <ul className={about.marks}>
             {collaborations.map((brand) => (
               <li key={brand.name}>
-                {"href" in brand ? (
-                  <Link href={brand.href}>{brand.name}</Link>
-                ) : (
-                  <span>{brand.name}</span>
-                )}
+                <Link href={brand.href}>{brand.name}</Link>
               </li>
             ))}
           </ul>
@@ -242,17 +265,26 @@ export default function AboutPage() {
           aria-labelledby="awards-heading"
         >
           <h2 id="awards-heading">Awards &amp; Recognition.</h2>
-          <div className={about.awardList}>
-            {storiesRecognitionEntries.map((entry) => (
-              <article key={entry.id} className={about.awardItem}>
-                <h3>{entry.title}</h3>
-                <p>
-                  {entry.detail}
-                  {entry.category ? ` · ${entry.category}` : ""}
-                </p>
-              </article>
-            ))}
-          </div>
+          {recognitionGroups.map((group) => (
+            <div key={group.title} className={about.awardGroup}>
+              <h3 className={about.awardGroupTitle}>{group.title}</h3>
+              <div className={about.awardList}>
+                {group.ids.map((id) => {
+                  const entry = storiesRecognitionEntries.find((item) => item.id === id);
+                  if (!entry) return null;
+                  return (
+                    <article key={entry.id} className={about.awardItem}>
+                      <h4>{entry.title}</h4>
+                      <p>
+                        {entry.detail}
+                        {entry.category ? ` · ${entry.category}` : ""}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
           <p className={about.awardNote}>
             Awards credited to a series or a production team, including the Emmy for
             Ford x HBCU GO, belong to that larger collaboration.

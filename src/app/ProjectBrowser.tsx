@@ -75,6 +75,26 @@ export function ProjectBrowser({
           );
         })}
       </div>
+      {filter === "Campaigns & Film" ? (
+        <section
+          className={styles.campaignsReel}
+          aria-labelledby="demo-reel-heading"
+        >
+          <h2 id="demo-reel-heading" className={styles.sectionTitle}>
+            Demo Reel
+          </h2>
+          <div className={styles.reel}>
+            <video
+              src="/videos/demo_2026_1-web.mp4"
+              poster="/videos/demo_2026_1-poster.jpg"
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="Creative demo reel"
+            />
+          </div>
+        </section>
+      ) : null}
       <div
         id="project-filter-grid"
         role="tabpanel"

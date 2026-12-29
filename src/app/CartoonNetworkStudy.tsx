@@ -1,33 +1,7 @@
 import Link from "next/link";
+import { ResponsiveImg } from "./ResponsiveImg";
 import { TrustedByVideo } from "./TrustedByVideo";
 import styles from "./creative.module.css";
-
-const SUPPORTING_LOOPS = [
-  {
-    src: "/videos/501_Meatballs_Dunk_2022-09-22-201736_oyol.mp4",
-    label: "Meatballs dunk",
-    caption:
-      "A dunk beat wrapped in Meatballs graphics, keeping Cartoon Network humor inside the live sports frame.",
-  },
-  {
-    src: "/videos/506_Waffles04_2022-09-22-201807_ocne.mp4",
-    label: "Waffles sequence",
-    caption:
-      "An effects-driven basketball moment designed to feel playful without leaving the contest’s visual world.",
-  },
-  {
-    src: "/videos/NBA_SLAM_TWUSong.mp4",
-    label: "Beast Boy musical beat",
-    caption:
-      "Character-specific humor carried through performance, type, and a short musical sting.",
-  },
-  {
-    src: "/videos/NBA_SLAM_Meatballs.mp4",
-    label: "Cyborg interstitial",
-    caption:
-      "A character interstitial that keeps Cyborg’s physical comedy inside the contest’s visual language.",
-  },
-] as const;
 
 function Still({
   src,
@@ -41,11 +15,12 @@ function Still({
   height: number;
 }) {
   return (
-    <img
+    <ResponsiveImg
       src={src}
       alt={alt}
       width={width}
       height={height}
+      sizes="100vw"
       loading="lazy"
       decoding="async"
     />
@@ -55,413 +30,323 @@ function Still({
 export function CartoonNetworkStudy() {
   return (
     <>
-      <header className={styles.cnHeader}>
-        <p className={styles.kicker}>Cartoon Network / Brand &amp; Entertainment</p>
-        <h1>Bringing iconic characters into new worlds.</h1>
+      <div className={`${styles.brandBleed} ${styles.cnHero} ${styles.cnHeroOpen}`}>
+        <TrustedByVideo
+          src="/videos/CN_portfolio-title.mp4"
+          poster="/videos/CN_portfolio-title-poster.jpg"
+          ariaLabel="Cartoon Network NBA All-Star Slam Dunk Contest title sequence"
+          frameRatio="16 / 9"
+        />
+      </div>
+
+      <header className={styles.cnIntro}>
+        <p className={styles.kicker}>Cartoon Network × NBA All-Star</p>
+        <h1>When cartoons take over the game.</h1>
         <div className={styles.eraCopy}>
           <p>
-            Working across animation, sports, entertainment and interactive
-            media, I helped bring Cartoon Network’s characters into new
-            cultural moments while preserving the personalities, humor and
-            visual identities audiences already loved.
+            Bringing the humor, personality and imagination of Cartoon Network into
+            one of basketball&apos;s biggest entertainment moments.
+          </p>
+          <p>
+            I produced the interactive and creative experience across animation,
+            promotional content and broadcast design, helping coordinate the work
+            while preserving the personalities and visual identities audiences
+            already loved.
           </p>
         </div>
-        <div className={`${styles.brandIntro} ${styles.hbcuFacts}`}>
-          <div className={styles.brandRow}>
-            <p>Role</p>
-            <p>Interactive + Creative Experience Producer</p>
+        <dl className={styles.cnMeta}>
+          <div>
+            <dt>Role</dt>
+            <dd>Interactive + Creative Experience Producer</dd>
           </div>
-          <div className={styles.brandRow}>
-            <p>Creative responsibilities</p>
-            <p>
-              Interactive and creative experience production, animation,
-              promotional design, and broadcast design
-            </p>
+          <div>
+            <dt>Agency</dt>
+            <dd>Primal Screen</dd>
           </div>
-          <div className={styles.brandRow}>
-            <p>Platforms</p>
-            <p>Broadcast · Digital promotions · Interactive experiences</p>
+          <div>
+            <dt>Disciplines</dt>
+            <dd>Creative Production, Animation, Promotional Design, Broadcast Design</dd>
           </div>
-          <div className={styles.brandRow}>
-            <p>Production scope</p>
-            <p>
-              Cartoon Network NBA All-Star Slam Dunk Contest animation, promo,
-              and broadcast design, with Teen Titans GO! takeover promotion
-            </p>
+          <div>
+            <dt>Platforms</dt>
+            <dd>Broadcast, Digital Promotions, Interactive Experiences</dd>
           </div>
-          <div className={styles.brandRow}>
-            <p>Brand partnerships</p>
-            <p>Cartoon Network · NBA All-Star · Nike</p>
+          <div>
+            <dt>Production</dt>
+            <dd>
+              Cartoon Network NBA All-Star Slam Dunk Contest presented by Nike
+            </dd>
           </div>
-        </div>
-        <div className={styles.reelPlain}>
-          <TrustedByVideo
-            src="/videos/CN_portfolio.mp4"
-            poster="/videos/CN_portfolio-poster.jpg"
-            ariaLabel="Cartoon Network NBA All-Star Slam Dunk portfolio film"
-            frameRatio="16 / 9"
-            honorReducedMotion
-          />
-        </div>
+        </dl>
       </header>
 
-      <section className={styles.hbcuSection} aria-labelledby="cn-leadership">
-        <p className={styles.kicker}>02 / Creative Leadership</p>
-        <h2 id="cn-leadership" className={styles.chapterTitle}>
-          Leading the creative production.
+      <section className={styles.hbcuSection} aria-labelledby="cn-stewardship">
+        <p className={styles.kicker}>Character IP &amp; Brand Stewardship</p>
+        <h2 id="cn-stewardship" className={styles.chapterTitle}>
+          Staying true to character.
         </h2>
         <div className={styles.eraCopy}>
           <p>
-            I produced the interactive and creative experience for Cartoon
-            Network’s NBA All-Star work, holding the creative standard across
-            animation, promotion, and broadcast design while the wider
-            production moved through review and delivery.
+            The creative challenge was bringing familiar animated personalities into
+            the excitement of live basketball while preserving the humor, expressions
+            and visual language audiences recognized.
           </p>
           <p>
-            Character animation, broadcast integration, and the larger
-            production belonged to Cartoon Network, the NBA, and the production
-            team. My responsibility was to keep the creative experience
-            coherent, on schedule, and faithful to the characters audiences
-            already knew.
+            Character reactions, physical comedy and precise timing helped connect
+            the world of Cartoon Network with NBA All-Star entertainment.
           </p>
+        </div>
+      </section>
+      <figure className={styles.brandBleed}>
+        <Still
+          src="/images/Selected Works/2x2selected_works/cartoon_network_allstardunk.webp"
+          alt="Teen Titans GO! characters at the Cartoon Network NBA All-Star Slam Dunk Contest desk"
+          width={1920}
+          height={1080}
+        />
+      </figure>
+      <div className={styles.cnMotionPair}>
+        <div className={styles.reelPlain}>
+          <TrustedByVideo
+            src="/videos/NBA-SLAM_Loop1 (1).mp4"
+            poster="/videos/NBA-SLAM_Loop1 (1)-poster.jpg"
+            ariaLabel="Judges desk animation loop with DC characters"
+            frameRatio="16 / 9"
+          />
+        </div>
+        <div className={styles.reelPlain}>
+          <TrustedByVideo
+            src="/videos/NBA_SLAM_Meatballs.mp4"
+            poster="/videos/NBA_SLAM_Meatballs-poster.jpg"
+            ariaLabel="Cyborg character reaction"
+            frameRatio="16 / 9"
+          />
+        </div>
+      </div>
+      <figure className={styles.brandBleed}>
+        <Still
+          src="/images/cartoon-network/stills/robin-beastboy-desk.webp"
+          alt="Robin and Beast Boy reacting at the broadcast desk"
+          width={1920}
+          height={1080}
+        />
+      </figure>
+      <div className={`${styles.reelPlain} ${styles.cnFollow}`}>
+        <TrustedByVideo
+          src="/videos/NBA_SLAM_TWUSong.mp4"
+          poster="/videos/NBA_SLAM_TWUSong-poster.jpg"
+          ariaLabel="Beast Boy That's What's Up animation"
+          frameRatio="16 / 9"
+        />
+      </div>
+      <div className={`${styles.brandBleed} ${styles.cnHero}`}>
+        <TrustedByVideo
+          src="/videos/501_Meatballs_Dunk_2022-09-22-201736_oyol.mp4"
+          poster="/videos/501_Meatballs_Dunk_feature-poster.jpg"
+          ariaLabel="Meatballs dunk animation"
+          frameRatio="16 / 9"
+        />
+      </div>
+      <div className={styles.cnMotionPair}>
+        <div className={styles.reelPlain}>
+          <TrustedByVideo
+            src="/videos/506_Waffles04_2022-09-22-201807_ocne.mp4"
+            poster="/videos/506_Waffles04_2022-09-22-201807_ocne-poster.jpg"
+            ariaLabel="Waffles basketball sequence"
+            frameRatio="16 / 9"
+          />
+        </div>
+        <figure className={styles.cnStillPanel}>
+          <Still
+            src="/images/cartoon-network/stills/aquaman-fish.webp"
+            alt="Aquaman holding a fish in the animated arena"
+            width={1920}
+            height={1080}
+          />
+        </figure>
+      </div>
+
+      <section className={styles.hbcuSection} aria-labelledby="cn-broadcast">
+        <p className={styles.kicker}>Broadcast Design &amp; Visual Effects</p>
+        <h2 id="cn-broadcast" className={styles.chapterTitle}>
+          Bringing animation courtside.
+        </h2>
+        <div className={styles.eraCopy}>
+          <p>
+            Live basketball created an unpredictable canvas for character reactions,
+            graphic treatments and animated effects. The challenge was to bring
+            Cartoon Network&apos;s visual personality into the action while keeping
+            the game easy to follow.
+          </p>
+        </div>
+      </section>
+      <div className={styles.cnQuad}>
+        <figure>
+          <Still
+            src="/images/cartoon-network/stills/waffles-broadcast.webp"
+            alt="Live basketball action under the rim during the contest"
+            width={960}
+            height={540}
+          />
+        </figure>
+        <figure>
+          <Still
+            src="/videos/501_Meatballs_Dunk_2022-09-22-201736_oyol-poster.jpg"
+            alt="Animated meatball graphics framing a live basketball play"
+            width={1920}
+            height={1080}
+          />
+        </figure>
+        <figure>
+          <Still
+            src="/images/cartoon-network/stills/court-energy.webp"
+            alt="Animated energy treatment over the basketball court"
+            width={1920}
+            height={1080}
+          />
+        </figure>
+        <figure>
+          <Still
+            src="/images/cartoon-network/stills/overhead-dunk.webp"
+            alt="Overhead broadcast view of a dunk with animated particle effects"
+            width={1920}
+            height={1080}
+          />
+        </figure>
+      </div>
+
+      <section className={styles.hbcuSection} aria-labelledby="cn-takeover">
+        <p className={styles.kicker}>Teen Titans GO! · Broadcast Promotion</p>
+        <h2 id="cn-takeover" className={styles.chapterTitle}>
+          The Titans take control.
+        </h2>
+        <div className={styles.eraCopy}>
+          <p>
+            The takeover promotion brought the personalities and humor of Teen
+            Titans GO! into a campaign spanning broadcast and digital
+            entertainment. Character performance, staging and visual timing helped
+            connect each promotional moment to the world audiences already knew.
+          </p>
+        </div>
+      </section>
+      <div className={`${styles.brandBleed} ${styles.cnHero}`}>
+        <TrustedByVideo
+          src="/videos/cartoon_network_teen_titans_go_takeover_promo.mp4"
+          poster="/videos/cartoon_network_teen_titans_go_takeover_promo-poster.jpg"
+          ariaLabel="Teen Titans GO takeover promo"
+          frameRatio="16 / 9"
+        />
+      </div>
+      <div className={styles.cnQuad}>
+        <figure>
+          <Still
+            src="/images/cartoon-network/stills/titans-lounge.webp"
+            alt="Teen Titans GO! characters gathered in the tower lounge, from the finished promotional film"
+            width={1920}
+            height={1080}
+          />
+        </figure>
+        <figure>
+          <Still
+            src="/images/cartoon-network/stills/titans-control-room.webp"
+            alt="Control-room scene from the finished Teen Titans GO! promotional film"
+            width={1920}
+            height={1080}
+          />
+        </figure>
+        <figure>
+          <Still
+            src="/images/cartoon-network/cn-storyboard-review.jpg"
+            alt="Storyboard wall scene from the finished Teen Titans GO! promotional film"
+            width={1920}
+            height={1080}
+          />
+        </figure>
+        <figure>
+          <Still
+            src="/images/cartoon-network/stills/titans-in-control.webp"
+            alt="Titans in Control promotional title card from the finished film"
+            width={1920}
+            height={1080}
+          />
+        </figure>
+      </div>
+      <p className={styles.studyCaption}>
+        Scenes extracted from the finished Teen Titans GO! promotional film.
+      </p>
+
+      <section className={styles.hbcuSection} aria-labelledby="cn-leadership">
+        <p className={styles.kicker}>Creative Leadership &amp; Production</p>
+        <h2 id="cn-leadership" className={styles.chapterTitle}>
+          Behind the production.
+        </h2>
+        <div className={styles.eraCopy}>
+          <p>
+            Producing entertainment for a live broadcast required balancing creative
+            ambition, character integrity and production deadlines. I helped
+            coordinate creative reviews and campaign delivery across animation,
+            promotional content and broadcast design.
+          </p>
+        </div>
+        <div className={`${styles.cnMotionPair} ${styles.cnLeadStills}`}>
+          <figure className={styles.cnStillPanel}>
+            <Still
+              src="/images/cartoon-network/cn-character-review.jpg"
+              alt="Character review scene from the finished Teen Titans GO! promotional film"
+              width={1920}
+              height={1080}
+            />
+            <figcaption>Retrospective frame from the finished takeover film</figcaption>
+          </figure>
+          <figure className={styles.cnStillPanel}>
+            <Still
+              src="/images/cartoon-network/stills/titans-broadcast.webp"
+              alt="Broadcast monitor scene from the finished Teen Titans GO! promotional film"
+              width={1920}
+              height={1080}
+            />
+            <figcaption>Retrospective frame from the finished takeover film</figcaption>
+          </figure>
+        </div>
+        <div className={styles.cnDuties}>
+          <article>
+            <h3>Creative Oversight</h3>
+            <p>
+              Maintaining creative consistency across animation, promotional
+              treatments and campaign deliverables.
+            </p>
+          </article>
+          <article>
+            <h3>Production Leadership</h3>
+            <p>
+              Coordinating resources, schedules, creative reviews and
+              multidisciplinary production partners.
+            </p>
+          </article>
+          <article>
+            <h3>Character Stewardship</h3>
+            <p>
+              Preserving established character personalities and visual identities
+              across entertainment formats.
+            </p>
+          </article>
         </div>
         <div className={`${styles.hbcuLeadMetrics} ${styles.cnLeadMetric}`}>
           <p>
             <span>$3M</span>
-            Budget managed at Primal Screen
+            Production budget managed across Primal Screen responsibilities.
           </p>
         </div>
-        <div className={styles.eraCopy}>
-          <p>
-            The $3M figure is the budget I managed across that broader agency
-            experience. It is not the budget of this Cartoon Network campaign.
-          </p>
-        </div>
-        <h3 className={styles.hbcuLeadSubhead}>
-          Holding the work together.
-        </h3>
-        <div className={styles.cnDuties}>
-          <article>
-            <h3>Creative Direction</h3>
-            <p>
-              I established creative expectations for the experience and kept
-              campaign deliverables consistent from first review through final
-              frames.
-            </p>
-          </article>
-          <article>
-            <h3>Production Management</h3>
-            <p>
-              I balanced creative ambition with production resources, schedule,
-              and delivery requirements so the work could meet a live
-              entertainment window.
-            </p>
-          </article>
-          <article>
-            <h3>Cross-Functional Leadership</h3>
-            <p>
-              I coordinated creative disciplines and production partners through
-              development, review, and final delivery.
-            </p>
-          </article>
-          <article>
-            <h3>Brand Stewardship</h3>
-            <p>
-              I protected character integrity as familiar personalities moved
-              into sports, promotional, and entertainment formats.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className={styles.hbcuSection} aria-labelledby="cn-stewardship">
-        <p className={styles.kicker}>03 / Character Brand Stewardship</p>
-        <h2 id="cn-stewardship" className={styles.chapterTitle}>
-          Protecting what makes a character iconic.
-        </h2>
-        <div className={styles.eraCopy}>
-          <p>
-            Established characters arrive with a contract: personality,
-            behavior, humor, and a visual identity audiences can recognize in a
-            single frame. New environments only work when those qualities
-            survive the move.
-          </p>
-          <p>
-            I reviewed the work against that standard. Teen Titans GO! had to
-            remain Teen Titans GO! on a broadcast desk. The All-Star identity
-            had to feel like Cartoon Network, not a generic sports package.
-            Approvals, format changes, and younger-audience entertainment all
-            sat inside that same responsibility.
-          </p>
-        </div>
-        <div className={styles.cnPair}>
-          <figure>
-            <Still
-              src="/images/Selected%20Works/2x2selected_works/cartoon_network_allstardunk.webp"
-              alt="Teen Titans GO! characters at the Cartoon Network NBA All-Star Slam Dunk Contest desk"
-              width={1920}
-              height={1080}
-            />
-            <figcaption className={styles.hbcuCaption}>
-              Established characters held in a new sports environment, with
-              personality and proportions kept intact.
-            </figcaption>
-          </figure>
-          <figure>
-            <Still
-              src="/images/Behind%20The%20Scenes/slamdunk_cartoon_commercial_thumbnail.webp"
-              alt="Cartoon Network NBA All-Star Slam Dunk Contest title animation"
-              width={1920}
-              height={1080}
-            />
-            <figcaption className={styles.hbcuCaption}>
-              Brand identity for the Special Edition contest, built to read as
-              Cartoon Network at broadcast scale.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className={styles.hbcuSection} aria-labelledby="cn-allstar">
-        <p className={styles.kicker}>04 / NBA All-Star</p>
-        <h2 id="cn-allstar" className={styles.chapterTitle}>
-          Where basketball meets animation.
-        </h2>
-        <p className={styles.hbcuSubhead}>
-          Cartoon Network NBA All-Star Special Edition Slam Dunk Contest
+        <p className={styles.eraCopy}>
+          This figure reflects broader agency budget responsibility at Primal
+          Screen. It is not the budget of this Cartoon Network campaign.
         </p>
-        <div className={styles.eraCopy}>
-          <p>
-            The creative opportunity was to bring established animated
-            characters into a live sports environment and connect younger
-            audiences with basketball through humor, storytelling, and
-            entertainment.
-          </p>
-          <p>
-            Live basketball does not wait for a storyboard. The work needed
-            character motion, visual effects, and branded humor that could sit
-            beside a dunk, a miss, or a moment nobody planned, while the
-            broadcast remained a broadcast.
-          </p>
-        </div>
-        <div className={styles.hbcuStack}>
-          <figure className={styles.studyFigure}>
-            <div className={styles.reelPlain}>
-              <TrustedByVideo
-                src="/videos/NBA-SLAM_Loop1%20(1).mp4"
-                ariaLabel="NBA Slam Dunk animation loop with DC judges"
-                frameRatio="16 / 9"
-                honorReducedMotion
-              />
-            </div>
-            <figcaption className={styles.hbcuCaption}>
-              Judges’ desk loop. Familiar DC characters hold the contest frame
-              so the sports environment still feels like Cartoon Network.
-            </figcaption>
-          </figure>
-        </div>
-        <div className={styles.cnPair}>
-          {SUPPORTING_LOOPS.slice(0, 2).map((loop) => (
-            <figure key={loop.src}>
-              <div className={styles.reelPlain}>
-                <TrustedByVideo
-                  src={loop.src}
-                  ariaLabel={loop.label}
-                  frameRatio="16 / 9"
-                  honorReducedMotion
-                />
-              </div>
-              <figcaption className={styles.hbcuCaption}>{loop.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <div className={styles.cnPair}>
-          {SUPPORTING_LOOPS.slice(2).map((loop) => (
-            <figure key={loop.src}>
-              <div className={styles.reelPlain}>
-                <TrustedByVideo
-                  src={loop.src}
-                  ariaLabel={loop.label}
-                  frameRatio="16 / 9"
-                  honorReducedMotion
-                />
-              </div>
-              <figcaption className={styles.hbcuCaption}>{loop.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.hbcuSection} aria-labelledby="cn-development">
-        <p className={styles.kicker}>05 / Creative Development</p>
-        <h2 id="cn-development" className={styles.chapterTitle}>
-          From concept to character performance.
-        </h2>
-        <div className={styles.eraCopy}>
-          <p>
-            The production path ran from the creative brief through concept,
-            visual reference, animation review, partner feedback, and final
-            delivery. The surviving materials show character performance and
-            storyboard review inside the Teen Titans GO! takeover work.
-          </p>
-        </div>
-        <div className={styles.cnWorkflow}>
-          <article>
-            <h3>Creative briefs</h3>
-            <p>
-              The brief was to bring Teen Titans GO! personality into
-              professional basketball and keep the result unmistakably Cartoon
-              Network.
-            </p>
-          </article>
-          <article>
-            <h3>Concept development</h3>
-            <p>
-              Concepts placed known characters in sports and promotional
-              situations without rewriting who they were.
-            </p>
-          </article>
-          <article>
-            <h3>Storyboards and visual references</h3>
-            <p>
-              Storyboard boards in the takeover promo show the sequence,
-              staging, and character action before finished animation.
-            </p>
-          </article>
-          <article>
-            <h3>Animation direction and review</h3>
-            <p>
-              I reviewed character performance, timing, and visual consistency
-              so the finished motion stayed on-model and on-brand.
-            </p>
-          </article>
-          <article>
-            <h3>Stakeholder feedback</h3>
-            <p>
-              Review moved through Cartoon Network, the NBA, and the production
-              partners responsible for the wider broadcast.
-            </p>
-          </article>
-          <article>
-            <h3>Final production and delivery</h3>
-            <p>
-              Delivery covered animation loops, promotional film, and broadcast
-              design for the All-Star window.
-            </p>
-          </article>
-        </div>
-        <div className={styles.cnPair}>
-          <figure>
-            <Still
-              src="/images/cartoon-network/cn-storyboard-review.jpg"
-              alt="Teen Titans GO! storyboard review with Cartoon Network boards on the wall"
-              width={1920}
-              height={1080}
-            />
-            <figcaption className={styles.hbcuCaption}>
-              Storyboard review from the Teen Titans GO! takeover promo.
-            </figcaption>
-          </figure>
-          <figure>
-            <Still
-              src="/images/cartoon-network/cn-character-review.jpg"
-              alt="Teen Titans GO! characters reviewing animation at a control desk"
-              width={1920}
-              height={1080}
-            />
-            <figcaption className={styles.hbcuCaption}>
-              Character performance and review inside the same promotional
-              world.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className={styles.hbcuSection} aria-labelledby="cn-campaigns">
-        <p className={styles.kicker}>06 / Integrated Campaigns</p>
-        <h2 id="cn-campaigns" className={styles.chapterTitle}>
-          One brand. Multiple experiences.
-        </h2>
-        <div className={styles.eraCopy}>
-          <p>
-            The Teen Titans GO! takeover promo carried the same characters
-            across broadcast promotion and digital entertainment. The film
-            moves through the Titans’ world, a control-room review, and
-            on-screen promotional frames, including a Titans of Control
-            presentation.
-          </p>
-          <p>
-            I treated those surfaces as one brand experience: the humor,
-            staging, and character behavior had to hold whether the audience
-            met the work on television or in a promotional cut.
-          </p>
-        </div>
-        <div className={styles.hbcuStack}>
-          <div className={styles.reelPlain}>
-            <TrustedByVideo
-              src="/videos/cartoon_network_teen_titans_go_takeover_promo.mp4"
-              poster="/videos/cartoon_network_teen_titans_go_takeover_promo-poster.jpg"
-              ariaLabel="Teen Titans GO takeover promo"
-              frameRatio="16 / 9"
-              honorReducedMotion
-            />
-          </div>
-          <p className={styles.hbcuCaption}>
-            Teen Titans GO! takeover promo. Character-driven promotion across
-            broadcast and digital entertainment.
-          </p>
-        </div>
-      </section>
-
-      <section
-        className={styles.hbcuImpact}
-        aria-labelledby="cn-impact"
-      >
-        <div className={styles.hbcuImpactInner}>
-          <p className={`${styles.hbcuImpactKicker} ${styles.cnImpactKicker}`}>
-            07 / Business &amp; Creative Impact
-          </p>
-          <h2 id="cn-impact" className={styles.hbcuImpactTitle}>
-            Managing creativity at scale.
-          </h2>
-          <div className={styles.hbcuImpactCopy}>
-            <p>
-              Creative quality and financial accountability belong in the same
-              conversation. At Primal Screen I managed a $3M budget while
-              keeping production efficient, brand consistency intact, and
-              partners aligned around the audience experience.
-            </p>
-            <p>
-              That agency figure is broader than this Cartoon Network campaign.
-              What the All-Star work demonstrates is the same operating
-              discipline: protect the characters, coordinate the teams, and
-              deliver entertainment that can survive a live window.
-            </p>
-          </div>
-          <div className={`${styles.hbcuImpactMetrics} ${styles.cnImpactMetrics}`}>
-            <p>
-              <span>$3M</span>
-              Budget managed at Primal Screen
-            </p>
-          </div>
-        </div>
       </section>
 
       <section className={styles.hbcuSection} aria-labelledby="cn-close">
-        <p className={styles.kicker}>08 / Closing</p>
-        <h2 id="cn-close" className={styles.chapterTitle}>
-          The responsibility behind the imagination.
+        <h2 id="cn-close" className={styles.srOnly}>
+          Closing
         </h2>
-        <div className={styles.eraCopy}>
-          <p>
-            Working with established characters taught me how to balance
-            creative exploration with the responsibility of protecting a
-            brand audiences already love. That experience continues to
-            shape how I lead creative teams, develop original properties
-            and build experiences across entertainment, products and
-            interactive media.
-          </p>
-        </div>
         <div className={styles.hbcuCloseStill}>
           <Still
             src="/images/cartoon-network/cn-arena-characters.jpg"
@@ -470,12 +355,11 @@ export function CartoonNetworkStudy() {
             height={1080}
           />
         </div>
-        <div className={styles.hbcuBack}>
+        <div className={styles.eraCopy}>
           <p>
-            <Link className={styles.textLink} href="/projects/caidens-courage">
-              Explore original character development
-              <span aria-hidden="true"> →</span>
-            </Link>
+            Working with established characters taught me how to preserve the
+            qualities audiences love while finding new ways to bring those
+            characters into entertainment, culture and everyday experiences.
           </p>
         </div>
       </section>
@@ -484,18 +368,26 @@ export function CartoonNetworkStudy() {
         <p className={styles.kicker}>Creative credits</p>
         <p>
           Tarus D. Stills — Interactive + Creative Experience Producer.
-          Interactive and creative experience production for Cartoon Network’s
+          Interactive and creative experience production for Cartoon Network&apos;s
           NBA All-Star Slam Dunk Contest presented by Nike. Character animation,
           broadcast integration, and the wider production were the work of
-          Cartoon Network, the NBA, and the production team.
+          Cartoon Network, the NBA, Primal Screen, and the production team.
         </p>
       </section>
 
-      <p className={styles.hbcuBack}>
-        <Link className={styles.textLink} href="/projects">
-          All projects
-        </Link>
-      </p>
+      <div className={styles.hbcuBack}>
+        <p>
+          <Link className={styles.textLink} href="/projects/caidens-courage">
+            Explore original character development
+            <span aria-hidden="true"> →</span>
+          </Link>
+        </p>
+        <p>
+          <Link className={styles.textLink} href="/projects">
+            All projects
+          </Link>
+        </p>
+      </div>
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./page.module.css";
 import { posterFor, useViewportFilm } from "./playback";
 import { responsiveImage } from "@/data/caiden-responsive";
@@ -15,6 +15,8 @@ type TrustedByVideoProps = {
   autoplay?: boolean;
   /** Kept so existing call sites stay stable. Reduced motion is always honored. */
   honorReducedMotion?: boolean;
+  /** Seek past a black or empty opening frame before playback. */
+  startAt?: number;
 };
 
 function IconPlay() {
@@ -101,12 +103,33 @@ export function TrustedByVideo({
   ariaLabel = "Product and experience demo reel",
   frameRatio,
   autoplay = true,
+  startAt,
 }: TrustedByVideoProps) {
   const { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual } =
     useViewportFilm(src, autoplay);
   const [muted, setMuted] = useState(true);
   const rawPoster = poster ?? posterFor(src);
   const posterSrc = responsiveImage(rawPoster)?.src ?? rawPoster;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !startAt) return;
+
+    const seekPastOpen = () => {
+      if (video.currentTime + 0.05 < startAt) {
+        video.currentTime = startAt;
+      }
+    };
+
+    video.addEventListener("loadedmetadata", seekPastOpen);
+    video.addEventListener("play", seekPastOpen);
+    video.addEventListener("timeupdate", seekPastOpen);
+    return () => {
+      video.removeEventListener("loadedmetadata", seekPastOpen);
+      video.removeEventListener("play", seekPastOpen);
+      video.removeEventListener("timeupdate", seekPastOpen);
+    };
+  }, [startAt, videoRef]);
 
   const toggleFullscreen = () => {
     const node = rootRef.current;

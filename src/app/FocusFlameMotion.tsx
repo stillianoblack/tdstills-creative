@@ -1,11 +1,11 @@
 "use client";
 
 import styles from "./creative.module.css";
-import { useViewportFilm } from "./playback";
+import { useSectionFilm, useViewportFilm } from "./playback";
 import { ResponsiveImg } from "./ResponsiveImg";
 import { responsiveImage } from "@/data/caiden-responsive";
 
-type InlineFilmProps = {
+type FilmProps = {
   src: string;
   poster: string;
   width: number;
@@ -13,7 +13,7 @@ type InlineFilmProps = {
   label: string;
 };
 
-function InlineFilm({ src, poster, width, height, label }: InlineFilmProps) {
+function ViewportFilm({ src, poster, width, height, label }: FilmProps) {
   const posterSrc = responsiveImage(poster)?.src ?? poster;
   const { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual } =
     useViewportFilm(src);
@@ -58,9 +58,55 @@ function InlineFilm({ src, poster, width, height, label }: InlineFilmProps) {
   );
 }
 
+function SectionFilm({ src, poster, width, height, label }: FilmProps) {
+  const posterSrc = responsiveImage(poster)?.src ?? poster;
+  const { rootRef, videoRef, playing, setPlaying, togglePlay, reduce, blocked } =
+    useSectionFilm(src);
+  const quiet = !reduce && !blocked;
+
+  return (
+    <div ref={rootRef} className={styles.flameFilm} onClick={() => togglePlay()}>
+      <div className={styles.flameMedia}>
+        <div className={styles.stillFilm}>
+          <ResponsiveImg src={poster} alt="" width={width} height={height} decoding="async" />
+          <video
+            ref={videoRef}
+            className={playing ? styles.stillOn : undefined}
+            poster={posterSrc}
+            muted
+            playsInline
+            loop
+            autoPlay={!reduce}
+            preload="none"
+            width={width}
+            height={height}
+            aria-label={label}
+            data-section-film="true"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+          />
+        </div>
+      </div>
+      <button
+        type="button"
+        className={styles.flameControl}
+        data-quiet={quiet ? "true" : "false"}
+        aria-label={playing ? `Pause ${label}` : `Play ${label}`}
+        aria-pressed={playing}
+        onClick={(event) => {
+          event.stopPropagation();
+          togglePlay();
+        }}
+      >
+        {playing ? "Pause" : "Play"}
+      </button>
+    </div>
+  );
+}
+
 export function MastheadFilm() {
   return (
-    <InlineFilm
+    <ViewportFilm
       src="/videos/caidens-courage/Caidenvale_youtube-web.mp4"
       poster="/videos/caidens-courage/Caidenvale_youtube-poster.jpg"
       width={1400}
@@ -103,7 +149,7 @@ export function FlameSocial() {
         <div className={styles.flameReels}>
           {reels.map((reel) => (
             <figure key={reel.src} className={styles.flameReel}>
-              <InlineFilm
+              <SectionFilm
                 src={reel.src}
                 poster={reel.poster}
                 width={390}

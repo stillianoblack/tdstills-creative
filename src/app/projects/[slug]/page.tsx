@@ -3,18 +3,15 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AmiraLearningStudy } from "../../AmiraLearningStudy";
 import { B4Showcase } from "../../B4Showcase";
-import { BrandGuidelines } from "../../BrandGuidelines";
 import { FoxOneStudy } from "../../FoxOneStudy";
 import { CaidenCampaigns } from "../../CaidenCampaigns";
-import { CaidenLetters } from "../../CaidenLetters";
-import { CaidenWorldClose } from "../../CaidenWorldClose";
+import { CaidenCourageStudy } from "../../CaidenCourageStudy";
 import { CartoonNetworkStudy } from "../../CartoonNetworkStudy";
 import { GeniusSportsStudy } from "../../GeniusSportsStudy";
 import { HbcugoFootball, HbcugoRelaunch } from "../../HbcugoRelaunch";
 import { MontageStudy } from "../../MontageStudy";
 import { StateFarmBrandStudy } from "../../StateFarmBrandStudy";
 import { LoopFilm } from "../../LoopFilm";
-import { ResponsiveImg } from "../../ResponsiveImg";
 import { TrustedByVideo } from "../../TrustedByVideo";
 import styles from "../../creative.module.css";
 import {
@@ -47,9 +44,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     });
   }
   if (project.slug === "state-farm") {
-    const title = "State Farm — Creative Direction, Digital Experiences & Motion Design | TD Stills";
+    const title = "State Farm — Enterprise Brand & Digital Experiences | TD Stills";
     const description =
-      "Creative direction, digital experiences, and motion design for State Farm, including customer journey strategy, interface design, and workplace display animation.";
+      "Enterprise brand and digital experiences for State Farm, including creative direction, content strategy, information architecture, and motion design.";
     const image = "/images/state-farm/state-farm-og.jpg";
     return {
       title: { absolute: title },
@@ -193,7 +190,7 @@ export default async function ProjectPage({ params }: PageProps) {
   ] as const;
 
   return (
-    <div className={styles.page}>
+    <div className={isCartoon || isStateFarm ? `${styles.page} ${styles.cnPage}` : styles.page}>
       <article className={isEditorial ? styles.caseColumn : styles.wrap}>
       {project.slug === "hbcu-go" ? (
         <HbcugoRelaunch />
@@ -216,137 +213,11 @@ export default async function ProjectPage({ params }: PageProps) {
       ) : isCaidenInteractive ? (
         <B4Showcase />
       ) : isCaiden ? (
-        <header className={styles.brandOpening}>
-          <p className={styles.kicker}>Product Marketing · Creative Direction · Brand Development</p>
-          <h1 className={styles.caidenTitle}>{project.title}</h1>
-          <div className={`${styles.brandHeroFrame} ${styles.tightHero}`}>
-            <ResponsiveImg
-              src={project.image}
-              sizes="100vw"
-              alt={project.imageAlt}
-              width={1728}
-              height={1117}
-              fetchPriority="high"
-            />
-          </div>
-          <section className={styles.brandPositioning} aria-labelledby="caiden-positioning">
-            <p className={styles.kicker}>Brand Positioning</p>
-            <h2 id="caiden-positioning" className={styles.chapterTitle}>
-              Different Minds. Extraordinary Power.
-            </h2>
-            <p className={styles.projectIntro}>
-              A story-led children&apos;s brand that celebrates individuality and
-              builds confidence through imagination.
-            </p>
-            <dl className={styles.editorialColumns}>
-              <div>
-                <dt>Target Audience</dt>
-                <dd>Children ages 8–12, families and educators.</dd>
-              </div>
-              <div>
-                <dt>Brand Promise</dt>
-                <dd>Help children discover their strengths and embrace who they are.</dd>
-              </div>
-              <div>
-                <dt>Differentiation</dt>
-                <dd>
-                  Original characters, storytelling, learning experiences and
-                  lifestyle products within one connected world.
-                </dd>
-              </div>
-            </dl>
-          </section>
-          <figure className={styles.emblemBanner}>
-            <ResponsiveImg
-              src="/images/caidens-courage/brand-system/heritage_c_threaded.webp"
-              sizes="100vw"
-              alt="Embroidered Courage emblem on navy cloth."
-              width={8640}
-              height={2055}
-            />
-          </figure>
-          <section className={styles.brandGuide} aria-labelledby="caiden-guidelines">
-            <p className={styles.kicker}>Brand Identity &amp; Creative Standards</p>
-            <h2 id="caiden-guidelines" className={styles.chapterTitle}>
-              An identity beyond the story.
-            </h2>
-            <div className={styles.eraCopy}>
-              <p>
-                A visual identity rooted in imagination, individuality, and timeless
-                craftsmanship. From signature emblems and typography to character
-                development and color systems, every element is designed to create a
-                cohesive brand experience across entertainment, publishing, education,
-                and lifestyle.
-              </p>
-            </div>
-            <BrandGuidelines />
-          </section>
-          <section className={styles.graphicLanguage} aria-labelledby="caiden-graphic-language">
-            <p className={styles.kicker}>Graphic Language &amp; Brand Applications</p>
-            <h2 id="caiden-graphic-language" className={styles.chapterTitle}>
-              A brand brought to life.
-            </h2>
-            <figure className={styles.graphicPlate}>
-              <ResponsiveImg
-                src="/images/caidens-courage/brand-system/Caiden_brandsystem_cards-display.webp"
-                alt="Eight-panel Caiden's Courage brand system, with classroom photographs, student artwork, and graphic language."
-                width={2880}
-                height={2035}
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-          </section>
-          <CaidenLetters />
-          <section className={styles.hbcuSection} aria-labelledby="caiden-sketches">
-            <p className={styles.kicker}>Character Development · Visual Development &amp; World-Building</p>
-            <h2 id="caiden-sketches" className={styles.chapterTitle}>
-              Every world begins with a sketch.
-            </h2>
-            <div className={styles.eraCopy}>
-              <p>
-                From character exploration to storyboarding and visual development,
-                Caiden&apos;s Courage brings together narrative, illustration, and
-                world-building to establish a distinctive creative identity.
-              </p>
-            </div>
-            <div className={styles.sketchStack}>
-              <figure>
-                <ResponsiveImg
-                  src="/images/caidens-courage/sketches/Courage_Caiden-display.webp"
-                  alt="Caiden character sketches and turnaround, with oversized courage lettering."
-                  width={4048}
-                  height={2276}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>Caiden</figcaption>
-              </figure>
-              <figure>
-                <ResponsiveImg
-                  src="/images/caidens-courage/sketches/curiosity_Miranda-display.webp"
-                  alt="Miranda character sketches and turnaround, with oversized curiosity lettering."
-                  width={4048}
-                  height={2276}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>Miranda</figcaption>
-              </figure>
-              <figure>
-                <ResponsiveImg
-                  src="/images/caidens-courage/photoslider/NewSlider/caiden_brand_sweater_1.webp"
-                  alt="Caiden character poses on navy Courage knitwear, with the line Different Minds. Extraordinary Power."
-                  width={1920}
-                  height={1080}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption>Character studies</figcaption>
-              </figure>
-            </div>
-          </section>
-        </header>
+        <CaidenCourageStudy
+          title={project.title}
+          image={project.image}
+          imageAlt={project.imageAlt}
+        />
       ) : (
         <header className={styles.projectHero}>
           <p className={styles.kicker}>{project.eyebrow ?? project.label}</p>
@@ -453,7 +324,7 @@ export default async function ProjectPage({ params }: PageProps) {
               </Link>
             </p>
           </div>
-        ) : isHbcu || isCartoon || isMontage || isGenius || isAmira || isFox || isStateFarm || isCaidenCampaigns || isCaidenInteractive ? null : <div className={styles.projectBody}>
+        ) : isHbcu || isCartoon || isMontage || isGenius || isAmira || isFox || isStateFarm || isCaiden || isCaidenCampaigns || isCaidenInteractive ? null : <div className={styles.projectBody}>
           {isCaiden && showOriginSketches ? (
             <section className={styles.originSection} aria-labelledby="origin-heading">
               <p className={styles.b4Kicker}>Visual Development / Storytelling</p>
@@ -479,7 +350,6 @@ export default async function ProjectPage({ params }: PageProps) {
               </section>
             ) : null,
           )}
-          {project.slug === "caidens-courage" ? <CaidenWorldClose /> : null}
           {project.campaigns ? (
             <section className={`${styles.projectBlock} ${styles.campaignSection}`} aria-labelledby="campaign-heading">
               <h2 id="campaign-heading">{project.campaigns.heading}</h2>

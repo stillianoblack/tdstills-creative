@@ -3,10 +3,15 @@
   gap: 0;
 }
 
+.hero {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 .header {
   display: grid;
   gap: 1.15rem;
-  padding: 2.5rem 0 1.5rem;
+  padding: 2.75rem 0 1.5rem;
 }
 
 .header h1 {
@@ -20,7 +25,7 @@
 }
 
 .deck {
-  max-width: 38rem;
+  max-width: 28rem;
   margin: 0;
   font-family: var(--font-instrument-serif), Georgia, serif;
   font-size: clamp(1.35rem, 2.4vw, 1.85rem);
@@ -36,7 +41,9 @@
 }
 
 .copy p,
-.sectionCopy p {
+.sectionCopy p,
+.sequence p,
+.contentBlock p {
   margin: 0;
   color: #2c2a26;
   font-size: 1.05rem;
@@ -45,33 +52,30 @@
 
 .facts {
   display: grid;
-  gap: 0.85rem;
-  margin-top: 0.5rem;
+  gap: 0.95rem;
+  margin: 0.5rem 0 0;
 }
 
 .fact {
   display: grid;
-  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr);
   gap: 0.75rem 1.25rem;
 }
 
-.fact p {
+.fact dt,
+.fact dd {
   margin: 0;
   color: #2c2a26;
   font-size: 0.98rem;
   line-height: 1.5;
 }
 
-.fact p:first-child {
+.fact dt {
   color: #5e5a52;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.75rem;
   font-weight: 700;
-}
-
-.heroFilm {
-  margin-top: 2rem;
 }
 
 .section {
@@ -80,14 +84,24 @@
   margin-top: clamp(3.5rem, 8vw, 6.5rem);
 }
 
-.section h2 {
+.section h2,
+.contentBlock h3,
+.sequence h3 {
   margin: 0;
-  max-width: 16ch;
   font-family: var(--font-instrument-serif), Georgia, serif;
-  font-size: clamp(2rem, 4vw, 3.1rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 0.95;
+}
+
+.section h2 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+
+.contentBlock h3,
+.sequence h3 {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
 }
 
 .sectionCopy {
@@ -96,29 +110,79 @@
   max-width: 42rem;
 }
 
-.stages {
+.sequence {
   display: grid;
-  gap: 1rem;
-  margin: 0.5rem 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem 2rem;
+  margin: 0.5rem 0 0.75rem;
   padding: 0;
   list-style: none;
 }
 
-.stages li {
+.sequence li {
   display: grid;
-  gap: 0.35rem;
-  max-width: 42rem;
+  align-content: start;
+  gap: 0.55rem;
+  min-width: 0;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.16);
 }
 
-.stages strong {
-  font-size: 0.78rem;
+.sequenceIndex {
+  margin: 0;
+  color: #5e5a52;
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
+.contentBlock {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.auditGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: 0.5rem;
+}
+
+.auditGrid article {
+  min-width: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(22, 21, 19, 0.16);
+}
+
+.auditGrid h4 {
+  margin: 0 0 0.7rem;
+  color: #5e5a52;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.auditGrid ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.auditGrid li {
+  color: #2c2a26;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
 .pair,
 .stillPair,
-.motionPair {
+.motionPair,
+.frameGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.25rem;
@@ -133,7 +197,8 @@
   height: 100%;
 }
 
-.stillButton {
+.stillButton,
+.navEnlarge {
   display: block;
   width: 100%;
   padding: 0;
@@ -144,8 +209,10 @@
 
 .stillButton img,
 .stillPair img,
+.frameGrid img,
 .motionItem :global(img),
-.motionItem :global(video) {
+.motionItem :global(video),
+.navFrames img {
   display: block;
   width: 100%;
   height: auto;
@@ -166,18 +233,99 @@
   line-height: 1.45;
 }
 
-.closeLink {
-  display: inline-flex;
-  margin-top: 0.5rem;
-  color: #161513;
-  font-weight: 650;
+.demoLabel {
+  margin: 0.35rem 0 0;
+  color: #5e5a52;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.closeLink:focus-visible,
+.navShowcase {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.navTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.16);
+}
+
+.navTab,
+.navTabActive {
+  margin: 0;
+  padding: 0.7rem 0 0.8rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #5e5a52;
+  font: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.navTabActive {
+  color: #161513;
+  border-bottom-color: #161513;
+}
+
+.navTab:hover,
+.navTabActive:hover {
+  color: #161513;
+}
+
+.navTab:focus-visible,
+.navTabActive:focus-visible,
+.navEnlarge:focus-visible,
 .stillButton:focus-visible,
 .lightboxClose:focus-visible {
   outline: 2px solid #161513;
   outline-offset: 4px;
+}
+
+.navStage {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.navFrames {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #efeae1;
+}
+
+.navFrame,
+.navFrameActive {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.navFrameActive {
+  position: relative;
+  opacity: 1;
+}
+
+.navFramesInstant .navFrame,
+.navFramesInstant .navFrameActive {
+  transition: none;
+}
+
+.closeLinkWrap {
+  margin: 3.5rem 0 0;
 }
 
 .lightbox {
@@ -210,11 +358,26 @@
   cursor: pointer;
 }
 
+@media (max-width: 900px) {
+  .sequence,
+  .auditGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
   .pair,
   .stillPair,
   .motionPair,
+  .frameGrid,
   .fact {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navFrame,
+  .navFrameActive {
+    transition: none;
   }
 }

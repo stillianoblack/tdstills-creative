@@ -1,9 +1,106 @@
 import Link from "next/link";
 import { CaidenRelated } from "./CaidenRelated";
 import { RetailReel } from "./RetailReel";
-import { caidenBrandTraction } from "@/data/caiden-traction";
+import { StudyLightbox } from "./StudyLightbox";
 import styles from "./creative.module.css";
 import { ResponsiveImg } from "./ResponsiveImg";
+
+const SHOW_B4_FRIENDS = false;
+const showRetailConcepts = false;
+
+const APPAREL_HERO = [
+  {
+    src: "/images/caidens-courage/photoslider/NewSlider/caiden_brand_sweater_3.webp",
+    alt: "Produced Courage sweaters: folded knitwear, an embroidered C, a Caiden's Courage neck label, and a character embroidered on navy.",
+    label: "Navy knitwear, embroidery, and labels",
+    width: 1920,
+    height: 1080,
+  },
+] as const;
+
+const APPAREL_PAIR = [
+  {
+    src: "/images/caidens-courage/fashion/fashion_slider_2.webp",
+    alt: "Produced Courage sweaters in cream and burgundy, with the embroidered Caiden's Courage mark and neck label.",
+    label: "Cream and burgundy knitwear",
+    width: 2739,
+    height: 1707,
+  },
+  {
+    src: "/images/caidens-courage/fashion/couragesweater_character_c.webp",
+    alt: "Character embroidery of Caiden with the Courage C on navy knit.",
+    label: "Character embroidery",
+    width: 1012,
+    height: 569,
+  },
+] as const;
+
+const APPAREL_DETAILS = [
+  {
+    src: "/images/caidens-courage/photoslider/NewSlider/caiden_brand_sweater_2.webp",
+    alt: "Navy knitwear with Caiden and the line Different Minds. Extraordinary Power.",
+    label: "Navy knitwear application",
+    width: 1920,
+    height: 1080,
+  },
+] as const;
+
+const FLAME_LIFESTYLE = [
+  {
+    src: "/images/caidens-courage/apparel/tshirt_lifestyle_image_1.webp",
+    alt: "Lifestyle campaign for the Focus Is Your Flame T-shirt, with the headline Made for minds that wander and a child wearing the navy graphic shirt.",
+    label: "Focus Is Your Flame lifestyle campaign",
+    width: 1354,
+    height: 761,
+  },
+] as const;
+
+const FLAME_GRID = [
+  {
+    src: "/images/caidens-courage/apparel/tshirt_grid_image_3.webp",
+    alt: "Four-panel marketing grid of the Focus Is Your Flame T-shirt on a walnut ground, showing the graphic, fabric, and worn details.",
+    label: "Focus Is Your Flame graphic apparel collection",
+    width: 1354,
+    height: 761,
+  },
+] as const;
+
+const COUR_SIGNATURE = [
+  {
+    src: "/images/cour-heritage/coursneakers_signature-2432.webp",
+    alt: "COUR Heritage 01 signature edition in powder blue.",
+    label: "COUR Heritage 01 signature edition",
+    width: 2432,
+    height: 1367,
+  },
+] as const;
+
+const COUR_SKETCHES = [
+  {
+    src: "/images/cour-heritage/coursneakers_sketch-2432.webp",
+    alt: "Hand-drawn COUR Heritage 01 sketches, including sole, upper, and construction notes.",
+    label: "COUR Heritage 01 original sketches",
+    width: 2432,
+    height: 1367,
+  },
+] as const;
+
+const COUR_COLORWAYS = [
+  {
+    src: "/images/cour-heritage/coursneakers_breath_of_life-2432.webp",
+    alt: "COUR Heritage 01 Breath of Life mixed-textile edition.",
+    label: "Breath of Life — Mixed-textile edition",
+    width: 2432,
+    height: 1367,
+  },
+  {
+    src: "/images/cour-heritage/coursneakers_ember_forrest-2432.webp",
+    alt: "COUR Heritage 01 Ember Forest forest-inspired textile edition.",
+    label: "Ember Forest — Forest-inspired textile edition",
+    width: 2432,
+    height: 1367,
+  },
+] as const;
 
 export function CaidenWorldClose() {
   return (
@@ -66,52 +163,7 @@ export function CaidenWorldClose() {
           />
         </div>
       </section>
-      <section className={styles.digitalBand} aria-label="Website landing page">
-        <div className={styles.digitalFrame}>
-          <ResponsiveImg
-            src="/images/caidens-courage/digital/websample_landing.webp?v=3"
-            sizes="(max-width: 800px) 92vw, 75vw"
-            alt="Caiden's Courage website in a browser window, open to the landing page."
-            width={2416}
-            height={3186}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </section>
-      <section className={styles.packSection} aria-labelledby="digital-experiences">
-        <p className={styles.b4Kicker}>Digital Experiences</p>
-        <h2 id="digital-experiences" className={`${styles.chapterTitle} ${styles.digitalTitle}`}>
-          <span>We didn&apos;t just create a graphic novel.</span>{" "}
-          <span>We built a children&apos;s universe.</span>
-        </h2>
-        <div className={styles.digitalWorks}>
-          <ResponsiveImg
-            src="/images/caidens-courage/mobile/mobile_courage_mockup_hand.webp"
-            alt="A hand holding a phone open to the Caiden's Courage weekly adventures screen."
-            width={2250}
-            height={1500}
-            loading="lazy"
-            decoding="async"
-          />
-          <ResponsiveImg
-            src="/images/caidens-courage/digital/PhoneScreens_CC-display.webp"
-            alt="Four Caiden's Courage phone screens: kids' characters, a feelings question, this week's challenge, and the Courage portal."
-            width={5414}
-            height={3044}
-            loading="lazy"
-            decoding="async"
-          />
-          <ResponsiveImg
-            src="/images/caidens-courage/digital/desktopScreens_CC-display.webp"
-            alt="The Caiden's Courage desktop adventure map, Finding Your Voice, shown in a browser window."
-            width={5414}
-            height={3044}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </section>
+
       <section className={styles.packSection} aria-labelledby="products-heading">
         <p className={styles.b4Kicker}>Apparel · Consumer Products · Brand Extension</p>
         <h2 id="products-heading" className={styles.chapterTitle}>
@@ -136,77 +188,162 @@ export function CaidenWorldClose() {
             partners.
           </p>
         </div>
-        <figure className={styles.fashionStack}>
-          <ResponsiveImg
-            className={styles.conceptStill}
-            src="/images/caidens-courage/photoslider/NewSlider/caiden_brand_sweater_3.webp"
-            alt="Produced Courage sweaters: folded knitwear, an embroidered C, a Caiden's Courage neck label, and a character embroidered on navy."
-            width={1920}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-          />
-          <ResponsiveImg
-            className={styles.conceptStill}
-            src="/images/caidens-courage/fashion/fashion_slider_2.webp"
-            alt="Produced Courage sweaters in cream and burgundy, with the embroidered Caiden's Courage mark and neck label."
-            width={2739}
-            height={1707}
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>COURAGE Lifestyle — Apparel Collection, 2026.</figcaption>
-        </figure>
-        <figure className={styles.fashionStack}>
-          <ResponsiveImg
-            className={styles.conceptStill}
-            src="/images/cour-heritage/coursneakers_signature.webp"
-            sizes="(min-width: 800px) 1216px, calc(100vw - 32px)"
-            alt="COUR Heritage 01 signature edition in powder blue."
-            width={2432}
-            height={1367}
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
+      </section>
+      <div className={styles.brandBleed}>
+        <StudyLightbox
+          items={APPAREL_HERO}
+          className={styles.apparelHero}
+          sizes="100vw"
+          captions={false}
+        />
+        <p className={styles.bleedCaption}>
+          COURAGE Lifestyle — produced apparel, 2026.
+        </p>
+      </div>
+      <StudyLightbox
+        items={APPAREL_PAIR}
+        className={styles.apparelPair}
+        sizes="(max-width: 800px) 92vw, 46vw"
+      />
+      <StudyLightbox
+        items={APPAREL_DETAILS}
+        className={styles.apparelGallery}
+        sizes="(max-width: 800px) 92vw, 46vw"
+      />
+      <div className={styles.brandBleed}>
+        <StudyLightbox
+          items={FLAME_LIFESTYLE}
+          className={styles.apparelHero}
+          sizes="100vw"
+          captions={false}
+        />
+      </div>
+      <figure className={styles.flameApparelBoard}>
+        <StudyLightbox
+          items={FLAME_GRID}
+          className={styles.flameApparelGrid}
+          sizes="(min-width: 800px) 1216px, calc(100vw - 32px)"
+          captions={false}
+        />
+        <figcaption>
+          Focus Is Your Flame — Graphic Apparel Collection, 2026
+          <br />
+          AI-assisted campaign and product visualizations.
+        </figcaption>
+      </figure>
+      <p className={styles.flameApparelCta}>
+        <Link className={styles.textLink} href="/fashion#focus-is-your-flame">
+          Explore the Apparel Collection →
+        </Link>
+      </p>
+      <section className={styles.courConcept} aria-labelledby="cour-concept-heading">
+        <p className={styles.b4Kicker}>Footwear Concept Development</p>
+        <h3 id="cour-concept-heading" className={styles.chapterTitle}>
+          From imagination to form.
+        </h3>
+        <div className={styles.b4Copy}>
+          <p>
+            The COUR Heritage 01 footwear concept translates the colors, textures and
+            symbolism of Caiden&apos;s Courage into a collection inspired by its story
+            world. Each edition explores a different expression of the brand through
+            material, silhouette and detail.
+          </p>
+        </div>
+        <StudyLightbox
+          items={COUR_SIGNATURE}
+          className={styles.courHero}
+          sizes="(min-width: 800px) 1216px, calc(100vw - 32px)"
+          captions={false}
+        />
+        <StudyLightbox
+          items={COUR_SKETCHES}
+          className={styles.courHero}
+          sizes="(min-width: 800px) 1216px, calc(100vw - 32px)"
+          captions={false}
+        />
+        <StudyLightbox
+          items={COUR_COLORWAYS}
+          className={styles.courPair}
+          sizes="(max-width: 720px) calc(100vw - 32px), 46vw"
+        />
+        <p className={styles.courCaption}>
+          COUR Heritage 01 — Footwear concept development, original sketches and
+          material explorations.
+        </p>
         <p>
           <Link className={styles.textLink} href="/projects/cour-heritage-01">
             Explore COUR Heritage 01 →
           </Link>
         </p>
       </section>
-      <section className={styles.packSection} aria-labelledby="retail-heading">
-        <p className={styles.b4Kicker}>Retail Strategy &amp; Visual Merchandising</p>
-        <h2 id="retail-heading" className={styles.chapterTitle}>
-          Bringing Courage to Life.
-        </h2>
-        <div className={styles.b4Copy}>
-          <p>
-            A proposed flagship retail environment. The store is conceptual creative
-            development, not an operating store. The Courage sweaters shown in it are
-            produced apparel.
+
+      {showRetailConcepts && SHOW_B4_FRIENDS ? (
+        <section className={styles.packSection} aria-labelledby="b4-friends-heading">
+          <p className={styles.b4Kicker}>Licensing &amp; Consumer Products</p>
+          <h2 id="b4-friends-heading" className={styles.chapterTitle}>
+            B-4 &amp; Friends.
+          </h2>
+          <p className={styles.conSubtitle}>Back-to-School Collection — Concept Development</p>
+          <div className={styles.b4Copy}>
+            <p>
+              Bringing B-4 beyond the story and into everyday life. This seasonal
+              collection explores how character-driven design can transform school
+              essentials into familiar companions that children carry with them
+              throughout their day.
+            </p>
+            <p>
+              The collection connects character artwork, coordinated colorways, repeat
+              patterns, embroidered details and packaging across a cohesive assortment
+              of school supplies and accessories.
+            </p>
+          </div>
+          <p className={styles.conceptFlag}>Original IP · Licensing concept · 2026</p>
+          <p className={styles.retailNote}>
+            Conceptual development. These products have not been manufactured, licensed,
+            or commercially launched.
           </p>
-        </div>
-        <figure className={styles.retailSet}>
-          <div>
+        </section>
+      ) : null}
+
+      {showRetailConcepts ? (
+        <>
+          <section className={styles.packSection} aria-labelledby="retail-heading">
+            <p className={styles.b4Kicker}>Retail Strategy &amp; Visual Merchandising</p>
+            <h2 id="retail-heading" className={styles.chapterTitle}>
+              Bringing Courage to Life.
+            </h2>
+            <div className={styles.b4Copy}>
+              <p>
+                An exploration of how Caiden&apos;s Courage could extend into physical
+                retail through immersive environments, character-led merchandise and
+                experiences that bring families closer to the world of the story.
+              </p>
+            </div>
+          </section>
+          <figure className={styles.brandBleed}>
             <ResponsiveImg
-              className={styles.conceptStill}
               src="/images/caidens-courage/retail/caidenscourage_retail-2400.webp"
-              sizes="(min-width: 800px) 1216px, 100vw"
+              sizes="100vw"
               alt="Concept storefront for Caiden's Courage, with apparel, books, and character displays in the windows."
               width={2400}
               height={1355}
               loading="lazy"
               decoding="async"
             />
-          </div>
-          <figcaption>Caiden&apos;s Courage — Flagship Retail Concept, 2026.</figcaption>
-        </figure>
-        <RetailReel />
-        <p className={styles.retailNote}>Retail experience concept, with produced Courage knitwear</p>
-      </section>
+            <figcaption className={styles.bleedCaption}>
+              Flagship retail and merchandise concept exploration.
+            </figcaption>
+          </figure>
+          <RetailReel />
+          <p className={styles.retailNote}>
+            Flagship retail and merchandise concept exploration. The store and B-4 plush
+            products are conceptual. The Courage sweaters shown are produced apparel.
+          </p>
+        </>
+      ) : null}
+
       <section className={styles.packSection} aria-labelledby="packaging-heading">
-        <p className={styles.b4Kicker}>Publishing &amp; Packaging</p>
+        <p className={styles.b4Kicker}>Packaging &amp; Brand Experience</p>
         <h2 id="packaging-heading" className={styles.chapterTitle}>
           Courage, Delivered.
         </h2>
@@ -268,7 +405,7 @@ export function CaidenWorldClose() {
               decoding="async"
             />
           </div>
-          <figcaption>Packaging</figcaption>
+          <figcaption>Packaging design and physical product presentation</figcaption>
         </figure>
         <figure className={styles.fulfillment}>
           <ResponsiveImg
@@ -279,8 +416,12 @@ export function CaidenWorldClose() {
             loading="lazy"
             decoding="async"
           />
+          <figcaption className={styles.studyCaption}>
+            Fulfillment and customer delivery
+          </figcaption>
         </figure>
       </section>
+
       <section className={styles.conSection} aria-labelledby="comiccon-heading">
         <p className={styles.b4Kicker}>Community &amp; Audience Engagement</p>
         <h2 id="comiccon-heading" className={styles.chapterTitle}>
@@ -307,29 +448,58 @@ export function CaidenWorldClose() {
           <span>2026</span>
         </p>
       </section>
-      <section className={styles.impact} aria-labelledby="caiden-impact">
-        <p className={styles.kicker}>Impact &amp; Early Traction</p>
-        <h2 id="caiden-impact" className={styles.chapterTitle}>
-          From imagination to impact.
-        </h2>
-        <div className={styles.impactGrid}>
-          <p>
-            What began as an original story has grown into published books, classroom
-            experiences, and a growing community of young readers.
-          </p>
-          <dl>
-            {caidenBrandTraction.map((stat) => (
-              <div key={stat.label}>
-                <dt>{stat.value}</dt>
-                <dd>{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
+
+      <section className={styles.digitalBand} aria-label="Website landing page">
+        <div className={styles.digitalFrame}>
+          <ResponsiveImg
+            src="/images/caidens-courage/digital/websample_landing.webp?v=3"
+            sizes="(max-width: 800px) 92vw, 75vw"
+            alt="Caiden's Courage website in a browser window, open to the landing page."
+            width={2416}
+            height={3186}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </section>
+      <section className={styles.packSection} aria-labelledby="digital-experiences">
+        <p className={styles.b4Kicker}>Digital Experiences</p>
+        <h2 id="digital-experiences" className={`${styles.chapterTitle} ${styles.digitalTitle}`}>
+          <span>We didn&apos;t just create a graphic novel.</span>{" "}
+          <span>We built a children&apos;s universe.</span>
+        </h2>
+        <div className={styles.digitalWorks}>
+          <ResponsiveImg
+            src="/images/caidens-courage/mobile/mobile_courage_mockup_hand.webp"
+            alt="A hand holding a phone open to the Caiden's Courage weekly adventures screen."
+            width={2250}
+            height={1500}
+            loading="lazy"
+            decoding="async"
+          />
+          <ResponsiveImg
+            src="/images/caidens-courage/digital/PhoneScreens_CC-display.webp"
+            alt="Four Caiden's Courage phone screens: kids' characters, a feelings question, this week's challenge, and the Courage portal."
+            width={5414}
+            height={3044}
+            loading="lazy"
+            decoding="async"
+          />
+          <ResponsiveImg
+            src="/images/caidens-courage/digital/desktopScreens_CC-display.webp"
+            alt="The Caiden's Courage desktop adventure map, Finding Your Voice, shown in a browser window."
+            width={5414}
+            height={3044}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </section>
+
       <figure className={styles.brandBleed}>
         <ResponsiveImg
           src="/images/caidens-courage/b4/campaigns/Caiden_brandsystem.webp"
+          sizes="100vw"
           alt="Caiden's Courage brand system, covering logo, color, typography, character identity, digital interfaces, and campaign applications."
           width={2880}
           height={1860}
@@ -343,42 +513,39 @@ export function CaidenWorldClose() {
           One world. Multiple expressions.
         </h2>
         <p className={styles.projectIntro}>
-          A unified brand architecture connecting storytelling, education and
-          consumer products through a shared mission, characters and visual identity.
+          Caiden&apos;s Courage brings storytelling, character development, education
+          and consumer products together through a shared creative vision. Each
+          expression of the brand gives children another way to discover their
+          extraordinary potential.
         </p>
-        <dl className={styles.editorialColumns}>
+        <div className={styles.archMasterBlock}>
+          <p className={styles.archMaster}>Caiden&apos;s Courage</p>
+          <p className={styles.archCompany}>The Focus Engine, LLC</p>
+        </div>
+        <dl className={styles.archExpressions}>
           <div>
             <dt>Publishing</dt>
-            <dd>Every adventure begins with one brave step.</dd>
+            <dd>
+              <span>Every adventure begins with one brave step.</span>
+              Graphic novels, companion books and original storytelling.
+            </dd>
           </div>
           <div>
             <dt>Education</dt>
-            <dd>Focus is your flame.</dd>
+            <dd>
+              <span>Focus is your flame.</span>
+              Focus Flame Academy, interactive adventures, curriculum and school
+              partnerships.
+            </dd>
           </div>
           <div>
-            <dt>Lifestyle</dt>
-            <dd>Wear your courage.</dd>
+            <dt>Lifestyle &amp; Consumer Products</dt>
+            <dd>
+              <span>Wear your courage.</span>
+              Apparel, collectibles and merchandise development.
+            </dd>
           </div>
         </dl>
-        <div className={styles.brandArchitecture}>
-          <p className={styles.archCompany}>The Focus Engine, LLC</p>
-          <span className={styles.archStem} aria-hidden="true" />
-          <p className={styles.archMaster}>Caiden&apos;s Courage — Master Brand</p>
-          <ol className={styles.archBranches}>
-            <li>
-              <strong>Publishing</strong>
-              <span>Graphic novels, companion books and storytelling</span>
-            </li>
-            <li>
-              <strong>Focus Flame Academy</strong>
-              <span>Interactive learning, curriculum and school partnerships</span>
-            </li>
-            <li>
-              <strong>Lifestyle &amp; Consumer Products</strong>
-              <span>Apparel, collectibles and branded merchandise</span>
-            </li>
-          </ol>
-        </div>
       </section>
       <section className={styles.packSection} aria-labelledby="caiden-campaign-preview">
         <p className={styles.b4Kicker}>Campaigns</p>
@@ -428,6 +595,11 @@ export function CaidenWorldClose() {
         </div>
       </section>
       <CaidenRelated current="/projects/caidens-courage" />
+      <p className={styles.hbcuBack}>
+        <Link className={styles.textLink} href="/projects">
+          All projects
+        </Link>
+      </p>
     </>
   );
 }

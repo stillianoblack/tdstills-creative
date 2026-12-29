@@ -294,6 +294,24 @@
   padding: 5.5rem 0 0;
 }
 
+.apparelCollection {
+  scroll-margin-top: 6.5rem;
+}
+
+.apparelStack {
+  display: grid;
+  gap: 20px;
+  margin-top: 2rem;
+}
+
+.apparelCredit {
+  margin: 0.9rem 0 0;
+  max-width: 40rem;
+  color: #5e5a52;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
 .close {
   margin-top: 6.5rem;
   padding: 4.5rem 0 6.5rem;
@@ -397,6 +415,10 @@
 
   .campaignFollow {
     padding-top: 5rem;
+  }
+
+  .apparelStack {
+    gap: 14px;
   }
 
   .close {

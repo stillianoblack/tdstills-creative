@@ -237,6 +237,108 @@ export function useViewportFilm(src: string, enabled = true) {
   return { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual, reduce };
 }
 
+/**
+ * Independent muted autoplay for a named campaign section.
+ * Each visible film plays on its own; leaving the viewport pauses it.
+ * Files are requested only as the film nears the viewport.
+ */
+export function useSectionFilm(src: string) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const userPaused = useRef(false);
+  const visible = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const node = rootRef.current;
+    const video = videoRef.current;
+    if (!node || !video) return;
+    const film = video;
+
+    const assignSrc = () => {
+      if (video.getAttribute("src") !== src) video.src = src;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+    };
+
+    const start = () => {
+      if (reduce || userPaused.current || document.visibilityState === "hidden") return;
+      assignSrc();
+      void video.play().then(() => {
+        setBlocked(false);
+        setPlaying(true);
+      }).catch(() => {
+        setBlocked(true);
+        setPlaying(false);
+      });
+    };
+
+    const stop = () => {
+      video.pause();
+      setPlaying(false);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) assignSrc();
+        visible.current = entry.isIntersecting && entry.intersectionRatio >= 0.28;
+        if (visible.current) start();
+        else stop();
+      },
+      { rootMargin: "180px 0px", threshold: [0, 0.28, 0.5, 0.75, 1] },
+    );
+    observer.observe(node);
+
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        stop();
+        return;
+      }
+      if (visible.current) start();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      film.pause();
+      if (film.hasAttribute("src")) {
+        film.removeAttribute("src");
+        film.load();
+      }
+    };
+  }, [reduce, src]);
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.getAttribute("src") && !video.paused) {
+      userPaused.current = true;
+      video.pause();
+      setPlaying(false);
+      return;
+    }
+    userPaused.current = false;
+    if (video.getAttribute("src") !== src) video.src = src;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    void video.play().then(() => {
+      setBlocked(false);
+      setPlaying(true);
+    }).catch(() => {
+      setBlocked(true);
+      setPlaying(false);
+    });
+  };
+
+  return { rootRef, videoRef, playing, setPlaying, togglePlay, reduce, blocked };
+}
+
 type MarqueeTile = {
   id: string;
   video: HTMLVideoElement;

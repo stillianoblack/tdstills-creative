@@ -34,8 +34,17 @@ export function MediaGuard() {
     const onPlay = (event: Event) => {
       const current = event.target;
       if (!(current instanceof HTMLVideoElement)) return;
+      const sectionFilm = current.dataset.sectionFilm === "true" && current.muted;
       document.querySelectorAll("video").forEach((video) => {
-        if (video !== current && !video.paused) video.pause();
+        if (video === current || video.paused) return;
+        if (
+          sectionFilm &&
+          video.dataset.sectionFilm === "true" &&
+          video.muted
+        ) {
+          return;
+        }
+        video.pause();
       });
     };
 

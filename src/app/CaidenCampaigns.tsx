@@ -1,4 +1,5 @@
 import { CaidenRelated } from "./CaidenRelated";
+import { CampaignApparelPair } from "./CampaignApparelPair";
 import { CampaignExplore } from "./CampaignExplore";
 import { FlameSocial, MastheadFilm } from "./FocusFlameMotion";
 import { TrustedByVideo } from "./TrustedByVideo";
@@ -76,6 +77,7 @@ export function CaidenCampaigns() {
             loading="lazy"
             decoding="async"
           />
+          <CampaignApparelPair />
           <ResponsiveImg
             src="/images/caidens-courage/b4/campaigns/bannermockup_focusflame.webp"
             alt="Focus Is Your Flame advertisement presented in a bus-shelter display."

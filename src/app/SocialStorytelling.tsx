@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./creative.module.css";
-import { posterFor, useViewportFilm } from "./playback";
+import { posterFor, useSectionFilm } from "./playback";
 import { ResponsiveImg } from "./ResponsiveImg";
 import { responsiveImage } from "@/data/caiden-responsive";
 
@@ -36,14 +36,16 @@ const slides = [
 function StoryVideo({ src, label }: { src: string; label: string }) {
   const poster = posterFor(src);
   const posterSrc = responsiveImage(poster)?.src ?? poster;
-  const { rootRef, videoRef, playing, setPlaying, togglePlay, leader, manual } =
-    useViewportFilm(src);
+  const { rootRef, videoRef, playing, setPlaying, togglePlay, reduce, blocked } =
+    useSectionFilm(src);
+  const quiet = !reduce && !blocked;
 
   return (
     <div
       ref={rootRef}
       className={styles.stillFilm}
       data-playing={playing ? "true" : "false"}
+      onClick={() => togglePlay()}
     >
       <ResponsiveImg
         src={poster}
@@ -60,25 +62,25 @@ function StoryVideo({ src, label }: { src: string; label: string }) {
         playsInline
         loop
         muted
+        autoPlay={!reduce}
         preload="none"
         width={1080}
         height={1350}
         aria-hidden
-        onPlay={(event) => {
-          if (!leader.current && !manual.current) {
-            event.currentTarget.pause();
-            return;
-          }
-          setPlaying(true);
-        }}
+        data-section-film="true"
+        onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
       <button
         type="button"
         className={styles.loopControl}
+        data-quiet={quiet ? "true" : "false"}
         aria-label={playing ? `Pause ${label}` : `Play ${label}`}
         aria-pressed={playing}
-        onClick={() => togglePlay(false)}
+        onClick={(event) => {
+          event.stopPropagation();
+          togglePlay();
+        }}
       >
         {playing ? "Pause" : "Play"}
       </button>

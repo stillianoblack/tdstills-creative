@@ -1,9 +1,6 @@
 .section {
   --btw-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --btw-content-inset: max(
-    var(--pad-x),
-    calc((100vw - var(--max)) / 2 + var(--pad-x))
-  );
+  --btw-content-inset: var(--page-margin);
   --btw-frame-height: clamp(15rem, 34vw, 24rem);
   position: relative;
   isolation: isolate;
@@ -28,10 +25,10 @@
 .inner {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: var(--max);
+  width: var(--page-shell);
+  max-width: none;
   margin: 0 auto;
-  padding: 0 var(--pad-x);
+  padding: 0;
 }
 
 .header {
@@ -234,9 +231,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: var(--max);
+  width: var(--page-shell);
+  max-width: none;
   margin: clamp(1rem, 2.5vw, 1.5rem) auto 0;
-  padding: 0 var(--pad-x);
+  padding: 0;
 }
 
 .hint {

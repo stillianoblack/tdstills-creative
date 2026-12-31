@@ -7,7 +7,7 @@
 }
 
 .wrap {
-  width: min(1360px, calc(100% - 3rem));
+  width: var(--page-shell);
   margin: 0 auto;
 }
 
@@ -332,7 +332,7 @@
   }
 
   .wrap {
-    width: min(1360px, calc(100% - 1.5rem));
+    width: var(--page-shell);
   }
 
   .title {

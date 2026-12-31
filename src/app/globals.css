@@ -20,8 +20,8 @@
   --radius-control: 14px;
   --radius-tag: 6px;
   --max: 1280px;
-  --pad-x: clamp(16px, 3vw, 32px);
   --page-margin: 32px;
+  --pad-x: var(--page-margin);
   --image-gap: 24px;
   --page-shell: calc(100% - 2 * var(--page-margin));
 
@@ -2575,10 +2575,7 @@ a.work-card {
 .more-work {
   --more-work-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Align left edge with .inner / case-study content column */
-  --more-work-content-inset: max(
-    var(--pad-x),
-    calc((100vw - var(--max)) / 2 + var(--pad-x))
-  );
+  --more-work-content-inset: var(--page-margin);
   position: relative;
   isolation: isolate;
   background: #e92d2a;

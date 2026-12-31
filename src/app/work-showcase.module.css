@@ -5,11 +5,11 @@
 }
 
 .workInner {
-  width: 100%;
-  max-width: var(--max);
+  width: var(--page-shell);
+  max-width: none;
   margin: 0 auto;
-  padding-left: var(--pad-x);
-  padding-right: var(--pad-x);
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .workHeader {

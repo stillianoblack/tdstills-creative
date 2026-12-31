@@ -5,9 +5,9 @@
 }
 
 .main {
-  width: min(100%, 1280px);
+  width: var(--page-shell);
   margin: 0 auto;
-  padding: clamp(6rem, 12vw, 8rem) clamp(1.5rem, 4vw, 3rem)
+  padding: clamp(6rem, 12vw, 8rem) 0
     clamp(5rem, 10vw, 7rem);
 }
 

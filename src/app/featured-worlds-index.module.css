@@ -104,10 +104,10 @@
 
 .shell {
   position: relative;
-  width: 100%;
-  max-width: var(--max);
+  width: var(--page-shell);
+  max-width: none;
   margin: 0 auto;
-  padding: 0 var(--pad-x);
+  padding: 0;
   flex: 1;
   display: flex;
   flex-direction: column;

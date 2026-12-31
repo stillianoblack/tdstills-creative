@@ -15,7 +15,7 @@
 }
 
 .wrap {
-  width: min(1360px, calc(100% - 3rem));
+  width: var(--page-shell);
   margin: 0 auto;
 }
 
@@ -460,10 +460,10 @@
 }
 
 .caseColumn {
-  width: min(var(--max), 100%);
+  width: var(--page-shell);
   margin: 0 auto;
-  padding-left: var(--pad-x);
-  padding-right: var(--pad-x);
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .brandBleed {
@@ -919,7 +919,7 @@
   }
 
   .wrap {
-    width: min(1360px, calc(100% - 1.5rem));
+    width: var(--page-shell);
   }
 
   .sectionHead {
@@ -946,7 +946,7 @@
 }
 
 .home .wrap {
-  width: min(1360px, calc(100% - 3rem));
+  width: var(--page-shell);
 }
 
 .home .hero {
@@ -1169,7 +1169,7 @@
 
 .showcaseControl:focus-visible {
   top: 0.75rem;
-  right: max(1.5rem, calc((100% - 1360px) / 2));
+  right: var(--page-margin);
   z-index: 2;
   width: auto;
   height: auto;
@@ -1570,7 +1570,7 @@
   }
 
   .home .wrap {
-    width: min(1360px, calc(100% - 1.5rem));
+    width: var(--page-shell);
   }
 
   .home .grid {
@@ -3939,7 +3939,7 @@
 }
 
 .merchTransition figcaption {
-  width: min(calc(var(--max) - 2 * var(--pad-x)), calc(100vw - 2 * var(--pad-x)));
+  width: var(--page-shell);
   margin: 0.7rem auto 0;
   color: #5e5a52;
   font-size: 0.78rem;
@@ -3954,7 +3954,7 @@
 }
 
 .socialBanner figcaption {
-  width: min(calc(var(--max) - 2 * var(--pad-x)), calc(100vw - 2 * var(--pad-x)));
+  width: var(--page-shell);
   margin: 0.7rem auto 0;
   color: #5e5a52;
   font-size: 0.78rem;
@@ -4309,10 +4309,10 @@
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(3rem, 7vw, 6.5rem);
   align-items: end;
-  width: min(var(--max), 100%);
+  width: var(--page-shell);
   margin: 0 auto;
-  padding-left: var(--pad-x);
-  padding-right: var(--pad-x);
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .seasonResultsEyebrow {
@@ -4477,10 +4477,10 @@
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(2.5rem, 5vw, 4.5rem);
   align-items: center;
-  width: min(var(--max), 100%);
+  width: var(--page-shell);
   margin: 0 auto;
-  padding-left: var(--pad-x);
-  padding-right: var(--pad-x);
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .flameSocialEyebrow {
@@ -4591,10 +4591,10 @@
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(2.5rem, 6vw, 5rem);
   align-items: end;
-  width: min(var(--max), 100%);
+  width: var(--page-shell);
   margin: 0 auto;
-  padding-left: var(--pad-x);
-  padding-right: var(--pad-x);
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .flameResultsEyebrow {
@@ -5265,10 +5265,10 @@
 }
 
 .hbcuImpactInner {
-  width: min(var(--max), 100%);
+  width: var(--page-shell);
   margin: 0 auto;
-  padding-left: var(--pad-x);
-  padding-right: var(--pad-x);
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .hbcuImpactKicker {

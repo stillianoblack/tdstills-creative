@@ -5,7 +5,7 @@ import { AmiraLearningStudy } from "../../AmiraLearningStudy";
 import { B4Showcase } from "../../B4Showcase";
 import { FoxOneStudy } from "../../FoxOneStudy";
 import { CaidenCampaigns } from "../../CaidenCampaigns";
-import { CaidenCourageStudy } from "../../CaidenCourageStudy";
+import { CaidensCourageHeritageStudy } from "../../work/caidens-courage-heritage/CaidensCourageHeritageStudy";
 import { CartoonNetworkStudy } from "../../CartoonNetworkStudy";
 import { GeniusSportsStudy } from "../../GeniusSportsStudy";
 import { HbcugoFootball, HbcugoRelaunch } from "../../HbcugoRelaunch";
@@ -189,6 +189,14 @@ export default async function ProjectPage({ params }: PageProps) {
     ["Recognition", project.recognition],
   ] as const;
 
+  if (isCaiden) {
+    return (
+      <div className={`${styles.page} ${styles.heritageCase}`}>
+        <CaidensCourageHeritageStudy />
+      </div>
+    );
+  }
+
   return (
     <div className={isCartoon || isStateFarm ? `${styles.page} ${styles.cnPage}` : styles.page}>
       <article className={isEditorial ? styles.caseColumn : styles.wrap}>
@@ -212,12 +220,6 @@ export default async function ProjectPage({ params }: PageProps) {
         <CaidenCampaigns />
       ) : isCaidenInteractive ? (
         <B4Showcase />
-      ) : isCaiden ? (
-        <CaidenCourageStudy
-          title={project.title}
-          image={project.image}
-          imageAlt={project.imageAlt}
-        />
       ) : (
         <header className={styles.projectHero}>
           <p className={styles.kicker}>{project.eyebrow ?? project.label}</p>

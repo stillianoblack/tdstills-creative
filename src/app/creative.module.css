@@ -9,6 +9,11 @@
   padding-top: 4.625rem;
 }
 
+.page.heritageCase {
+  padding-top: 0;
+  background: #ffffff;
+}
+
 .wrap {
   width: min(1360px, calc(100% - 3rem));
   margin: 0 auto;
@@ -907,6 +912,10 @@
 
   .page.cnPage {
     padding-top: 4.625rem;
+  }
+
+  .page.heritageCase {
+    padding-top: 0;
   }
 
   .wrap {

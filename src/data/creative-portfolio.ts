@@ -813,9 +813,10 @@ const allWorkCollection: readonly CollectionEntry[] = [
     slug: "caidens-courage",
     presentation: {
       label: "Original IP · Brand Development · World-Building",
-      image: "/images/caidens-courage/hero/Courage_Brand_Hero%20copy.webp",
+      image: "/images/caidens-courage/hero/td_caiden_regular.webp",
       imageAlt:
-        "Caiden's Courage brand ecosystem featuring original comic artwork, visual identity, characters, campaigns, publishing, packaging, and interactive experiences.",
+        "Tarus D. Stills seated on a stool with illustrated Caiden leaning beside him.",
+      objectPosition: "72% 50%",
     },
   },
   { slug: "fashion" },

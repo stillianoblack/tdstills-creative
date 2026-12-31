@@ -21,6 +21,9 @@
   --radius-tag: 6px;
   --max: 1280px;
   --pad-x: clamp(16px, 3vw, 32px);
+  --page-margin: 32px;
+  --image-gap: 24px;
+  --page-shell: calc(100% - 2 * var(--page-margin));
 
   /* Editorial display headings (case studies + internal pages; homepage hero unchanged) */
   --display-max-width: 1400px;
@@ -80,6 +83,19 @@ body {
 
 .display-heading--light {
   color: #fafaf8;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --page-margin: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-margin: 16px;
+    --image-gap: 16px;
+  }
 }
 
 .display-subtitle {
